@@ -57,7 +57,7 @@ def test_employee_can_query_own_leave_balance():
     assert res.success is True
     assert res.data.intent == "in_scope_data"
     assert res.data.function_called == "get_my_leave_balance"
-    assert "10.5 ngày" in res.data.response
+    assert "chưa có dữ liệu từ hệ thống" in res.data.response
 
 
 def test_employee_denied_team_data_scope():
@@ -70,12 +70,10 @@ def test_employee_denied_team_data_scope():
     res = chat_with_assistant(req)
     assert res.success is True
     assert res.data.intent == "in_scope_data"
-    assert "⛔ Phân quyền DataScope" in res.data.response
-    assert "Chức năng này chỉ dành cho Cấp quản lý" in res.data.response
+    assert "không có quyền" in res.data.response
 
 
-def test_manager_allowed_team_data_scope():
-    """Trưởng phòng được phép xem danh sách nhân sự nghỉ trong team"""
+def test_manager_without_source_data_gets_no_fabricated_team_list():
     manager = _build_user("ROLE_DEPARTMENT_HEAD", name="Trần Quản Lý")
     req = ChatRequest(
         query="Ai nghỉ hôm nay trong phòng ban của tôi?",
@@ -84,13 +82,12 @@ def test_manager_allowed_team_data_scope():
     res = chat_with_assistant(req)
     assert res.success is True
     assert res.data.intent == "in_scope_data"
-    assert "Trần Thị Mai" in res.data.response
-    assert "Lê Hoàng Long" in res.data.response
+    assert "chưa có dữ liệu từ hệ thống" in res.data.response
 
 
 # --- 3. Test RAG Policy Search & Citations ---
 
-def test_rag_policy_returns_citations_for_circular_05():
+def test_rag_policy_without_company_source_omits_citations():
     user = _build_user("ROLE_EMPLOYEE")
     req = ChatRequest(
         query="Tiêu chuẩn kỹ thuật số hóa hồ sơ theo Thông tư 05/2025/TT-BNV là gì?",
@@ -99,23 +96,21 @@ def test_rag_policy_returns_citations_for_circular_05():
     res = chat_with_assistant(req)
     assert res.success is True
     assert res.data.intent == "in_scope_policy"
-    assert len(res.data.citations) > 0
-    citation = res.data.citations[0]
-    assert "Thông tư 05/2025/TT-BNV" in citation.document_title
-    assert "300 DPI" in citation.content_snippet
+    assert res.data.citations == []
+    assert "chưa tìm thấy điều khoản" in res.data.response
 
 
-def test_rag_policy_remote_work():
+def test_attendance_follow_up_keeps_the_previous_topic():
     user = _build_user("ROLE_EMPLOYEE")
     req = ChatRequest(
-        query="Chính sách làm việc từ xa remote tại nhà quy định tối đa mấy ngày một tuần?",
+        query="Còn tháng trước thì sao?",
+        conversation_history=[ChatMessage(role="user", content="Cho tôi xem bảng công tháng này")],
         user_context=user
     )
     res = chat_with_assistant(req)
     assert res.success is True
-    assert res.data.intent == "in_scope_policy"
-    assert len(res.data.citations) > 0
-    assert "Remote" in res.data.citations[0].document_title
+    assert res.data.intent == "in_scope_data"
+    assert res.data.function_called == "get_my_attendance_summary"
 
 
 def test_out_of_scope_friendly_refusal():

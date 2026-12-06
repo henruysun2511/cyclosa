@@ -14,6 +14,7 @@ import com.cyclosa.document.dto.request.DocumentFilter;
 import com.cyclosa.document.entity.*;
 import com.cyclosa.document.enums.DocumentFormat;
 import com.cyclosa.document.enums.DocumentStatus;
+import com.cyclosa.document.enums.OcrStatus;
 import com.cyclosa.document.enums.RetentionStartEvent;
 import com.cyclosa.document.exception.DocumentErrorCode;
 import com.cyclosa.document.mapper.DocumentMapper;
@@ -133,17 +134,20 @@ public class DocumentService {
         String signedByName = getUserName(document.getSignedByUserId());
 
         // Lấy danh sách metadata values
-        List<DocumentMetadataValue> metaValues = metadataValueRepository.findAllByDocumentId(id);
-        List<DocumentDto.MetadataValueResponse> metaResponses = metaValues.stream().map(mv -> {
-            DocumentMetadataField f = mv.getField();
+        Map<UUID, DocumentMetadataValue> metaValues = metadataValueRepository.findAllByDocumentId(id).stream()
+                .collect(Collectors.toMap(row -> row.getField().getId(), row -> row));
+        List<DocumentDto.MetadataValueResponse> metaResponses = metadataFieldRepository
+                .findAllByDocumentTypeIdOrderByDisplayOrderAsc(document.getDocumentType().getId()).stream().map(f -> {
+            DocumentMetadataValue mv = metaValues.get(f.getId());
             return DocumentDto.MetadataValueResponse.builder()
-                    .id(mv.getId())
-                    .fieldId(f != null ? f.getId() : null)
-                    .fieldKey(f != null ? f.getFieldKey() : null)
-                    .label(f != null ? f.getLabel() : null)
-                    .value(mv.getValue())
-                    .ocrConfidence(mv.getOcrConfidence())
-                    .isVerified(mv.getIsVerified())
+                    .id(mv != null ? mv.getId() : null)
+                    .fieldId(f.getId())
+                    .fieldKey(f.getFieldKey())
+                    .label(f.getLabel())
+                    .required(f.getIsRequired())
+                    .value(mv != null ? mv.getValue() : null)
+                    .ocrConfidence(mv != null ? mv.getOcrConfidence() : null)
+                    .isVerified(mv != null && Boolean.TRUE.equals(mv.getIsVerified()))
                     .build();
         }).collect(Collectors.toList());
 
@@ -234,13 +238,30 @@ public class DocumentService {
         }
 
         // Cập nhật các trường metadata
+        List<DocumentMetadataField> schema = metadataFieldRepository
+                .findAllByDocumentTypeIdOrderByDisplayOrderAsc(document.getDocumentType().getId());
+        Map<UUID, DocumentMetadataField> fieldsById = schema.stream()
+                .collect(Collectors.toMap(DocumentMetadataField::getId, field -> field));
+        Map<UUID, String> submitted = request.getMetadataValues() != null ? request.getMetadataValues() : Map.of();
+        if (!fieldsById.keySet().containsAll(submitted.keySet())) {
+            throw new AppException(DocumentErrorCode.METADATA_FIELD_NOT_FOUND);
+        }
+        Map<UUID, String> verified = new HashMap<>();
+        metadataValueRepository.findAllByDocumentId(id).stream()
+                .filter(value -> Boolean.TRUE.equals(value.getIsVerified()))
+                .forEach(value -> verified.put(value.getField().getId(), value.getValue()));
+        verified.putAll(submitted);
+        if ((!schema.isEmpty() && verified.values().stream().noneMatch(value -> value != null && !value.isBlank()))
+                || schema.stream().filter(field -> Boolean.TRUE.equals(field.getIsRequired()))
+                .anyMatch(field -> verified.get(field.getId()) == null || verified.get(field.getId()).isBlank())) {
+            throw new AppException(DocumentErrorCode.METADATA_INCOMPLETE);
+        }
         if (request.getMetadataValues() != null) {
             for (Map.Entry<UUID, String> entry : request.getMetadataValues().entrySet()) {
                 UUID fieldId = entry.getKey();
                 String val = entry.getValue();
 
-                DocumentMetadataField field = metadataFieldRepository.findById(fieldId)
-                        .orElseThrow(() -> new AppException(DocumentErrorCode.METADATA_FIELD_NOT_FOUND));
+                DocumentMetadataField field = fieldsById.get(fieldId);
 
                 final Document finalDoc = document;
                 DocumentMetadataValue metaVal = metadataValueRepository.findByDocumentIdAndFieldId(id, fieldId)
@@ -402,23 +423,36 @@ public class DocumentService {
     public DocumentDto.DetailResponse performOcr(UUID id, UUID companyId, UUID currentUserId) {
         Document document = documentRepository.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> new AppException(DocumentErrorCode.DOCUMENT_NOT_FOUND));
+        if (document.getStatus() == DocumentStatus.VERIFIED || document.getStatus() == DocumentStatus.ARCHIVED
+                || document.getStatus() == DocumentStatus.DESTROYED || Boolean.TRUE.equals(document.getIsDigitallySigned())) {
+            throw new AppException(DocumentErrorCode.DOCUMENT_ALREADY_ARCHIVED);
+        }
 
         DocumentVersion currentVersion = document.getVersions().stream()
                 .filter(v -> Boolean.TRUE.equals(v.getIsCurrent()))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(() -> new AppException(DocumentErrorCode.DOCUMENT_VERSION_NOT_FOUND));
 
-        String fileUrl = currentVersion != null ? currentVersion.getFileUrl() : null;
+        DocumentSourceFile source = currentVersion.getSourceFile();
+        byte[] content = source != null && companyId.equals(source.getCompanyId()) ? source.getContent() : null;
+        String fileUrl = currentVersion.getFileUrl();
+        if (content == null && (fileUrl == null || !fileUrl.startsWith("https://"))) {
+            throw new AppException(DocumentErrorCode.SOURCE_FILE_NOT_FOUND);
+        }
         String docTypeCode = document.getDocumentType() != null ? document.getDocumentType().getCode() : "GENERAL_DOC";
 
         DocumentAiDto.OcrExtractRequest ocrReq = DocumentAiDto.OcrExtractRequest.builder()
                 .documentId(document.getId().toString())
                 .employeeId(document.getEmployeeId() != null ? document.getEmployeeId().toString() : null)
                 .documentType(docTypeCode)
-                .fileUrl(fileUrl)
+                .fileUrl(content == null ? fileUrl : null)
+                .fileBase64(content != null ? Base64.getEncoder().encodeToString(content) : null)
+                .pageFrom(currentVersion.getPageFrom())
+                .pageTo(currentVersion.getPageTo())
                 .build();
 
         var ocrOpt = documentAiClient.extractDocument(ocrReq);
+        int fieldsSaved = 0;
         if (ocrOpt.isPresent()) {
             DocumentAiDto.OcrExtractResponse ocrRes = ocrOpt.get();
             Map<String, Object> fields = ocrRes.getExtractedFields();
@@ -428,7 +462,7 @@ public class DocumentService {
                 List<DocumentMetadataField> metaFields = metadataFieldRepository.findAllByDocumentTypeIdOrderByDisplayOrderAsc(document.getDocumentType().getId());
                 for (DocumentMetadataField field : metaFields) {
                     Object valObj = fields.get(field.getFieldKey());
-                    if (valObj != null) {
+                    if (valObj != null && !valObj.toString().isBlank()) {
                         String valStr = String.valueOf(valObj);
                         final Document finalDoc = document;
                         DocumentMetadataValue metaVal = metadataValueRepository.findByDocumentIdAndFieldId(id, field.getId())
@@ -437,6 +471,7 @@ public class DocumentService {
                                         .field(field)
                                         .build());
 
+                        if (Boolean.TRUE.equals(metaVal.getIsVerified())) continue;
                         metaVal.setValue(valStr);
                         Double conf = confidences != null ? confidences.get(field.getFieldKey()) : null;
                         if (conf != null) {
@@ -446,12 +481,21 @@ public class DocumentService {
                         }
                         metaVal.setIsVerified(false);
                         metadataValueRepository.save(metaVal);
+                        fieldsSaved++;
                     }
                 }
             }
 
             log.info("Thực hiện OCR thành công cho tài liệu {} (Overall Confidence: {}%)",
                     document.getDocumentCode(), (int) (ocrRes.getOverallConfidence() * 100));
+        }
+        if (fieldsSaved == 0) {
+            throw new AppException(DocumentErrorCode.OCR_EXTRACTION_FAILED);
+        }
+        if (source != null && content != null && currentVersion.getPageFrom() == 1
+                && Objects.equals(currentVersion.getPageTo(), source.getTotalPages())) {
+            source.setOcrStatus(OcrStatus.COMPLETED);
+            source.setOcrRawText(ocrOpt.orElseThrow().getRawText());
         }
 
         return getDetailById(id, companyId);

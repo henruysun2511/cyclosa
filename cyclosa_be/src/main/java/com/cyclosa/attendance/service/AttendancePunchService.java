@@ -22,6 +22,7 @@ import com.cyclosa.common.exception.AppException;
 import com.cyclosa.common.util.SecurityUtils;
 import com.cyclosa.employee.dto.response.WorkAssignmentResponse;
 import com.cyclosa.employee.entity.Employee;
+import com.cyclosa.employee.service.FaceEnrollmentService;
 import com.cyclosa.employee.service.EmployeeAssignmentService;
 import com.cyclosa.employee.service.EmployeeService;
 import com.cyclosa.organization.dto.response.BranchResponse;
@@ -44,6 +45,7 @@ public class AttendancePunchService {
 
     private final AttendanceLogRepository attendanceLogRepository;
     private final ShiftAssignmentRepository shiftAssignmentRepository;
+    private final FaceEnrollmentService faceEnrollmentService;
     private final EmployeeService employeeService;
     private final EmployeeAssignmentService employeeAssignmentService;
     private final BranchService branchService;
@@ -73,15 +75,22 @@ public class AttendancePunchService {
         Optional<ShiftAssignment> assignmentOpt = shiftAssignmentRepository.findByEmployeeIdAndWorkDate(employee.getId(), today);
         UUID assignmentId = assignmentOpt.map(ShiftAssignment::getId).orElse(null);
 
-        // 3. Xác thực sinh trắc học AI (Khuôn mặt & Liveness)
-        VerificationResult verificationResult = VerificationResult.SUCCESS;
-        BigDecimal matchScore = BigDecimal.valueOf(95.0);
+        // 3. Xác thực sinh trắc học AI (Khuôn mặt & Liveness) - Fail-Closed
+        VerificationResult verificationResult = VerificationResult.LOW_IMAGE_QUALITY;
+        BigDecimal matchScore = BigDecimal.ZERO;
 
-        if (req.getLiveImageBase64() != null && !req.getLiveImageBase64().isBlank()) {
+        var enrolledEmbedding = faceEnrollmentService.getActiveEmbedding(employee.getId());
+
+        if (req.getLiveImageBase64() == null || req.getLiveImageBase64().isBlank()) {
+            log.warn("Nhân viên {} gửi yêu cầu chấm công thiếu ảnh khuôn mặt", employee.getEmployeeCode());
+        } else if (enrolledEmbedding.isEmpty()) {
+            verificationResult = VerificationResult.NO_ENROLLMENT;
+            log.warn("Nhân viên {} chưa đăng ký khuôn mặt / chưa có ảnh chân dung", employee.getEmployeeCode());
+        } else {
             AttendanceAiClient.FaceVerifyAiRequest aiReq = AttendanceAiClient.FaceVerifyAiRequest.builder()
                     .employee_id(employee.getId().toString())
                     .live_image_base64(req.getLiveImageBase64())
-                    .enrolled_template_ref(employee.getPortraitUrl())
+                    .enrolled_embedding(enrolledEmbedding.orElseThrow())
                     .liveness_check(attendanceProperties.isLivenessCheckRequired())
                     .threshold(attendanceProperties.getFaceMatchThreshold())
                     .build();
@@ -89,17 +98,26 @@ public class AttendancePunchService {
             Optional<AttendanceAiClient.FaceVerifyAiResult> aiResOpt = attendanceAiClient.verifyFace(aiReq);
             if (aiResOpt.isPresent()) {
                 AttendanceAiClient.FaceVerifyAiResult aiRes = aiResOpt.get();
-                matchScore = aiRes.getMatch_score() != null ? BigDecimal.valueOf(aiRes.getMatch_score()) : matchScore;
+                matchScore = aiRes.getMatch_score() != null ? BigDecimal.valueOf(aiRes.getMatch_score()) : BigDecimal.ZERO;
 
-                if ("LIVENESS_FAILED".equalsIgnoreCase(aiRes.getVerification_result())) {
+                if ("LIVENESS_FAILED".equalsIgnoreCase(aiRes.getVerification_result()) || Boolean.FALSE.equals(aiRes.getIs_live())) {
                     verificationResult = VerificationResult.LIVENESS_FAILED;
-                } else if ("FACE_MISMATCH".equalsIgnoreCase(aiRes.getVerification_result()) || Boolean.FALSE.equals(aiRes.getIs_matched())) {
-                    verificationResult = VerificationResult.FACE_MISMATCH;
+                } else if ("NO_ENROLLMENT".equalsIgnoreCase(aiRes.getVerification_result())) {
+                    verificationResult = VerificationResult.NO_ENROLLMENT;
                 } else if ("LOW_IMAGE_QUALITY".equalsIgnoreCase(aiRes.getVerification_result())) {
                     verificationResult = VerificationResult.LOW_IMAGE_QUALITY;
-                } else {
+                } else if ("FACE_MISMATCH".equalsIgnoreCase(aiRes.getVerification_result()) || Boolean.FALSE.equals(aiRes.getIs_matched())) {
+                    verificationResult = VerificationResult.FACE_MISMATCH;
+                } else if ("SUCCESS".equalsIgnoreCase(aiRes.getVerification_result())
+                        && Boolean.TRUE.equals(aiRes.getIs_matched())
+                        && (!attendanceProperties.isLivenessCheckRequired() || Boolean.TRUE.equals(aiRes.getIs_live()))) {
                     verificationResult = VerificationResult.SUCCESS;
+                } else {
+                    verificationResult = VerificationResult.AI_UNAVAILABLE;
                 }
+            } else {
+                verificationResult = VerificationResult.AI_UNAVAILABLE;
+                log.error("Dịch vụ AI xác thực khuôn mặt không phản hồi cho nhân viên {}", employee.getEmployeeCode());
             }
         }
 
@@ -136,13 +154,26 @@ public class AttendancePunchService {
             }
 
             // Kiểm tra dị thường GPS qua AI (tốc độ di chuyển, nhảy vọt tọa độ)
+            var history = attendanceLogRepository
+                    .findFirstByEmployeeIdAndVerificationResultAndLatitudeIsNotNullAndLongitudeIsNotNullAndOccurredAtBeforeOrderByOccurredAtDesc(
+                            employee.getId(), VerificationResult.SUCCESS, now)
+                    .map(previous -> List.of(java.util.Map.<String, Object>of(
+                            "latitude", previous.getLatitude(),
+                            "longitude", previous.getLongitude(),
+                            "occurred_at", previous.getOccurredAt().toString())))
+                    .orElseGet(List::of);
             AttendanceAiClient.AnomalyDetectAiRequest anomalyReq = AttendanceAiClient.AnomalyDetectAiRequest.builder()
                     .employee_id(employee.getId().toString())
                     .latitude(req.getLatitude().doubleValue())
                     .longitude(req.getLongitude().doubleValue())
                     .occurred_at(now.toString())
+                    .history_points(history)
                     .build();
-            attendanceAiClient.detectAnomaly(anomalyReq);
+            var anomaly = attendanceAiClient.detectAnomaly(anomalyReq);
+            if (verificationResult == VerificationResult.SUCCESS
+                    && anomaly.map(AttendanceAiClient.AnomalyDetectAiResult::getIs_suspicious).orElse(false)) {
+                verificationResult = VerificationResult.SUSPICIOUS_LOCATION;
+            }
         }
 
         // 5. Ghi log bất biến (Append-Only)

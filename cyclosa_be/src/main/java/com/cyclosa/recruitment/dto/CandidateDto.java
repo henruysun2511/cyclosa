@@ -81,6 +81,11 @@ public class CandidateDto {
         private String cvFileUrl;
         private String originalCvFileName;
         private String notes;
+        private Double yearsOfExperience;
+        private String education;
+        private List<String> highlightProjects;
+        private List<String> certifications;
+        private String parsedSummary;
 
         private List<ExperienceDto> workExperiences;
         private List<EducationDto> educations;
@@ -106,6 +111,11 @@ public class CandidateDto {
         private String notes;
         private Boolean isBlacklisted;
         private String blacklistReason;
+        private Double yearsOfExperience;
+        private String education;
+        private List<String> highlightProjects;
+        private List<String> certifications;
+        private String parsedSummary;
 
         private List<ExperienceDto> workExperiences;
         private List<EducationDto> educations;
@@ -134,6 +144,11 @@ public class CandidateDto {
         private Boolean isBlacklisted;
         private String blacklistReason;
         private String notes;
+        private Double yearsOfExperience;
+        private String education;
+        private List<String> highlightProjects;
+        private List<String> certifications;
+        private String parsedSummary;
         private List<ExperienceDto> workExperiences;
         private List<EducationDto> educations;
         private List<SkillDto> skills;

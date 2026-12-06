@@ -39,6 +39,7 @@ import java.util.stream.Collectors;
 public class AssistantService {
 
     private final AssistantAiClient assistantAiClient;
+    private final AssistantHrDataService assistantHrDataService;
     private final EmployeeRepository employeeRepository;
     private final AiConversationRepository conversationRepository;
     private final AiMessageRepository messageRepository;
@@ -65,7 +66,7 @@ public class AssistantService {
         // 1. Quản lý Cuộc hội thoại (Tìm phiên cũ hoặc tạo mới)
         AiConversation conversation;
         if (request.getConversationId() != null) {
-            conversation = conversationRepository.findByIdAndUserId(request.getConversationId(), currentUserId)
+            conversation = conversationRepository.findByIdAndUserIdAndCompanyId(request.getConversationId(), currentUserId, companyId)
                     .orElseThrow(() -> new AppException(AssistantErrorCode.CONVERSATION_NOT_FOUND));
         } else {
             String title = query.length() > 50 ? query.substring(0, 50) + "..." : query;
@@ -92,6 +93,7 @@ public class AssistantService {
         int startIdx = Math.max(0, previousMessages.size() - 6);
         for (int i = startIdx; i < previousMessages.size(); i++) {
             AiMessage msg = previousMessages.get(i);
+            if (msg.getId().equals(userMessage.getId())) continue;
             conversationHistory.add(AssistantAiDto.ChatMessage.builder()
                     .role(msg.getRole().name().toLowerCase())
                     .content(msg.getContent())
@@ -136,15 +138,49 @@ public class AssistantService {
                 .companyId(companyId.toString())
                 .build();
 
+        List<AssistantAiDto.KnowledgeDocItem> knowledgeDocs = new ArrayList<>();
+        try {
+            List<KnowledgeBaseDocument> activeDocs = knowledgeDocumentRepository
+                    .findAllByCompanyIdAndStatus(companyId, KnowledgeDocumentStatus.ACTIVE);
+            for (KnowledgeBaseDocument kbDoc : activeDocs) {
+                List<KnowledgeBaseChunk> chunks = knowledgeChunkRepository
+                        .findAllByDocumentIdOrderByChunkIndexAsc(kbDoc.getId());
+                for (KnowledgeBaseChunk chunk : chunks) {
+                    if (knowledgeDocs.size() >= 50) break;
+                    knowledgeDocs.add(AssistantAiDto.KnowledgeDocItem.builder()
+                            .id(chunk.getId().toString())
+                            .title(kbDoc.getTitle())
+                            .section(chunk.getSectionRef() != null ? chunk.getSectionRef() : kbDoc.getCategory().name())
+                            .content(chunk.getContent())
+                            .keywords(List.of(kbDoc.getTitle().toLowerCase(), kbDoc.getCategory().name().toLowerCase()))
+                            .build());
+                }
+                if (knowledgeDocs.size() >= 50) break;
+            }
+        } catch (Exception e) {
+            log.warn("Không thể nạp tài liệu tri thức công ty cho RAG: {}", e.getMessage());
+        }
+
         AssistantAiDto.ChatRequest chatReq = AssistantAiDto.ChatRequest.builder()
                 .query(query)
                 .userContext(userContext)
                 .conversationHistory(conversationHistory)
+                .knowledgeDocuments(knowledgeDocs)
                 .build();
 
         // 5. Gọi AI Microservice
         long startTime = System.currentTimeMillis();
         Optional<AssistantAiDto.ChatResponseData> resultOpt = assistantAiClient.chat(chatReq);
+        if (resultOpt.isPresent() && "in_scope_data".equals(resultOpt.get().getIntent())
+                && resultOpt.get().getFunctionCalled() != null) {
+            String function = resultOpt.get().getFunctionCalled();
+            UUID employeeIdUuid = empOpt.map(Employee::getId).orElse(null);
+            Map<String, Object> data = assistantHrDataService.findData(function, query, companyId, employeeIdUuid);
+            if (!data.isEmpty()) {
+                chatReq.setLiveContext(Map.of(function, data));
+                resultOpt = assistantAiClient.chat(chatReq);
+            }
+        }
         long latencyMs = System.currentTimeMillis() - startTime;
 
         AssistantAiDto.ChatResponseData aiResult;
@@ -202,7 +238,7 @@ public class AssistantService {
                 .companyId(companyId)
                 .userId(currentUserId)
                 .feature("CHATBOT")
-                .modelName("gemini-1.5-pro")
+                .modelName("gemini-3.5-flash-lite")
                 .latencyMs((int) latencyMs)
                 .promptTokens(query.length() / 4)
                 .completionTokens(aiResult.getResponse().length() / 4)
@@ -253,7 +289,8 @@ public class AssistantService {
     @Transactional(readOnly = true)
     public ConversationDetailResponse getConversationById(UUID conversationId) {
         UUID currentUserId = SecurityUtils.getCurrentUserId();
-        AiConversation conversation = conversationRepository.findByIdAndUserId(conversationId, currentUserId)
+        AiConversation conversation = conversationRepository.findByIdAndUserIdAndCompanyId(
+                        conversationId, currentUserId, SecurityUtils.getCurrentUserCompanyId())
                 .orElseThrow(() -> new AppException(AssistantErrorCode.CONVERSATION_NOT_FOUND));
 
         List<AiMessage> messages = messageRepository.findAllByConversationIdOrderByCreatedAtAsc(conversationId);
@@ -263,15 +300,20 @@ public class AssistantService {
     @Transactional
     public void deleteConversation(UUID conversationId) {
         UUID currentUserId = SecurityUtils.getCurrentUserId();
-        AiConversation conversation = conversationRepository.findByIdAndUserId(conversationId, currentUserId)
+        AiConversation conversation = conversationRepository.findByIdAndUserIdAndCompanyId(
+                        conversationId, currentUserId, SecurityUtils.getCurrentUserCompanyId())
                 .orElseThrow(() -> new AppException(AssistantErrorCode.CONVERSATION_NOT_FOUND));
         conversationRepository.delete(conversation);
     }
 
     @Transactional
     public void submitFeedback(UUID messageId, MessageFeedbackRequestDto feedbackDto) {
-        AiMessage message = messageRepository.findById(messageId)
+        AiMessage message = messageRepository.findByIdAndConversation_UserIdAndConversation_CompanyId(
+                        messageId, SecurityUtils.getCurrentUserId(), SecurityUtils.getCurrentUserCompanyId())
                 .orElseThrow(() -> new AppException(AssistantErrorCode.MESSAGE_NOT_FOUND));
+        if (message.getRole() != AiMessageRole.ASSISTANT) {
+            throw new AppException(AssistantErrorCode.MESSAGE_NOT_FOUND);
+        }
         message.setFeedback(feedbackDto.getFeedback());
         message.setFeedbackNote(feedbackDto.getNote());
         messageRepository.save(message);

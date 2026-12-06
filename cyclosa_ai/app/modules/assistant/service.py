@@ -1,3 +1,5 @@
+import json
+import re
 import time
 import logging
 from typing import Dict, Any, List, Optional
@@ -36,6 +38,17 @@ class AssistantAiService:
         # BƯỚC 1: INTENT GUARD & SAFETY CHECK
         # ==========================================
         intent_res = IntentGuard.classify(query)
+        if intent_res.intent == "out_of_scope" and re.fullmatch(
+            r"(?:còn\s+)?(?:tháng|năm)\s+(?:trước|này)(?:\s+thì\s+sao)?[?.!]*",
+            query.lower(),
+        ):
+            previous = next(
+                (message.content for message in reversed(request.conversation_history or [])
+                 if message.role.lower() == "user"),
+                "",
+            )
+            if previous:
+                intent_res = IntentGuard.classify(f"{previous}\n{query}")
         intent = intent_res.intent
 
         # Trường hợp 1: Ngoài phạm vi hỗ trợ hoặc phát hiện vi phạm
@@ -58,8 +71,20 @@ class AssistantAiService:
             success, answer_text, data = FunctionRegistry.execute(
                 function_name=func_name,
                 user_context=user,
-                query=query
+                query=query,
+                live_context=request.live_context,
             )
+
+            chart_config_str: Optional[str] = None
+            if isinstance(data, dict):
+                chart_items = data.get("chartItems") or data.get("chart_items")
+                if isinstance(chart_items, list) and len(chart_items) > 0:
+                    chart_title = data.get("chartTitle") or data.get("heading") or "Biểu đồ thống kê"
+                    chart_type = data.get("chartType") or data.get("chart_type") or "horizontal_bar"
+                    chart_config_str = json.dumps(
+                        {"type": chart_type, "title": chart_title, "items": chart_items},
+                        ensure_ascii=False,
+                    )
 
             exec_time = int((time.time() - start_time) * 1000)
             return ChatResponseData(
@@ -67,6 +92,7 @@ class AssistantAiService:
                 intent="in_scope_data",
                 function_called=func_name,
                 function_args={"employee_id": user.employee_id, "roles": user.roles},
+                chart_config=chart_config_str,
                 citations=[],
                 execution_time_ms=exec_time
             )
@@ -74,7 +100,8 @@ class AssistantAiService:
         # ==========================================
         # BƯỚC 3: RAG KNOWLEDGE BASE (IN_SCOPE_POLICY)
         # ==========================================
-        citations = RagKnowledgeBase.get_citations(query, top_k=2)
+        extra_docs = [doc.model_dump() for doc in (request.knowledge_documents or [])]
+        citations = RagKnowledgeBase.get_citations(query, top_k=2, extra_documents=extra_docs)
 
         if citations:
             # Xây dựng ngữ cảnh RAG từ các tài liệu tìm thấy

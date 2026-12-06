@@ -243,6 +243,12 @@ export const digitalRecordsApi = baseApi.injectEndpoints({
       providesTags: (_res, _err, id) => [{ type: 'DigitalDocument', id }],
     }),
 
+    getSourceFileContent: builder.query<{ mimeType: string; base64: string }, string>({
+      query: (id) => `/document-uploads/${id}/content`,
+      transformResponse: (res: ApiResponse<{ mimeType: string; base64: string }>) => res.data,
+      keepUnusedDataFor: 0,
+    }),
+
     createDocument: builder.mutation<DocumentSummary, CreateDocumentRequest>({
       query: (body) => ({
         url: '/documents',
@@ -450,6 +456,7 @@ export const {
   useDeleteDossierMutation,
   useGetDocumentsQuery,
   useGetDocumentDetailQuery,
+  useGetSourceFileContentQuery,
   useCreateDocumentMutation,
   usePerformDocumentOcrMutation,
   useVerifyDocumentMetadataMutation,

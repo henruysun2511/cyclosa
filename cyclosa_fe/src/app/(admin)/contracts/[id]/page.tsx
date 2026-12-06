@@ -327,7 +327,7 @@ export default function ContractDetailPage({ params }: PageProps) {
           {isApproved && canManage && (
             <Button
               size="sm"
-              className="h-8.5 text-xs gap-1.5 bg-purple-600 hover:bg-purple-700 text-white font-semibold shadow-xs"
+              className="h-8.5 text-xs gap-1.5 bg-primary hover:bg-primary/90 text-white font-semibold shadow-xs"
               onClick={() => handleAction("send-signing")}
               disabled={isSendingSigning}
             >

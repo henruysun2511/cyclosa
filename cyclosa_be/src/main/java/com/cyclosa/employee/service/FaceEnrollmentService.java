@@ -2,6 +2,7 @@ package com.cyclosa.employee.service;
 
 import com.cyclosa.auth.entity.User;
 import com.cyclosa.auth.service.UserService;
+import com.cyclosa.attendance.service.AttendanceBiometricService;
 import com.cyclosa.common.exception.AppException;
 import com.cyclosa.employee.dto.request.EnrollFaceRequest;
 import com.cyclosa.employee.dto.response.FaceEnrollmentResponse;
@@ -21,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -33,6 +35,12 @@ public class FaceEnrollmentService {
     private final FaceEnrollmentRepository faceEnrollmentRepository;
     private final UserService userService;
     private final EmployeeMapper employeeMapper;
+    private final AttendanceBiometricService attendanceBiometricService;
+
+    public Optional<List<Double>> getActiveEmbedding(UUID employeeId) {
+        return faceEnrollmentRepository.findByEmployeeIdAndRevokedAtIsNull(employeeId)
+                .map(FaceEnrollment::getEmbedding).filter(embedding -> !embedding.isEmpty());
+    }
 
     public FaceEnrollmentResponse getFaceEnrollment(UUID employeeId) {
         if (!employeeRepository.existsById(employeeId)) {
@@ -48,35 +56,27 @@ public class FaceEnrollmentService {
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new AppException(EmployeeErrorCode.EMPLOYEE_NOT_FOUND));
 
-        if (Boolean.FALSE.equals(request.getConsentGiven())) {
+        if (!Boolean.TRUE.equals(request.getConsentGiven())) {
             throw new AppException(EmployeeErrorCode.FACE_CONSENT_REQUIRED);
         }
 
-        if (request.getQualityScore() != null && request.getQualityScore().compareTo(new BigDecimal("70.00")) < 0) {
+        var sample = attendanceBiometricService.extractEnrollmentSample(employeeId, request.getImageBase64())
+                .orElseThrow(() -> new AppException(EmployeeErrorCode.FACE_QUALITY_TOO_LOW));
+        if (sample.qualityScore() < 70.0) {
             throw new AppException(EmployeeErrorCode.FACE_QUALITY_TOO_LOW);
         }
 
-        if (Boolean.FALSE.equals(request.getLivenessVerified())) {
-            throw new AppException(EmployeeErrorCode.FACE_LIVENESS_FAILED);
-        }
-
-        // Thu hồi mẫu cũ nếu có
-        Optional<FaceEnrollment> oldOpt = faceEnrollmentRepository.findByEmployeeIdAndRevokedAtIsNull(employeeId);
-        oldOpt.ifPresent(old -> {
-            old.setRevokedAt(LocalDateTime.now());
-            old.setRevokeReason("Cập nhật mẫu sinh trắc mới");
-            faceEnrollmentRepository.save(old);
-        });
-
         LocalDateTime now = LocalDateTime.now();
-        FaceEnrollment enrollment = FaceEnrollment.builder()
-                .employee(employee)
-                .templateRef(request.getTemplateRef().trim())
-                .qualityScore(request.getQualityScore() != null ? request.getQualityScore() : new BigDecimal("85.00"))
-                .livenessVerified(Boolean.TRUE.equals(request.getLivenessVerified()))
-                .consentGivenAt(now)
-                .enrolledAt(now)
-                .build();
+        FaceEnrollment enrollment = faceEnrollmentRepository.findByEmployeeId(employeeId)
+                .orElseGet(() -> FaceEnrollment.builder().employee(employee).build());
+        enrollment.setTemplateRef(UUID.randomUUID().toString());
+        enrollment.setEmbedding(sample.embedding());
+        enrollment.setQualityScore(BigDecimal.valueOf(sample.qualityScore()));
+        enrollment.setLivenessVerified(false);
+        enrollment.setConsentGivenAt(now);
+        enrollment.setEnrolledAt(now);
+        enrollment.setRevokedAt(null);
+        enrollment.setRevokeReason(null);
 
         FaceEnrollment saved = faceEnrollmentRepository.save(enrollment);
         return employeeMapper.toFaceEnrollmentResponse(saved);
@@ -88,6 +88,7 @@ public class FaceEnrollmentService {
                 .orElseThrow(() -> new AppException(EmployeeErrorCode.FACE_ENROLLMENT_NOT_FOUND));
 
         enrollment.setRevokedAt(LocalDateTime.now());
+        enrollment.setEmbedding(null);
         enrollment.setRevokeReason(reason != null ? reason : "Thu hồi theo yêu cầu quản trị viên");
         faceEnrollmentRepository.save(enrollment);
     }
@@ -110,6 +111,7 @@ public class FaceEnrollmentService {
                 .orElseThrow(() -> new AppException(EmployeeErrorCode.FACE_ENROLLMENT_NOT_FOUND));
 
         enrollment.setRevokedAt(LocalDateTime.now());
+        enrollment.setEmbedding(null);
         enrollment.setRevokeReason("EMPLOYEE_REQUEST");
         faceEnrollmentRepository.save(enrollment);
     }

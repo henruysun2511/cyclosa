@@ -118,6 +118,10 @@ export const attendanceApi = baseApi.injectEndpoints({
     }),
 
     // ── 3. Chấm Công Trực Tuyến & Log (Punch & Logs) ───────────────────────────
+    enrollMyFace: builder.mutation<ApiResponse<unknown>, { imageBase64: string; consentGiven: boolean }>({
+      query: (body) => ({ url: "/me/face-enrollment", method: "POST", body }),
+    }),
+
     punchCheckIn: builder.mutation<ApiResponse<AttendanceLogResponse>, CheckInRequest>({
       query: (body) => ({
         url: "/attendance/check-in",
@@ -373,6 +377,7 @@ export const attendanceApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useEnrollMyFaceMutation,
   useGetShiftsQuery,
   useGetShiftByIdQuery,
   useCreateShiftMutation,

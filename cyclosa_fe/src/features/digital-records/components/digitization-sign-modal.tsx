@@ -94,15 +94,17 @@ export function DigitizationSignModal({ document, open, onOpenChange, onSuccess 
                 <Label htmlFor="signature" className="text-xs font-semibold">
                   Chứng thư số / Token chữ ký số điện tử *
                 </Label>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleUseMockCert}
-                  className="h-6 text-[11px] text-teal-600 border-teal-200 hover:bg-teal-50"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 mr-1" /> Cấp chữ ký số thử nghiệm
-                </Button>
+                {process.env.NODE_ENV !== "production" && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleUseMockCert}
+                    className="h-6 text-[11px] text-teal-600 border-teal-200 hover:bg-teal-50"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 mr-1" /> Cấp chữ ký số thử nghiệm (Dev)
+                  </Button>
+                )}
               </div>
               <Textarea
                 id="signature"

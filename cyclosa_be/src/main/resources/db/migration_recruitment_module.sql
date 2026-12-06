@@ -112,6 +112,13 @@ CREATE TABLE IF NOT EXISTS candidates (
     deleted_at TIMESTAMP WITH TIME ZONE
 );
 
+ALTER TABLE candidates
+    ADD COLUMN IF NOT EXISTS years_of_experience DOUBLE PRECISION,
+    ADD COLUMN IF NOT EXISTS education TEXT,
+    ADD COLUMN IF NOT EXISTS highlight_projects JSONB,
+    ADD COLUMN IF NOT EXISTS certifications JSONB,
+    ADD COLUMN IF NOT EXISTS parsed_summary TEXT;
+
 CREATE INDEX IF NOT EXISTS idx_candidates_email ON candidates(email);
 CREATE INDEX IF NOT EXISTS idx_candidates_phone ON candidates(phone);
 

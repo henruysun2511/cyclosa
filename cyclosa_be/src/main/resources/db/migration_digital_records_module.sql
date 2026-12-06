@@ -110,6 +110,8 @@ CREATE TABLE IF NOT EXISTS document_source_files (
     deleted_at TIMESTAMP
 );
 
+ALTER TABLE document_source_files ADD COLUMN IF NOT EXISTS content BYTEA;
+
 CREATE INDEX IF NOT EXISTS idx_doc_source_company ON document_source_files(company_id);
 CREATE INDEX IF NOT EXISTS idx_doc_source_quality ON document_source_files(quality_status);
 CREATE INDEX IF NOT EXISTS idx_doc_source_ocr ON document_source_files(ocr_status);

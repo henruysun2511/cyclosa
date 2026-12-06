@@ -6,6 +6,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 public enum VerificationResult {
     SUCCESS,
     OUT_OF_RANGE,
+    SUSPICIOUS_LOCATION,
+    AI_UNAVAILABLE,
     FACE_MISMATCH,
     LIVENESS_FAILED,
     NO_ENROLLMENT,

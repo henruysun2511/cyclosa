@@ -14,6 +14,7 @@ class DocumentQualityCheckRequest(BaseModel):
 
 
 class DocumentQualityCheckResult(BaseModel):
+    total_pages: int = 1
     dpi: int = Field(..., description="Chỉ số độ phân giải DPI tính toán được")
     is_dpi_valid: bool = Field(..., description="DPI có đạt chuẩn Thông tư 05/2025/TT-BNV (>= 300 DPI) không")
     is_blurry: bool = Field(..., description="Tệp có bị mờ/nhòe không đạt chất lượng hay không")
@@ -39,6 +40,8 @@ class OcrExtractRequest(BaseModel):
     document_type: str = Field("GENERAL_DOC", description="Loại hồ sơ: CCCD, DIPLOMA, LABOR_CONTRACT, HEALTH_CERT, GENERAL_DOC")
     employee_id: Optional[str] = Field(None, description="Mã nhân viên sở hữu hồ sơ")
     document_id: Optional[str] = Field(None, description="Mã tài liệu số hóa trong kho")
+    page_from: Optional[int] = Field(None, ge=1)
+    page_to: Optional[int] = Field(None, ge=1)
 
 
 class CccdExtractedData(BaseModel):

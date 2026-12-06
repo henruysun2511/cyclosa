@@ -45,29 +45,42 @@ export function ChatWindow() {
   // RTK Query API hooks
   const { data: convsData, isLoading: loadingConvs } =
     useGetConversationsQuery();
-  const { data: convDetailData, isLoading: loadingDetail } =
-    useGetConversationByIdQuery(selectedConversationId || "", {
-      skip: !selectedConversationId,
-    });
+  const {
+    currentData: convDetailData,
+    isFetching: loadingDetail,
+    refetch: refetchDetail,
+  } = useGetConversationByIdQuery(selectedConversationId || "", {
+    skip: !selectedConversationId,
+  });
   const [chatMutation, { isLoading: isSending }] = useChatMutation();
   const [deleteConversationApi] = useDeleteConversationMutation();
 
-  // Local optimistic messages for real-time responsiveness
-  const [localMessages, setLocalMessages] = useState<MessageDetail[]>([]);
+  // Local optimistic messages so user question & AI answer render immediately upon response
+  const [optimisticMessages, setOptimisticMessages] = useState<MessageDetail[]>([]);
+  const savedMessages = convDetailData?.data?.messages;
 
+  // Khi savedMessages từ server đã chứa tin nhắn mới nhất thì đồng bộ bỏ bản optimistic trùng
   useEffect(() => {
-    if (convDetailData?.data?.messages) {
-      setLocalMessages(convDetailData.data.messages);
+    if (!savedMessages || savedMessages.length === 0 || optimisticMessages.length === 0) return;
+    const savedIds = new Set(savedMessages.map((m) => m.id));
+    const hasSynced = optimisticMessages.some((m) => m.role === "ASSISTANT" && savedIds.has(m.id));
+    if (hasSynced) {
+      setOptimisticMessages([]);
     }
-  }, [convDetailData]);
+  }, [savedMessages, optimisticMessages]);
+
+  const localMessages =
+    optimisticMessages.length > 0
+      ? [...(savedMessages ?? []), ...optimisticMessages]
+      : (savedMessages ?? []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [localMessages, isSending]);
+  }, [savedMessages, optimisticMessages, isSending]);
 
   const handleNewChat = () => {
     setSelectedConversationId(null);
-    setLocalMessages([]);
+    setOptimisticMessages([]);
     setInputQuery("");
   };
 
@@ -78,13 +91,14 @@ export function ChatWindow() {
     setInputQuery("");
 
     // Optimistic user message
+    const tempUserId = `pending-user-${Date.now()}`;
     const tempUserMsg: MessageDetail = {
-      id: "temp_user_" + Date.now(),
+      id: tempUserId,
       role: "USER",
       content: text,
       createdAt: new Date().toISOString(),
     };
-    setLocalMessages((prev) => [...prev, tempUserMsg]);
+    setOptimisticMessages((prev) => [...prev, tempUserMsg]);
 
     try {
       const res = await chatMutation({
@@ -93,32 +107,31 @@ export function ChatWindow() {
       }).unwrap();
 
       if (res.data) {
-        if (!selectedConversationId) {
-          setSelectedConversationId(res.data.conversationId);
-        }
-
-        const assistantMsg: MessageDetail = {
-          id: res.data.messageId,
+        const aiMsg: MessageDetail = {
+          id: res.data.messageId || `assistant-${Date.now()}`,
           role: "ASSISTANT",
           content: res.data.response,
-          responseType: res.data.intent as any,
-          functionCalls: res.data.functionCalled,
-          sourceDocuments: res.data.citations
-            ? JSON.stringify(res.data.citations)
-            : undefined,
+          sourceDocuments:
+            res.data.citations && res.data.citations.length > 0
+              ? JSON.stringify(res.data.citations)
+              : undefined,
           chartConfig: res.data.chartConfig,
           createdAt: new Date().toISOString(),
         };
-        setLocalMessages((prev) => [...prev, assistantMsg]);
+        setOptimisticMessages((prev) => [...prev, aiMsg]);
+
+        if (!selectedConversationId) {
+          setSelectedConversationId(res.data.conversationId);
+        } else {
+          refetchDetail();
+        }
       }
     } catch {
+      setOptimisticMessages((prev) => prev.filter((m) => m.id !== tempUserId));
       toast.error(
         "Không thể gửi câu hỏi đến Trợ lý AI. Vui lòng kiểm tra lại kết nối."
       );
-      // Remove temporary message on error
-      setLocalMessages((prev) =>
-        prev.filter((m) => m.id !== tempUserMsg.id)
-      );
+      setInputQuery(text);
     }
   };
 
@@ -147,6 +160,7 @@ export function ChatWindow() {
         <div className="p-3 border-b border-border space-y-2">
           <Button
             onClick={handleNewChat}
+            disabled={isSending}
             className="w-full justify-start gap-2 shadow-xs"
             variant="default"
           >
@@ -182,7 +196,12 @@ export function ChatWindow() {
               return (
                 <div
                   key={conv.id}
-                  onClick={() => setSelectedConversationId(conv.id)}
+                  onClick={() => {
+                    if (!isSending) {
+                      setOptimisticMessages([]);
+                      setSelectedConversationId(conv.id);
+                    }
+                  }}
                   className={cn(
                     "flex items-center justify-between p-2.5 rounded-xl cursor-pointer text-xs transition-all group",
                     isSelected
@@ -198,6 +217,7 @@ export function ChatWindow() {
                     variant="ghost"
                     size="icon-xs"
                     onClick={(e) => handleDeleteConversation(e, conv.id)}
+                    disabled={isSending}
                     className="opacity-0 group-hover:opacity-100 h-6 w-6 text-muted-foreground hover:text-destructive transition-opacity"
                     title="Xóa"
                   >
@@ -219,7 +239,7 @@ export function ChatWindow() {
               <SpiderIcon className="h-4 w-4" />
             </div>
             <div>
-              <span className="font-semibold text-sm text-foreground">CYCLOSA AI Copilot</span>
+              <span className="font-semibold text-sm text-foreground">AI Cyclosa</span>
             </div>
           </div>
         </div>

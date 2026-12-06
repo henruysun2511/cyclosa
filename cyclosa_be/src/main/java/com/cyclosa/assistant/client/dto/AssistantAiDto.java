@@ -58,6 +58,20 @@ public class AssistantAiDto {
     @NoArgsConstructor
     @AllArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class KnowledgeDocItem {
+        private String id;
+        private String title;
+        private String section;
+        private String content;
+        private List<String> keywords;
+    }
+
+    @Getter
+    @Setter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class ChatRequest {
         private String query;
 
@@ -66,6 +80,12 @@ public class AssistantAiDto {
 
         @JsonProperty("conversation_history")
         private List<ChatMessage> conversationHistory;
+
+        @JsonProperty("knowledge_documents")
+        private List<KnowledgeDocItem> knowledgeDocuments;
+
+        @JsonProperty("live_context")
+        private Map<String, Object> liveContext;
     }
 
     @Getter

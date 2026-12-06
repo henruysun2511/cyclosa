@@ -101,9 +101,12 @@ public class CandidateController {
     @Operation(summary = "Tải lên file CV (PDF/DOCX) để AI tự động trích xuất thông tin hồ sơ")
     public ResponseEntity<ApiResponse<CandidateDto.CreateRequest>> parseCvWithAi(
             @RequestParam("file") MultipartFile file,
-            @RequestParam("companyId") UUID companyId
+            @RequestParam(value = "companyId", required = false) UUID companyId
     ) {
-        CandidateDto.CreateRequest response = candidateService.parseCvWithAi(file, companyId);
+        UUID effectiveCompanyId = companyId != null
+                ? companyId
+                : com.cyclosa.common.util.SecurityUtils.getCurrentUserCompanyId();
+        CandidateDto.CreateRequest response = candidateService.parseCvWithAi(file, effectiveCompanyId);
         return ResponseEntity.ok(ApiResponse.ok(response, "Bóc tách thông tin CV bằng AI thành công"));
     }
 }

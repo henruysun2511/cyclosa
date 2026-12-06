@@ -43,6 +43,43 @@ import type {
   PublicApplyPayload,
 } from "../types/recruitment.types";
 
+type ApplicationApiDto = Omit<ApplicationDto, "aiMatchScore" | "aiScreeningLog"> & {
+  aiMatchingScore?: number | null;
+  aiSummary?: string | null;
+  aiScreenedAt?: string | null;
+  aiMatchScore?: number | null;
+  aiScreeningLog?: AiScreeningLogDto | null;
+};
+
+type CvScreenApiResponse = {
+  matching_score: number;
+  summary?: string;
+  strengths?: string[];
+  weaknesses?: string[];
+  missing_skills?: string[];
+  recommendation?: string;
+};
+
+function toApplicationDto(application: ApplicationApiDto): ApplicationDto {
+  const { aiMatchingScore, aiSummary, aiScreenedAt, aiMatchScore, aiScreeningLog, ...fields } = application;
+  const score = aiMatchScore ?? aiMatchingScore ?? aiScreeningLog?.score;
+
+  if (typeof score !== "number" || !Number.isFinite(score)) {
+    return fields;
+  }
+
+  return {
+    ...fields,
+    aiMatchScore: score,
+    aiScreeningLog: {
+      ...aiScreeningLog,
+      score,
+      notes: aiScreeningLog?.notes ?? aiSummary ?? undefined,
+      screenedAt: aiScreeningLog?.screenedAt ?? aiScreenedAt ?? undefined,
+    },
+  };
+}
+
 export const recruitmentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // ═══════════════════════════════════════════════════════════════════════════
@@ -397,7 +434,10 @@ export const recruitmentApi = baseApi.injectEndpoints({
           method: "GET",
         };
       },
-      transformResponse: (res: ApiResponse<PageData<ApplicationDto>>) => res.data,
+      transformResponse: (res: ApiResponse<PageData<ApplicationApiDto>>) => ({
+        ...res.data,
+        items: res.data.items.map(toApplicationDto),
+      }),
       providesTags: (result) =>
         result
           ? [
@@ -409,7 +449,7 @@ export const recruitmentApi = baseApi.injectEndpoints({
 
     getApplicationById: builder.query<ApplicationDto, string>({
       query: (id) => `/recruitment/applications/${id}`,
-      transformResponse: (res: ApiResponse<ApplicationDto>) => res.data,
+      transformResponse: (res: ApiResponse<ApplicationApiDto>) => toApplicationDto(res.data),
       providesTags: (_res, _err, id) => [{ type: "Application", id }],
     }),
 
@@ -419,7 +459,7 @@ export const recruitmentApi = baseApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      transformResponse: (res: ApiResponse<ApplicationDto>) => res.data,
+      transformResponse: (res: ApiResponse<ApplicationApiDto>) => toApplicationDto(res.data),
       invalidatesTags: [
         { type: "Application", id: "LIST" },
         { type: "JobOpening", id: "LIST" },
@@ -435,7 +475,7 @@ export const recruitmentApi = baseApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      transformResponse: (res: ApiResponse<ApplicationDto>) => res.data,
+      transformResponse: (res: ApiResponse<ApplicationApiDto>) => toApplicationDto(res.data),
       invalidatesTags: (_res, _err, { id }) => [
         { type: "Application", id },
         { type: "Application", id: "LIST" },
@@ -451,7 +491,7 @@ export const recruitmentApi = baseApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      transformResponse: (res: ApiResponse<ApplicationDto>) => res.data,
+      transformResponse: (res: ApiResponse<ApplicationApiDto>) => toApplicationDto(res.data),
       invalidatesTags: (_res, _err, { id }) => [
         { type: "Application", id },
         { type: "Application", id: "LIST" },
@@ -467,7 +507,7 @@ export const recruitmentApi = baseApi.injectEndpoints({
         method: "POST",
         body: { notes },
       }),
-      transformResponse: (res: ApiResponse<ApplicationDto>) => res.data,
+      transformResponse: (res: ApiResponse<ApplicationApiDto>) => toApplicationDto(res.data),
       invalidatesTags: (_res, _err, { id }) => [
         { type: "Application", id },
         { type: "Application", id: "LIST" },
@@ -479,7 +519,14 @@ export const recruitmentApi = baseApi.injectEndpoints({
         url: `/recruitment/applications/${applicationId}/ai-screen`,
         method: "POST",
       }),
-      transformResponse: (res: ApiResponse<AiScreeningLogDto>) => res.data,
+      transformResponse: ({ data }: ApiResponse<CvScreenApiResponse>, _meta, applicationId) => ({
+        applicationId,
+        score: data.matching_score,
+        notes: data.summary,
+        strengths: data.strengths,
+        weaknesses: data.weaknesses ?? data.missing_skills,
+        recommendation: data.recommendation,
+      }),
       invalidatesTags: (_res, _err, applicationId) => [
         { type: "Application", id: applicationId },
         { type: "Application", id: "LIST" },

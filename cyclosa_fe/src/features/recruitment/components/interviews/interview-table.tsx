@@ -200,7 +200,7 @@ export function InterviewTable({
 
                     {/* Nút vào Phiếu chấm điểm Blind Grading */}
                     <TableCell className="text-center">
-                      <Button asChild variant="outline" size="sm" className="h-7 text-xs gap-1 border-purple-200 text-purple-700 hover:bg-purple-50">
+                      <Button asChild variant="outline" size="sm" className="h-7 text-xs gap-1 border-primary/25 text-primary hover:bg-primary/5">
                         <Link href={`/recruitment/interviews/${item.id}/scorecard`}>
                           <Lock className="h-3 w-3" />
                           <span>Chấm điểm</span>

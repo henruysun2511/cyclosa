@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -19,19 +19,12 @@ import {
   LogOut,
   Shield,
   UserCheck,
+  KeyRound,
 } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { SpiderIcon } from "@/components/shared";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { logout } from "@/store/slices/auth.slice";
-import { useLogoutMutation } from "@/features/auth/api/auth-api";
+import { useLogoutMutation, useGetMeQuery } from "@/features/auth/api/auth-api";
 import { toast } from "sonner";
 
 export interface EmployeeNavHubProps {
@@ -56,7 +49,49 @@ export function EmployeeNavHub({ onSelectTab }: EmployeeNavHubProps) {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const authUser = useAppSelector((state) => state.auth.user);
-  const [logoutApi] = useLogoutMutation();
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const { data: meResponse } = useGetMeQuery(undefined, { skip: !isAuthenticated });
+  const userProfile = meResponse?.data;
+  const [logoutApi, { isLoading: isLoggingOut }] = useLogoutMutation();
+
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
+    };
+    if (userMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [userMenuOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    setUserMenuOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    hoverTimeoutRef.current = setTimeout(() => {
+      setUserMenuOpen(false);
+    }, 150);
+  };
 
   const handleLogout = async () => {
     try {
@@ -65,7 +100,10 @@ export function EmployeeNavHub({ onSelectTab }: EmployeeNavHubProps) {
       // Ignored
     } finally {
       dispatch(logout());
-      toast.success("Đã đăng xuất thành công");
+      setUserMenuOpen(false);
+      toast.success("Đăng xuất thành công", {
+        description: "Hẹn gặp lại bạn trong phiên làm việc tiếp theo.",
+      });
       router.replace("/login");
     }
   };
@@ -134,7 +172,7 @@ export function EmployeeNavHub({ onSelectTab }: EmployeeNavHubProps) {
       id: "payroll-payslips",
       title: "Phiếu lương & Thu nhập",
       icon: Banknote,
-      href: "/me/payslips",
+      href: "/me/payroll",
     },
     // Hàng 2
     {
@@ -153,7 +191,7 @@ export function EmployeeNavHub({ onSelectTab }: EmployeeNavHubProps) {
       id: "workplace-space",
       title: "Không gian làm việc",
       icon: Building2,
-      href: "/me/workplace/map",
+      href: "/me/workplace",
     },
     {
       id: "asset-devices",
@@ -177,67 +215,121 @@ export function EmployeeNavHub({ onSelectTab }: EmployeeNavHubProps) {
 
   return (
     <div className="min-h-screen w-full bg-[#A31D1D] text-white flex flex-col p-6 sm:p-8 select-none relative overflow-x-hidden">
-      {/* 1. Header: Avatar ở góc trên cùng bên phải */}
+      {/* 1. Header: Avatar ở góc trên cùng bên phải (hover hoặc ấn đều mở dropdown như Admin) */}
       <div className="w-full flex items-center justify-end">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className="h-12 w-12 sm:h-14 sm:w-14 rounded-full border-2 border-white/80 overflow-hidden shadow-lg hover:scale-105 transition-transform bg-white/20 flex items-center justify-center cursor-pointer focus:outline-none"
-            >
+        <div
+          ref={userMenuRef}
+          className="relative"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
+          <button
+            type="button"
+            onClick={() => setUserMenuOpen((prev) => !prev)}
+            className="h-12 w-12 sm:h-14 sm:w-14 rounded-full border-2 border-white/80 overflow-hidden shadow-lg hover:scale-105 transition-transform bg-white/20 flex items-center justify-center cursor-pointer focus:outline-none"
+            aria-label="Menu tài khoản"
+            aria-expanded={userMenuOpen}
+          >
+            {userProfile?.avatarUrl ? (
+              <img
+                src={userProfile.avatarUrl}
+                alt={displayName}
+                className="h-full w-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+            ) : (
               <span className="font-bold text-white text-base sm:text-lg">
                 {userInitials}
               </span>
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-60 text-xs">
-            <DropdownMenuLabel className="font-normal p-3">
-              <div className="flex flex-col space-y-1">
-                <p className="text-sm font-bold text-foreground leading-none">
-                  {displayName}
+            )}
+          </button>
+
+          {userMenuOpen && (
+            <div className="filter-dropdown-menu right-0 mt-2 w-64 p-2 z-50 shadow-xl border rounded-xl bg-card text-foreground">
+              {/* User info header */}
+              <div className="border-b border-border px-3 py-2.5">
+                <p className="text-sm font-semibold truncate text-foreground">
+                  {userProfile?.username || displayName}
                 </p>
-                <p className="text-xs text-muted-foreground leading-none">
+                <p className="text-[11px] text-muted-foreground truncate">
                   {authUser?.email || "employee@cyclosa.vn"}
                 </p>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <Shield className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span className="text-[11px] font-medium text-muted-foreground truncate">
+                    {normalizedRoles.length > 0
+                      ? normalizedRoles.join(", ")
+                      : "Nhân viên"}
+                  </span>
+                </div>
               </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link href="/me/profile" className="cursor-pointer">
-                <UserCheck className="mr-2 h-4 w-4 text-primary" />
-                <span>Thông tin cá nhân</span>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/me/approvals" className="cursor-pointer">
-                <CheckSquare className="mr-2 h-4 w-4 text-primary" />
-                <span>Phê duyệt đơn</span>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/me/rewards" className="cursor-pointer">
-                <Trophy className="mr-2 h-4 w-4 text-primary" />
-                <span>Khen thưởng & Góp ý</span>
-              </Link>
-            </DropdownMenuItem>
-            {canAccessAdminPortal && (
-              <DropdownMenuItem asChild>
-                <Link href="/dashboard/overview" className="cursor-pointer">
-                  <Shield className="mr-2 h-4 w-4 text-primary" />
-                  <span>Cổng quản trị Admin</span>
+
+              {/* Actions */}
+              <div className="py-1">
+                <Link
+                  href="/me/profile"
+                  onClick={() => setUserMenuOpen(false)}
+                  className="filter-menu-item w-full gap-2 px-3 py-2 text-sm text-foreground hover:bg-muted rounded-md flex items-center cursor-pointer"
+                >
+                  <User className="h-4 w-4 text-muted-foreground" />
+                  <span>Hồ sơ cá nhân</span>
                 </Link>
-              </DropdownMenuItem>
-            )}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={handleLogout}
-              className="cursor-pointer text-destructive focus:text-destructive"
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              <span>Đăng xuất</span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+
+                <Link
+                  href="/me/profile"
+                  onClick={() => setUserMenuOpen(false)}
+                  className="filter-menu-item w-full gap-2 px-3 py-2 text-sm text-foreground hover:bg-muted rounded-md flex items-center cursor-pointer"
+                >
+                  <KeyRound className="h-4 w-4 text-muted-foreground" />
+                  <span>Đổi mật khẩu</span>
+                </Link>
+
+                <Link
+                  href="/me/approvals"
+                  onClick={() => setUserMenuOpen(false)}
+                  className="filter-menu-item w-full gap-2 px-3 py-2 text-sm text-foreground hover:bg-muted rounded-md flex items-center cursor-pointer"
+                >
+                  <CheckSquare className="h-4 w-4 text-muted-foreground" />
+                  <span>Phê duyệt đơn</span>
+                </Link>
+
+                <Link
+                  href="/me/rewards"
+                  onClick={() => setUserMenuOpen(false)}
+                  className="filter-menu-item w-full gap-2 px-3 py-2 text-sm text-foreground hover:bg-muted rounded-md flex items-center cursor-pointer"
+                >
+                  <Trophy className="h-4 w-4 text-muted-foreground" />
+                  <span>Khen thưởng & Góp ý</span>
+                </Link>
+
+                {canAccessAdminPortal && (
+                  <Link
+                    href="/dashboard/overview"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="filter-menu-item w-full gap-2 px-3 py-2 text-sm text-primary font-medium hover:bg-primary/10 rounded-md flex items-center cursor-pointer"
+                  >
+                    <Shield className="h-4 w-4 text-primary" />
+                    <span>Chuyển sang Cổng Quản trị</span>
+                  </Link>
+                )}
+              </div>
+
+              <div className="border-t border-border pt-1">
+                <button
+                  type="button"
+                  disabled={isLoggingOut}
+                  onClick={handleLogout}
+                  className="filter-menu-item w-full gap-2 px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-md flex items-center font-medium cursor-pointer"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Đăng xuất</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Khối nội dung trung tâm: Tiêu đề và Menu Items gắn kết chặt chẽ */}

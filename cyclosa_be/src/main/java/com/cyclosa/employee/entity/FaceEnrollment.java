@@ -5,9 +5,12 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "face_enrollments", indexes = {
@@ -29,6 +32,10 @@ public class FaceEnrollment extends BaseEntity {
 
     @Column(name = "template_ref", nullable = false, unique = true)
     private String templateRef;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "embedding")
+    private List<Double> embedding;
 
     @Column(name = "quality_score", nullable = false, precision = 5, scale = 2)
     @Builder.Default

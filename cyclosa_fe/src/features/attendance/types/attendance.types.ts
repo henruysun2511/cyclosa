@@ -9,6 +9,8 @@ export type AttendanceEventType = "CHECK_IN" | "CHECK_OUT";
 export type VerificationResult =
   | "SUCCESS"
   | "OUT_OF_RANGE"
+  | "SUSPICIOUS_LOCATION"
+  | "AI_UNAVAILABLE"
   | "FACE_MISMATCH"
   | "LIVENESS_FAILED"
   | "NO_ENROLLMENT"

@@ -66,8 +66,12 @@ export function resolvePostLoginRoute(
   }
 
   // Tài khoản Admin / Quản trị viên
+  // Bỏ qua returnUrl thuộc cổng nhân viên (/me...) để tránh Admin bị kẹt vào trang Employee
+  // khi vừa đăng xuất hoặc hết phiên từ trang /me
   if (
     returnUrl &&
+    returnUrl.startsWith("/") &&
+    !returnUrl.startsWith("/me") &&
     returnUrl !== "/login" &&
     returnUrl !== "/products" &&
     returnUrl !== "/"

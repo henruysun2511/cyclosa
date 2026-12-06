@@ -129,7 +129,7 @@ export default function InterviewsPage() {
               <Button
                 size="sm"
                 onClick={() => setIsScheduleOpen(true)}
-                className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-medium"
+                className="h-8 text-xs font-medium"
               >
                 <Plus className="h-3.5 w-3.5 mr-1.5" />
                 <span>Lên lịch phỏng vấn mới</span>

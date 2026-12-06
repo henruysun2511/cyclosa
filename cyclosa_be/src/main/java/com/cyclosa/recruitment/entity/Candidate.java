@@ -3,8 +3,10 @@ package com.cyclosa.recruitment.entity;
 import com.cyclosa.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -47,6 +49,23 @@ public class Candidate extends BaseEntity {
 
     @Column(name = "parsed_profile", columnDefinition = "TEXT")
     private String parsedProfile;
+
+    @Column(name = "years_of_experience")
+    private Double yearsOfExperience;
+
+    @Column(name = "education", columnDefinition = "TEXT")
+    private String education;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "highlight_projects")
+    private List<String> highlightProjects;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "certifications")
+    private List<String> certifications;
+
+    @Column(name = "parsed_summary", columnDefinition = "TEXT")
+    private String parsedSummary;
 
     @Column(name = "ai_screening_consent", nullable = false)
     @Builder.Default

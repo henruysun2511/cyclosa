@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { Suspense, useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Compass,
   Search,
@@ -69,13 +70,21 @@ import type {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-export default function WorkplaceMapPage() {
+function WorkplaceMapContent() {
+  const searchParams = useSearchParams();
+  const urlHighlightSeat = searchParams.get("highlightSeat");
+  const urlSeatCode = searchParams.get("seatCode");
+  const urlFloorId = searchParams.get("floorId");
+  const appliedUrlFocusRef = useRef<string>("");
+
   const [searchTerm, setSearchTerm] = useState("");
   const [targetEmployeeId, setTargetEmployeeId] = useState("");
 
   // Đối tượng được chọn trên Map
   const [selectedSeat, setSelectedSeat] = useState<FloorMapSeat | null>(null);
   const [selectedObject, setSelectedObject] = useState<FloorMapObject | null>(null);
+  const [highlightedSeatId, setHighlightedSeatId] = useState<string | null>(null);
+  const [highlightedSeatIds, setHighlightedSeatIds] = useState<string[]>([]);
 
   // Modal điều khiển hành động tại chỗ
   const [isDeskBookingOpen, setIsDeskBookingOpen] = useState(false);
@@ -130,12 +139,14 @@ export default function WorkplaceMapPage() {
     }
   }, [mySeat?.siteId, sites, selectedSiteId]);
 
-  // Đồng bộ tầng ban đầu theo tầng của current user (nếu có)
+  // Đồng bộ tầng ban đầu theo query param URL (nếu có) hoặc tầng của current user
   useEffect(() => {
-    if (mySeat?.floorId) {
+    if (urlFloorId) {
+      setSelectedFloorId(urlFloorId);
+    } else if (mySeat?.floorId) {
       setSelectedFloorId(mySeat.floorId);
     }
-  }, [mySeat?.floorId]);
+  }, [urlFloorId, mySeat?.floorId]);
 
   // 3. Danh sách tầng thuộc cơ sở đã chọn
   const { data: floors = [] } = useGetFloorsBySiteIdQuery(selectedSiteId, {
@@ -144,10 +155,10 @@ export default function WorkplaceMapPage() {
 
   // Tự động chọn tầng đầu tiên của cơ sở nếu tầng hiện tại không thuộc cơ sở đó
   useEffect(() => {
-    if (floors.length > 0 && !floors.some((f) => f.id === selectedFloorId)) {
+    if (floors.length > 0 && !urlFloorId && !floors.some((f) => f.id === selectedFloorId)) {
       setSelectedFloorId(floors[0].id);
     }
-  }, [floors, selectedFloorId]);
+  }, [floors, selectedFloorId, urlFloorId]);
 
   // 4. Lấy dữ liệu bản đồ tầng được chọn
   const { data: mapData, isLoading: isLoadingMap } = useGetFloorMapQuery(selectedFloorId, {
@@ -355,25 +366,69 @@ export default function WorkplaceMapPage() {
     if (foundSeat) {
       setSelectedSeat(foundSeat);
       setSelectedObject(null);
+      setHighlightedSeatId(foundSeat.id);
+      setHighlightedSeatIds([foundSeat.id]);
     }
   };
 
-  // Tìm kiếm đồng nghiệp trên mặt bằng
+  // Tự động focus ghế khi điều hướng từ QR / Trang chủ qua query params (?highlightSeat=...&seatCode=...)
+  useEffect(() => {
+    const focusKey = `${urlFloorId || ""}|${urlHighlightSeat || ""}|${urlSeatCode || ""}`;
+    if (!urlHighlightSeat && !urlSeatCode) return;
+    if (appliedUrlFocusRef.current === focusKey) return;
+    if (!activeMapData.seats.length) return;
+
+    const matched = activeMapData.seats.find(
+      (s) =>
+        (urlHighlightSeat && s.id === urlHighlightSeat) ||
+        (urlSeatCode && s.seatCode.toLowerCase() === urlSeatCode.toLowerCase())
+    );
+    if (matched) {
+      appliedUrlFocusRef.current = focusKey;
+      setSelectedSeat(matched);
+      setSelectedObject(null);
+      setHighlightedSeatId(matched.id);
+      setHighlightedSeatIds([matched.id]);
+    }
+  }, [activeMapData.seats, urlFloorId, urlHighlightSeat, urlSeatCode]);
+
+  // Tìm kiếm đồng nghiệp / mã bàn / phòng trên mặt bằng
   const handleSearchColleague = () => {
     if (!searchTerm.trim()) return;
-    const term = searchTerm.toLowerCase();
-    const matchedSeat = activeMapData.seats.find(
+    const term = searchTerm.trim().toLowerCase();
+    const matchedSeats = activeMapData.seats.filter(
       (s) =>
         s.seatCode.toLowerCase().includes(term) ||
         (s.currentOccupantName && s.currentOccupantName.toLowerCase().includes(term))
     );
-    if (matchedSeat) {
-      setSelectedSeat(matchedSeat);
+    if (matchedSeats.length > 0) {
+      const firstSeat = matchedSeats[0];
+      setSelectedSeat(firstSeat);
       setSelectedObject(null);
-      toast.info(`Đã tìm thấy vị trí của: ${matchedSeat.currentOccupantName || matchedSeat.seatCode}`);
-    } else {
-      toast.error(`Không tìm thấy nhân sự hoặc mã bàn phù hợp với "${searchTerm}"`);
+      setHighlightedSeatId(firstSeat.id);
+      setHighlightedSeatIds(matchedSeats.map((s) => s.id));
+      toast.info(
+        matchedSeats.length > 1
+          ? `Đã tìm thấy và đánh dấu ${matchedSeats.length} vị trí phù hợp trên sơ đồ (đang focus: ${firstSeat.seatCode})`
+          : `Đã tìm thấy vị trí trên sơ đồ: ${firstSeat.currentOccupantName ? `${firstSeat.currentOccupantName} (${firstSeat.seatCode})` : firstSeat.seatCode}`
+      );
+      return;
     }
+
+    const matchedObject = (activeMapData.objects || []).find((o) =>
+      o.name.toLowerCase().includes(term)
+    );
+    if (matchedObject) {
+      setSelectedObject(matchedObject);
+      setSelectedSeat(null);
+      setHighlightedSeatId(null);
+      setHighlightedSeatIds([]);
+      toast.info(`Đã tìm thấy khu vực: ${matchedObject.name}`);
+      return;
+    }
+
+    setHighlightedSeatIds([]);
+    toast.error(`Không tìm thấy nhân sự, mã bàn hoặc phòng phù hợp với "${searchTerm}"`);
   };
 
   // ── Xử lý Hành động Đặt bàn (Hot-desk Booking) ───────────────────────────
@@ -618,14 +673,19 @@ export default function WorkplaceMapPage() {
             mapData={activeMapData}
             selectedSeatId={selectedSeat?.id}
             selectedObjectId={selectedObject?.id}
-            highlightedSeatId={mySeat?.id}
+            highlightedSeatId={highlightedSeatId || mySeat?.id}
+            highlightedSeatIds={highlightedSeatIds}
             onSelectSeat={(seat) => {
               setSelectedSeat(seat);
               setSelectedObject(null);
+              setHighlightedSeatId(seat.id);
+              setHighlightedSeatIds([seat.id]);
             }}
             onSelectObject={(obj) => {
               setSelectedObject(obj);
               setSelectedSeat(null);
+              setHighlightedSeatId(null);
+              setHighlightedSeatIds([]);
             }}
           />
 
@@ -1243,5 +1303,19 @@ export default function WorkplaceMapPage() {
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+export default function WorkplaceMapPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-8 text-center text-sm text-muted-foreground">
+          Đang tải bản đồ không gian làm việc...
+        </div>
+      }
+    >
+      <WorkplaceMapContent />
+    </Suspense>
   );
 }

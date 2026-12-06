@@ -35,7 +35,10 @@ class Settings(BaseSettings):
     # LLM Settings
     GEMINI_API_KEY: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
-    DEFAULT_LLM_MODEL: str = "gemini/gemini-1.5-flash"
+    DEFAULT_LLM_MODEL: str = "gemini-3.5-flash-lite"
+
+    # Database (Optional direct read-only queries for AI Assistant)
+    DATABASE_URL: Optional[str] = None
     
     # Timeouts
     SYNC_REQUEST_TIMEOUT: int = 15

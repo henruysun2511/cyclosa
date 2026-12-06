@@ -7,22 +7,14 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class EnrollFaceRequest {
 
-    @NotBlank(message = "Mã vector nhận diện không được để trống")
-    private String templateRef;
-
-    @Builder.Default
-    private BigDecimal qualityScore = new BigDecimal("85.00");
-
-    @Builder.Default
-    private Boolean livenessVerified = true;
+    @NotBlank(message = "Vui lòng gửi ảnh đăng ký khuôn mặt")
+    private String imageBase64;
 
     @NotNull(message = "Bắt buộc phải có sự đồng thuận xử lý dữ liệu sinh trắc")
     private Boolean consentGiven;

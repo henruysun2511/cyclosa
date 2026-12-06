@@ -22,7 +22,8 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { useResolveQrQuery } from "@/features/workplace/api/workplace-api";
+import { useResolveQrQuery, useGetFloorMapQuery } from "@/features/workplace/api/workplace-api";
+import { InteractiveFloorCanvas } from "@/features/workplace/components/canvas/interactive-floor-canvas";
 
 export default function WorkplaceQrResolverPage() {
   const [tokenInput, setTokenInput] = useState("");
@@ -37,6 +38,13 @@ export default function WorkplaceQrResolverPage() {
     skip: !activeToken,
   });
 
+  const { data: floorMap, isLoading: isLoadingFloorMap } = useGetFloorMapQuery(
+    resolved?.floorId || "",
+    { skip: !resolved?.floorId }
+  );
+
+  const resolvedSeatId = resolved?.targetId || resolved?.id || "";
+
   const handleResolve = (e: React.FormEvent) => {
     e.preventDefault();
     if (!tokenInput.trim()) {
@@ -47,9 +55,9 @@ export default function WorkplaceQrResolverPage() {
   };
 
   const sampleTokens = [
-    { label: "Bàn DEV-A01 (Tầng 12 Keangnam)", token: "qr-s1" },
-    { label: "Bàn Hot-desk HOT-01", token: "qr-s4" },
-    { label: "Phòng họp Innovation", token: "qr-room-innovation" },
+    { label: "Bàn DEV-A01 (Tầng 12 Keangnam)", token: "qr-seat-dev-a01" },
+    { label: "Bàn DEV-B01", token: "qr-seat-dev-b01" },
+    { label: "Bàn Hot-desk HOT-01", token: "qr-seat-hot-01" },
   ];
 
   return (
@@ -102,7 +110,7 @@ export default function WorkplaceQrResolverPage() {
               <Input
                 value={tokenInput}
                 onChange={(e) => setTokenInput(e.target.value)}
-                placeholder="Nhập chuỗi token QR (VD: qr-s1, qr-s4)..."
+                placeholder="Nhập chuỗi token QR (VD: qr-seat-dev-a01, qr-seat-hot-01)..."
                 className="pl-9 h-10 font-mono text-xs"
               />
             </div>
@@ -206,26 +214,57 @@ export default function WorkplaceQrResolverPage() {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <Button variant="outline" className="justify-start gap-2 h-10 text-xs" asChild>
-                  <Link href={`/workplace/desk-booking?seatCode=${encodeURIComponent(resolved.code || "")}`}>
+                  <Link href={`/me/workplace/desk-booking?seatCode=${encodeURIComponent(resolved.code || "")}`}>
                     <Calendar className="h-4 w-4 text-primary" />
                     <span>Đặt bàn tại vị trí này</span>
                   </Link>
                 </Button>
 
                 <Button variant="outline" className="justify-start gap-2 h-10 text-xs" asChild>
-                  <Link href={`/workplace/issues/new?seatCode=${encodeURIComponent(resolved.code || "")}`}>
+                  <Link href={`/me/workplace/issues/new?seatCode=${encodeURIComponent(resolved.code || "")}`}>
                     <Wrench className="h-4 w-4 text-amber-500" />
                     <span>Báo hỏng / sự cố</span>
                   </Link>
                 </Button>
 
                 <Button variant="outline" className="justify-start gap-2 h-10 text-xs" asChild>
-                  <Link href="/me/workplace/map">
+                  <Link
+                    href={`/me/workplace/map?${new URLSearchParams({
+                      ...(resolved.floorId ? { floorId: resolved.floorId } : {}),
+                      ...(resolvedSeatId ? { highlightSeat: resolvedSeatId } : {}),
+                      ...(resolved.code ? { seatCode: resolved.code } : {}),
+                    }).toString()}`}
+                  >
                     <Compass className="h-4 w-4 text-blue-500" />
                     <span>Xem vị trí trên bản đồ 2D</span>
                   </Link>
                 </Button>
               </div>
+
+              {resolved.floorId && (
+                <div className="space-y-2 pt-2 border-t border-border/50">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground">
+                      Vị trí trên sơ đồ ({resolved.floorName || "Mặt bằng tầng"})
+                    </span>
+                    <span>Đang focus: {resolved.code}</span>
+                  </div>
+                  {isLoadingFloorMap ? (
+                    <div className="flex items-center justify-center h-48 rounded-lg border border-border/50 bg-muted/20 text-xs text-muted-foreground gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Đang tải sơ đồ tầng...</span>
+                    </div>
+                  ) : floorMap ? (
+                    <InteractiveFloorCanvas
+                      mapData={floorMap}
+                      selectedSeatId={resolvedSeatId || undefined}
+                      highlightedSeatId={resolvedSeatId || undefined}
+                      readOnly
+                      className="h-[340px]"
+                    />
+                  ) : null}
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>

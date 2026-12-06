@@ -273,6 +273,28 @@ export function EmployeeLayout({ children }: EmployeeLayoutProps) {
   const [logoutApi] = useLogoutMutation();
   const [userMenuOpen, setUserMenuOpen] = React.useState(false);
   const userMenuRef = React.useRef<HTMLDivElement>(null);
+  const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
+  }, []);
+
+  const handleUserMenuMouseEnter = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    setUserMenuOpen(true);
+  };
+
+  const handleUserMenuMouseLeave = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    hoverTimeoutRef.current = setTimeout(() => {
+      setUserMenuOpen(false);
+    }, 150);
+  };
 
   // Khi đang ở /me và không mở tab metrics/dashboard -> hiển thị toàn màn hình Layout Grid Menu (Launchpad)
   const currentTab = searchParams.get("tab");
@@ -357,7 +379,7 @@ export function EmployeeLayout({ children }: EmployeeLayoutProps) {
     },
     {
       title: "Phiếu lương",
-      href: "/me/payslips",
+      href: "/me/payroll",
       icon: Banknote,
     },
     {
@@ -366,13 +388,18 @@ export function EmployeeLayout({ children }: EmployeeLayoutProps) {
       icon: FileSignature,
     },
     {
+      title: "Giấy tờ cá nhân",
+      href: "/me/documents",
+      icon: FileText,
+    },
+    {
       title: "Đánh giá hiệu suất",
       href: "/me/performance",
       icon: Target,
     },
     {
       title: "Không gian làm việc",
-      href: "/me/workplace/map",
+      href: "/me/workplace",
       icon: Building2,
     },
     {
@@ -431,8 +458,13 @@ export function EmployeeLayout({ children }: EmployeeLayoutProps) {
             {/* Chuông thông báo */}
             <NotificationBell />
 
-            {/* Menu người dùng chuẩn 100% AdminHeader (thuần React, không phụ thuộc Base UI) */}
-            <div ref={userMenuRef} className="relative">
+            {/* Menu người dùng chuẩn 100% AdminHeader (thuần React, hỗ trợ cả hover và ấn) */}
+            <div
+              ref={userMenuRef}
+              className="relative"
+              onMouseEnter={handleUserMenuMouseEnter}
+              onMouseLeave={handleUserMenuMouseLeave}
+            >
               <button
                 type="button"
                 onClick={() => setUserMenuOpen((prev) => !prev)}

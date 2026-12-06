@@ -2,9 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Bell, CheckCheck, Inbox, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useAppSelector } from "@/store/hooks";
+import { isEmployeeOnly } from "@/features/auth/utils/role-redirect";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -21,6 +24,12 @@ import { NotificationItem } from "./notification-item";
 
 export function NotificationBell() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const user = useAppSelector((state) => state.auth.user);
+  const notificationsHref =
+    pathname?.startsWith("/me") || isEmployeeOnly(user?.roles)
+      ? "/me/notifications"
+      : "/notifications";
 
   // Polling unread count mỗi 30s
   const { data: countData, refetch: refetchCount } = useGetUnreadCountQuery(undefined, {
@@ -154,7 +163,7 @@ export function NotificationBell() {
         {/* Footer Dropdown */}
         <div className="p-2 border-t border-border bg-muted/20 text-center">
           <Link
-            href="/notifications"
+            href={notificationsHref}
             onClick={() => setOpen(false)}
             className="inline-flex items-center justify-center w-full py-1.5 text-xs font-semibold text-primary hover:underline"
           >

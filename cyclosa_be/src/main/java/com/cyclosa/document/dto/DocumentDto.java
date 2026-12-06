@@ -153,6 +153,7 @@ public class DocumentDto {
         private UUID fieldId;
         private String fieldKey;
         private String label;
+        private Boolean required;
         private String value;
         private BigDecimal ocrConfidence;
         private Boolean isVerified;

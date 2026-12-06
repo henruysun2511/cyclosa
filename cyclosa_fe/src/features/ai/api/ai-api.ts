@@ -22,7 +22,10 @@ export const aiApi = baseApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: [{ type: "AiConversation", id: "LIST" }],
+      invalidatesTags: (res) => [
+        { type: "AiConversation", id: "LIST" },
+        ...(res?.data?.conversationId ? [{ type: "AiConversation" as const, id: res.data.conversationId }] : []),
+      ],
     }),
 
     getConversations: builder.query<

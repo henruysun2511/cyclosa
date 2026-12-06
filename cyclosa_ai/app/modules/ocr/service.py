@@ -30,7 +30,6 @@ from app.modules.ocr.prompts import (
     LABOR_CONTRACT_EXTRACTION_PROMPT,
     GENERAL_DOC_EXTRACTION_PROMPT
 )
-from app.common.parser.doc_extractor import DocumentExtractor
 from app.common.llm.client import LlmClient
 from app.core.exceptions import InvalidFileForAiError
 
@@ -58,20 +57,23 @@ class OcrAiService:
         # 1. Chuyển đổi dữ liệu thành hình ảnh để phân tích
         pil_image = cls._bytes_to_first_page_image(data_bytes)
         if not pil_image:
-            # Fallback nếu không parse được ảnh (ví dụ file text thuần)
-            return DocumentQualityCheckResult(
-                dpi=300,
-                is_dpi_valid=True,
-                is_blurry=False,
-                blur_score=150.0,
-                skew_angle=0.0,
-                is_deskewed=False,
-                quality_status="VALID",
-                details="Tệp văn bản điện tử gốc, đạt chuẩn lưu trữ Thông tư 05/2025/TT-BNV."
-            )
+            raise InvalidFileForAiError("Tệp không phải PDF hoặc ảnh hợp lệ.")
 
         # 2. Thẩm định chỉ số DPI
+        page_count = 1
         dpi_val = cls._calculate_dpi(pil_image)
+        if fitz and data_bytes.startswith(b"%PDF"):
+            with fitz.open(stream=data_bytes, filetype="pdf") as pdf:
+                page_count = len(pdf)
+                raster_dpis = [
+                    int(min(image["width"] * 72 / bounds.width, image["height"] * 72 / bounds.height))
+                    for page in pdf
+                    for image in page.get_image_info()
+                    if (bounds := fitz.Rect(image["bbox"])).width > 0
+                    and bounds.height > 0
+                    and bounds.get_area() >= page.rect.get_area() / 2
+                ]
+                dpi_val = min(raster_dpis, default=300)
         is_dpi_valid = dpi_val >= 300
 
         # 3. Thẩm định độ mờ (Blurry / Sharpness) qua Laplacian variance
@@ -96,6 +98,7 @@ class OcrAiService:
             details = f"Đạt chuẩn chất lượng số hóa Thông tư 05/2025/TT-BNV (Độ phân giải: {dpi_val} DPI, Sắc nét: {blur_score:.1f})."
 
         return DocumentQualityCheckResult(
+            total_pages=page_count,
             dpi=dpi_val,
             is_dpi_valid=is_dpi_valid,
             is_blurry=is_blurry,
@@ -111,32 +114,72 @@ class OcrAiService:
         """
         Bóc tách dữ liệu có cấu trúc từ tài liệu hồ sơ nhân sự kèm tính toán điểm tin cậy từng trường.
         """
-        # 1. Thu thập văn bản thô (raw_text)
+        # 1. Thu thập văn bản thô (raw_text) hoặc ảnh scan cho Gemini Vision
         raw_text = request.raw_text
+        vision_images: list[bytes] = []
+
         if not raw_text:
-            if request.file_url:
-                raw_text = DocumentExtractor.extract_from_url(request.file_url)
-            elif request.file_base64:
-                file_bytes = base64.b64decode(request.file_base64)
-                raw_text = DocumentExtractor.extract_from_pdf_bytes(file_bytes)
+            file_bytes = cls._get_file_bytes(request.file_url, request.file_base64)
+            if file_bytes and fitz and file_bytes.startswith(b"%PDF"):
+                text_pages = []
+                try:
+                    with fitz.open(stream=file_bytes, filetype="pdf") as pdf:
+                        first = request.page_from or 1
+                        last = request.page_to or len(pdf)
+                        if not first <= last <= len(pdf):
+                            raise InvalidFileForAiError("Khoảng trang OCR nằm ngoài tài liệu.")
+                        for page_number in range(first - 1, last):
+                            page = pdf[page_number]
+                            if text := page.get_text().strip():
+                                text_pages.append(text)
+                            else:
+                                vision_images.append(page.get_pixmap(dpi=250).tobytes("png"))
+                except InvalidFileForAiError:
+                    raise
+                except (RuntimeError, ValueError) as exc:
+                    raise InvalidFileForAiError("Không thể đọc các trang PDF đã chọn.") from exc
+                raw_text = "\n\n".join(text_pages)
+            elif file_bytes:
+                if request.page_from not in (None, 1) or request.page_to not in (None, 1):
+                    raise InvalidFileForAiError("Tệp ảnh chỉ có một trang.")
+                image = cls._bytes_to_first_page_image(file_bytes)
+                if image:
+                    buffer = io.BytesIO()
+                    image.convert("RGB").save(buffer, format="PNG")
+                    vision_images.append(buffer.getvalue())
 
         if not raw_text or not raw_text.strip():
-            raw_text = "Hồ sơ đính kèm dạng hình ảnh/scan chưa có text layer."
+            if not vision_images:
+                raise InvalidFileForAiError("Không thể trích xuất văn bản hoặc hình ảnh từ tài liệu được cung cấp.")
+            raw_text = ""
 
         doc_type = request.document_type.upper()
         extracted_fields: Dict[str, Any] = {}
         field_confidences: Dict[str, float] = {}
         review_reasons: List[str] = []
 
-        # 2. Xử lý bóc tách theo loại hồ sơ
-        if doc_type in ("CCCD", "CCCD_FRONT", "CCCD_BACK", "IDENTITY_CARD"):
+        # 2. Xử lý bóc tách theo loại hồ sơ (hỗ trợ cả Text và Gemini Vision Image)
+        if raw_text and doc_type in ("CCCD", "CCCD_FRONT", "CCCD_BACK", "IDENTITY_CARD"):
             extracted_fields, field_confidences, review_reasons = cls._extract_cccd(raw_text)
-        elif doc_type in ("DIPLOMA", "DEGREE", "CERTIFICATE"):
+        elif raw_text and doc_type in ("DIPLOMA", "DEGREE", "CERTIFICATE"):
             extracted_fields, field_confidences, review_reasons = cls._extract_diploma(raw_text)
-        elif doc_type in ("LABOR_CONTRACT", "CONTRACT"):
+        elif raw_text and doc_type in ("LABOR_CONTRACT", "CONTRACT"):
             extracted_fields, field_confidences, review_reasons = cls._extract_labor_contract(raw_text)
-        else:
+        elif raw_text:
             extracted_fields, field_confidences, review_reasons = cls._extract_general_doc(raw_text)
+
+        for image_bytes in vision_images:
+            fields, confidences, reasons = cls._extract_with_vision(doc_type, image_bytes)
+            review_reasons.extend(reasons)
+            for key, value in fields.items():
+                if value in (None, ""):
+                    continue
+                prior = extracted_fields.get(key)
+                if prior not in (None, "", value):
+                    review_reasons.append(f"Kết quả OCR giữa các trang khác nhau ở trường {key}.")
+                if prior in (None, "") or confidences.get(key, 0) > field_confidences.get(key, 0):
+                    extracted_fields[key] = value
+                    field_confidences[key] = confidences.get(key, 0)
 
         # 3. Tính điểm tin cậy tổng thể (Overall Confidence)
         if field_confidences:
@@ -169,6 +212,30 @@ class OcrAiService:
     # ==========================================
     # CÁC HÀM TIỆN ÍCH TRÍCH XUẤT CHUYÊN BIỆT
     # ==========================================
+
+    @classmethod
+    def _extract_with_vision(cls, doc_type: str, image_bytes: bytes) -> Tuple[Dict[str, Any], Dict[str, float], List[str]]:
+        """Dùng Gemini Vision đọc trực tiếp ảnh scan / CCCD / văn bằng / hợp đồng"""
+        if doc_type in ("CCCD", "CCCD_FRONT", "CCCD_BACK", "IDENTITY_CARD"):
+            schema, prompt = CccdExtractedData, CCCD_EXTRACTION_PROMPT
+        elif doc_type in ("DIPLOMA", "DEGREE", "CERTIFICATE"):
+            schema, prompt = DiplomaExtractedData, DIPLOMA_EXTRACTION_PROMPT
+        elif doc_type in ("LABOR_CONTRACT", "CONTRACT"):
+            schema, prompt = LaborContractExtractedData, LABOR_CONTRACT_EXTRACTION_PROMPT
+        else:
+            schema, prompt = GeneralDocExtractedData, GENERAL_DOC_EXTRACTION_PROMPT
+
+        res = LlmClient.generate_structured_from_image(
+            response_model=schema,
+            system_prompt=prompt,
+            user_prompt="Hãy đọc toàn bộ chữ trên hình ảnh tài liệu đính kèm và bóc tách chính xác các trường thông tin.",
+            image_bytes=image_bytes,
+            mime_type="image/png",
+        )
+        data = res.model_dump()
+        confidences = {k: (0.95 if v else 0.40) for k, v in data.items()}
+        reasons = [f"Trường '{k}' chưa đọc được rõ từ ảnh" for k, v in data.items() if not v]
+        return data, confidences, reasons
 
     @classmethod
     def _extract_cccd(cls, text: str) -> Tuple[Dict[str, Any], Dict[str, float], List[str]]:

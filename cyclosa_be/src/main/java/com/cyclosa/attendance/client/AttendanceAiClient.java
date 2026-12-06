@@ -82,6 +82,7 @@ public class AttendanceAiClient {
         private String live_image_base64;
         private String enrolled_template_ref;
         private String enrolled_image_base64;
+        private List<Double> enrolled_embedding;
         private Boolean liveness_check;
         private Double threshold;
     }

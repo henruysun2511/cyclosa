@@ -1,0 +1,69 @@
+================================================================================
+DANH SÁCH TÀI KHOẢN & THÔNG TIN KẾT NỐI QUAN TRỌNG - DỰ ÁN CYCLOSA
+================================================================================
+
+1. TÀI KHOẢN ĐĂNG NHẬP HỆ THỐNG (DATABASE: cyclosa_db)
+--------------------------------------------------------------------------------
+[1] Tài khoản Quản trị tối cao (Super Admin)
+    - Username   : admin
+    - Email      : admin@cyclosa.vn
+    - Mật khẩu   : Admin@123
+    - Vai trò    : SUPER_ADMIN
+    - Nhân viên  : NV-2026-00001 (Nguyễn Văn An)
+    - Trạng thái : ACTIVE
+
+[2] Tài khoản Nhân viên (Employee Self-Service)
+    - Username   : employee
+    - Email      : binh.tran@example.com
+    - Mật khẩu   : Admin@123
+    - Vai trò    : EMPLOYEE
+    - Nhân viên  : NV-2026-00002 (Lê Hoàng Long)
+    - Trạng thái : ACTIVE
+
+[3] Tài khoản khác trong hệ thống
+    - Username   : huysun
+    - Email      : 26a4041188@hvnh.edu.vn
+    - Trạng thái : PENDING_ACTIVATION (chưa kích hoạt / chưa gán vai trò)
+
+
+2. CƠ SỞ DỮ LIỆU & CACHE (INFRASTRUCTURE)
+--------------------------------------------------------------------------------
+[1] PostgreSQL Local (Docker container: cyclosa-postgres)
+    - Host / Port : localhost:5432
+    - Database    : cyclosa_db
+    - Username    : postgres
+    - Password    : postgres
+    - JDBC URL    : jdbc:postgresql://localhost:5432/cyclosa_db
+
+[2] PostgreSQL Cloud (Neon - Backup)
+    - Host / Port : ep-sparkling-breeze-b3ixa4f3-pooler.c-4.ap-southeast-1.aws.neon.tech:5432
+    - Database    : neondb
+    - Username    : neondb_owner
+    - Password    : npg_9QAcOhB4HmZj
+    - SSL Mode    : require
+
+[3] Redis Local (Docker container: cyclosa-redis)
+    - Host / Port : localhost:6379
+    - Password    : (trống)
+
+
+3. DỊCH VỤ NGOÀI & NỘI BỘ (API KEYS / SECRETS)
+--------------------------------------------------------------------------------
+[1] Cloudinary (Lưu trữ ảnh/tài liệu)
+    - Cloud Name  : dcaqsxy0q
+    - API Key     : 683151351725371
+    - API Secret  : p1_vQGal7zAPKPyBtJflLAGss-g
+
+[2] Cyclosa AI Service (FastAPI - Port 8000)
+    - Internal Key : cyclosa-internal-ai-secret-key-2026
+    - API Key      : cyclosa-ai-secret-key-2026
+
+
+4. CỔNG TRUY CẬP CÁC DỊCH VỤ LOCAL
+--------------------------------------------------------------------------------
+- Frontend (Next.js dev)   : http://localhost:3001 (hoặc http://localhost:3000 khi chạy Docker)
+- Backend API (Spring Boot): http://localhost:8080
+- Backend Swagger UI       : http://localhost:8080/swagger-ui.html
+- AI Service (FastAPI)     : http://localhost:8000
+- AI Service Docs          : http://localhost:8000/docs
+================================================================================

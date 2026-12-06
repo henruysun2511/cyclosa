@@ -77,11 +77,19 @@ public class CandidateService {
     ) {
         if (experiences != null) {
             for (CandidateDto.ExperienceDto exp : experiences) {
+                String company = exp.getCompanyName() != null && !exp.getCompanyName().isBlank()
+                        ? exp.getCompanyName().trim() : "Chưa rõ công ty";
+                if (company.length() > 150) company = company.substring(0, 150);
+                String pos = exp.getJobTitle() != null && !exp.getJobTitle().isBlank()
+                        ? exp.getJobTitle().trim() : "Nhân viên";
+                if (pos.length() > 100) pos = pos.substring(0, 100);
+                java.time.LocalDate startDate = exp.getStartDate() != null
+                        ? exp.getStartDate() : java.time.LocalDate.now();
                 experienceRepository.save(CandidateWorkExperience.builder()
                         .candidate(candidate)
-                        .companyName(exp.getCompanyName())
-                        .position(exp.getJobTitle())
-                        .startDate(exp.getStartDate())
+                        .companyName(company)
+                        .position(pos)
+                        .startDate(startDate)
                         .endDate(exp.getEndDate())
                         .description(exp.getDescription())
                         .build());
@@ -90,22 +98,36 @@ public class CandidateService {
 
         if (educations != null) {
             for (CandidateDto.EducationDto edu : educations) {
+                String inst = edu.getInstitution() != null && !edu.getInstitution().isBlank()
+                        ? edu.getInstitution().trim() : "Cơ sở đào tạo";
+                if (inst.length() > 150) inst = inst.substring(0, 150);
+                String deg = edu.getDegree() != null && !edu.getDegree().isBlank()
+                        ? edu.getDegree().trim() : "Cử nhân";
+                if (deg.length() > 100) deg = deg.substring(0, 100);
+                String maj = edu.getFieldOfStudy() != null ? edu.getFieldOfStudy().trim() : "";
+                if (maj.length() > 100) maj = maj.substring(0, 100);
+                String gpa = edu.getGpa() != null ? edu.getGpa().trim() : null;
+                if (gpa != null && gpa.length() > 20) gpa = gpa.substring(0, 20);
                 educationRepository.save(CandidateEducation.builder()
                         .candidate(candidate)
-                        .institutionName(edu.getInstitution())
-                        .degree(edu.getDegree() != null ? edu.getDegree() : "Cử nhân")
-                        .major(edu.getFieldOfStudy() != null ? edu.getFieldOfStudy() : "")
+                        .institutionName(inst)
+                        .degree(deg)
+                        .major(maj)
                         .endYear(edu.getGraduationYear())
-                        .gpa(edu.getGpa())
+                        .gpa(gpa)
                         .build());
             }
         }
 
         if (skills != null) {
+            java.util.Set<String> seenSkills = new java.util.HashSet<>();
             for (CandidateDto.SkillDto skill : skills) {
+                if (skill.getSkillName() == null || skill.getSkillName().isBlank()) continue;
+                String normalized = skill.getSkillName().trim().toLowerCase();
+                if (!seenSkills.add(normalized)) continue;
                 skillRepository.save(CandidateSkill.builder()
                         .candidate(candidate)
-                        .skillName(skill.getSkillName())
+                        .skillName(skill.getSkillName().trim())
                         .proficiencyLevel(skill.getProficiencyLevel())
                         .yearsExperience(skill.getYearsOfExperience())
                         .build());
@@ -123,12 +145,15 @@ public class CandidateService {
 
         if (dto.getWorkExperiences() != null) {
             experienceRepository.deleteByCandidate_Id(id);
+            experienceRepository.flush();
         }
         if (dto.getEducations() != null) {
             educationRepository.deleteByCandidate_Id(id);
+            educationRepository.flush();
         }
         if (dto.getSkills() != null) {
             skillRepository.deleteByCandidate_Id(id);
+            skillRepository.flush();
         }
 
         saveCandidateSubEntities(saved, dto.getWorkExperiences(), dto.getEducations(), dto.getSkills());
@@ -172,7 +197,17 @@ public class CandidateService {
                 pageRequest
         );
 
-        return PageData.of(page, candidateMapper::toResponse);
+        return PageData.of(page, candidate -> {
+            CandidateDto.Response res = candidateMapper.toResponse(candidate);
+            UUID cid = candidate.getId();
+            res.setWorkExperiences(experienceRepository.findByCandidate_IdOrderByStartDateDesc(cid)
+                    .stream().map(candidateMapper::toExperienceDto).toList());
+            res.setEducations(educationRepository.findByCandidate_Id(cid)
+                    .stream().map(candidateMapper::toEducationDto).toList());
+            res.setSkills(skillRepository.findByCandidate_Id(cid)
+                    .stream().map(candidateMapper::toSkillDto).toList());
+            return res;
+        });
     }
 
     @Transactional
@@ -201,11 +236,17 @@ public class CandidateService {
         List<CandidateDto.ExperienceDto> experiences = new ArrayList<>();
         if (profile.getWorkExperiences() != null) {
             for (AiClientDto.WorkExperienceItem exp : profile.getWorkExperiences()) {
+                String desc = exp.getDescription();
+                if ((desc == null || desc.isBlank()) && exp.getResponsibilities() != null && !exp.getResponsibilities().isEmpty()) {
+                    desc = String.join("\n• ", exp.getResponsibilities());
+                }
                 experiences.add(CandidateDto.ExperienceDto.builder()
                         .companyName(exp.getCompanyName())
                         .jobTitle(exp.getJobTitle())
+                        .startDate(parseFlexibleDate(exp.getStartDate()))
+                        .endDate(parseFlexibleDate(exp.getEndDate()))
                         .isCurrent(exp.getIsCurrent())
-                        .description(exp.getDescription())
+                        .description(desc)
                         .build());
             }
         }
@@ -241,9 +282,32 @@ public class CandidateService {
                 .address(profile.getAddress())
                 .linkedinUrl(profile.getLinkedinUrl())
                 .portfolioUrl(profile.getPortfolioUrl())
+                .yearsOfExperience(profile.getYearsOfExperience())
+                .education(profile.getEducation())
+                .highlightProjects(profile.getHighlightProjects())
+                .certifications(profile.getCertifications())
+                .parsedSummary(profile.getParsedSummary())
                 .workExperiences(experiences)
                 .educations(educations)
                 .skills(skills)
                 .build();
+    }
+
+    private java.time.LocalDate parseFlexibleDate(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String s = raw.trim();
+        try {
+            if (s.matches("\\d{4}-\\d{2}-\\d{2}")) return java.time.LocalDate.parse(s);
+            if (s.matches("\\d{4}-\\d{2}")) return java.time.LocalDate.parse(s + "-01");
+            if (s.matches("\\d{1,2}/\\d{4}")) {
+                String[] parts = s.split("/");
+                int m = Math.min(12, Math.max(1, Integer.parseInt(parts[0])));
+                int y = Integer.parseInt(parts[1]);
+                return java.time.LocalDate.of(y, m, 1);
+            }
+            if (s.matches("\\d{4}")) return java.time.LocalDate.of(Integer.parseInt(s), 1, 1);
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 }

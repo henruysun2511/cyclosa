@@ -94,11 +94,14 @@ HỒ SƠ ỨNG VIÊN (ĐÃ KHỬ PII):
         if not raw_cv_text or not raw_cv_text.strip():
             raise InvalidFileForAiError("Không có nội dung văn bản CV để bóc tách.")
 
-        # Khử định danh trước khi gửi cho LLM
-        redacted_text, _ = PiiRedactor.redact(raw_cv_text)
-
-        system_prompt = "Bạn là Chuyên gia bóc tách CV. Hãy phân tích nội dung hồ sơ và trích xuất danh sách kỹ năng, số năm kinh nghiệm, học vấn và các dự án nổi bật."
-        user_prompt = f"Nội dung CV:\n{redacted_text}"
+        system_prompt = (
+            "Bạn là Chuyên gia bóc tách CV nhân sự. Hãy đọc toàn bộ nội dung CV và trích xuất chính xác, đầy đủ "
+            "thành JSON theo schema: thông tin liên hệ (full_name, email, phone, address, linkedin_url, portfolio_url), "
+            "kỹ năng (skills), số năm kinh nghiệm (years_of_experience), kinh nghiệm làm việc chi tiết (work_experiences), "
+            "học vấn & bằng cấp (educations, education), các dự án nổi bật/cá nhân (highlight_projects), "
+            "và chứng chỉ/giải thưởng (certifications)."
+        )
+        user_prompt = f"Nội dung CV:\n{raw_cv_text}"
 
         parsed_profile: CandidateParsedProfile = LlmClient.generate_structured(
             response_model=CandidateParsedProfile,

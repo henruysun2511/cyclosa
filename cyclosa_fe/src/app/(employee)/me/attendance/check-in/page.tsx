@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Camera, LogIn, LogOut, Clock, Calendar, ShieldCheck, Zap, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
+import { showApiErrorToast } from "@/lib/api-error";
 import { toast } from "sonner";
 import { useAppSelector } from "@/store/hooks";
 import {
@@ -19,6 +21,7 @@ import {
   usePunchCheckInMutation,
   usePunchCheckOutMutation,
   useGetMyTodayStatusQuery,
+  useEnrollMyFaceMutation,
   type AttendanceLogResponse,
 } from "@/features/attendance";
 
@@ -30,12 +33,13 @@ function CheckInContent() {
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [punchResult, setPunchResult] = useState<AttendanceLogResponse | null>(null);
   const [isResultOpen, setIsResultOpen] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [enrollFace, { isLoading: isEnrolling }] = useEnrollMyFaceMutation();
 
   // Chế độ Tự động (Auto-punch / Kiosk Mode): mặc định bật nếu URL có ?auto=true hoặc người dùng gạt công tắc
   const [isAutoMode, setIsAutoMode] = useState(autoParam === "true");
   const [autoTargetType, setAutoTargetType] = useState<"AUTO" | "CHECK_IN" | "CHECK_OUT">("AUTO");
-  const [countdown, setCountdown] = useState<number | null>(null);
-  const [autoStatusText, setAutoStatusText] = useState<string | null>(null);
+  const [remainingSeconds, setRemainingSeconds] = useState(2);
   const [cooldown, setCooldown] = useState(0);
 
   // Hook Camera & GPS Geofencing
@@ -116,17 +120,19 @@ function CheckInContent() {
         setPunchResult(res.data);
         setIsResultOpen(true);
         refetchTodayStatus();
-        toast.success(
-          `Chấm công ${eventType === "CHECK_IN" ? "vào ca" : "tan ca"} thành công!`
-        );
+        if (res.data.verificationResult === "SUCCESS") {
+          toast.success(`Chấm công ${eventType === "CHECK_IN" ? "vào ca" : "tan ca"} thành công!`);
+        } else {
+          toast.error("Lượt chấm công chưa được tính. Xem kết quả xác thực để biết lý do.");
+        }
 
         // Bắt đầu thời gian nghỉ (cooldown 6 giây) nếu đang ở chế độ tự động
         if (isAutoMode) {
           setCooldown(6);
         }
       }
-    } catch (err: any) {
-      toast.error(err?.data?.message || `Lỗi khi thực hiện ${eventType === "CHECK_IN" ? "vào ca" : "tan ca"}`);
+    } catch (error) {
+      showApiErrorToast(error, `Lỗi khi thực hiện ${eventType === "CHECK_IN" ? "vào ca" : "tan ca"}`);
     }
   };
 
@@ -135,7 +141,9 @@ function CheckInContent() {
     if (autoTargetType === "CHECK_IN") return "CHECK_IN";
     if (autoTargetType === "CHECK_OUT") return "CHECK_OUT";
     // Tự động: Nếu hôm nay chưa check-in -> CHECK_IN; nếu đã check-in -> CHECK_OUT
-    return todayStatus?.firstInTime ? "CHECK_OUT" : "CHECK_IN";
+    return todayStatus?.firstCheckInTime || todayStatus?.firstInTime
+      ? "CHECK_OUT"
+      : "CHECK_IN";
   };
 
   // Cooldown countdown timer
@@ -154,63 +162,31 @@ function CheckInContent() {
   }, [cooldown]);
 
   // Bộ điều khiển Logic Chấm công Tự động (Auto Mode)
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const readyForAutoPunch = isAutoMode && cooldown <= 0 && !cameraError && Boolean(gpsLocation) && !isSubmitting;
+  const countdown = readyForAutoPunch ? remainingSeconds : null;
+  const autoStatusText = !isAutoMode ? null
+    : cooldown > 0 ? `Chờ lượt quét kế tiếp (${cooldown}s)…`
+    : cameraError ? "Không thể mở máy ảnh"
+    : !gpsLocation ? "Đang định vị GPS…"
+    : isSubmitting ? "Đang xác thực ảnh chấm công…"
+    : "Chuẩn bị chụp ảnh chấm công…";
 
   useEffect(() => {
-    if (!isAutoMode) {
-      setCountdown(null);
-      setAutoStatusText(null);
-      return;
-    }
-
-    if (cooldown > 0) {
-      setAutoStatusText(`Đã ghi nhận! Chờ lượt quét kế tiếp (${cooldown}s)...`);
-      setCountdown(null);
-      return;
-    }
-
-    if (cameraError) {
-      setAutoStatusText("Không thể mở máy ảnh");
-      setCountdown(null);
-      return;
-    }
-
-    if (!gpsLocation) {
-      setAutoStatusText("Đang định vị GPS...");
-      setCountdown(null);
-      return;
-    }
-
-    if (isSubmitting) {
-      setAutoStatusText("Đang xác thực Face AI...");
-      setCountdown(null);
-      return;
-    }
-
-    // Camera + GPS đã sẵn sàng -> Bắt đầu đếm ngược 2s
-    setAutoStatusText("Đã nhận diện khuôn mặt, đang chuẩn bị...");
+    if (!readyForAutoPunch) return;
     let current = 2;
-    setCountdown(current);
-
-    timerRef.current = setInterval(() => {
+    const timer = setInterval(() => {
       current -= 1;
       if (current > 0) {
-        setCountdown(current);
+        setRemainingSeconds(current);
       } else {
-        clearInterval(timerRef.current!);
-        setCountdown(null);
-        setAutoStatusText("Đang chụp và gửi xác thực...");
+        clearInterval(timer);
+        setRemainingSeconds(2);
         const event = resolveTargetEventType();
-        handlePunch(event);
+        void handlePunch(event);
       }
     }, 1000);
-
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
-    };
-  }, [isAutoMode, cooldown, cameraError, gpsLocation, isSubmitting]);
+    return () => clearInterval(timer);
+  }, [readyForAutoPunch, gpsLocation, autoTargetType]);
 
   return (
     <div className="space-y-6">
@@ -247,6 +223,32 @@ function CheckInContent() {
             countdown={countdown}
             autoStatusText={autoStatusText}
           />
+
+          {!isAutoMode && (
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3.5">
+              <label className="flex items-center gap-2 text-sm">
+                <Checkbox checked={consentGiven} onCheckedChange={checked => setConsentGiven(checked === true)} />
+                Tôi đồng ý dùng ảnh khuôn mặt để đăng ký mẫu chấm công
+              </label>
+              <Button type="button" variant="outline" size="sm" disabled={!consentGiven || isEnrolling || isSubmitting}
+                onClick={async () => {
+                  const image = capturePhoto();
+                  if (!image) {
+                    toast.error("Vui lòng bật camera trước khi đăng ký khuôn mặt");
+                    return;
+                  }
+                  try {
+                    await enrollFace({ imageBase64: image, consentGiven }).unwrap();
+                    setConsentGiven(false);
+                    toast.success("Đã đăng ký mẫu khuôn mặt");
+                  } catch (error) {
+                    showApiErrorToast(error, "Không thể đăng ký mẫu khuôn mặt");
+                  }
+                }}>
+                {isEnrolling ? "Đang đăng ký…" : "Đăng ký khuôn mặt"}
+              </Button>
+            </div>
+          )}
 
           {/* Thanh chuyển đổi Chế độ Tự động (Auto / Kiosk Mode) */}
           <div className="flex items-center justify-between rounded-xl border bg-card p-3.5 shadow-xs">
@@ -377,8 +379,10 @@ function CheckInContent() {
                   <div>
                     <span className="text-muted-foreground block text-[10px]">Giờ vào (In):</span>
                     <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                      {todayStatus?.firstInTime
-                        ? new Date(todayStatus.firstInTime).toLocaleTimeString("vi-VN", {
+                      {todayStatus?.firstCheckInTime || todayStatus?.firstInTime
+                        ? new Date(
+                            (todayStatus.firstCheckInTime || todayStatus.firstInTime)!
+                          ).toLocaleTimeString("vi-VN", {
                             hour: "2-digit",
                             minute: "2-digit",
                           })
@@ -388,8 +392,10 @@ function CheckInContent() {
                   <div>
                     <span className="text-muted-foreground block text-[10px]">Giờ ra (Out):</span>
                     <span className="font-semibold text-blue-600 dark:text-blue-400">
-                      {todayStatus?.lastOutTime
-                        ? new Date(todayStatus.lastOutTime).toLocaleTimeString("vi-VN", {
+                      {todayStatus?.lastCheckOutTime || todayStatus?.lastOutTime
+                        ? new Date(
+                            (todayStatus.lastCheckOutTime || todayStatus.lastOutTime)!
+                          ).toLocaleTimeString("vi-VN", {
                             hour: "2-digit",
                             minute: "2-digit",
                           })

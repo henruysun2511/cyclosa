@@ -50,12 +50,19 @@ public class DocumentSourceFileService {
         long size = file.getSize();
 
         // 1. Thẩm định kỹ thuật tự động qua Cyclosa AI Microservice (TT 05/2025/TT-BNV)
-        int effectiveDpi = (dpi != null && dpi > 0) ? dpi : 300;
-        SourceQualityStatus qualityStatus = effectiveDpi >= 300 ? SourceQualityStatus.ACCEPTED : SourceQualityStatus.PENDING_CHECK;
-        String rejectionReason = null;
+        Integer effectiveDpi = null;
+        int effectivePages = 1;
+        SourceQualityStatus qualityStatus = SourceQualityStatus.PENDING_CHECK;
+        String rejectionReason = "Chưa có kết quả kiểm định chất lượng từ dịch vụ AI.";
+        byte[] content;
+        try {
+            content = file.getBytes();
+        } catch (IOException e) {
+            throw new AppException(DocumentErrorCode.SOURCE_FILE_NOT_FOUND);
+        }
 
         try {
-            String b64 = Base64.getEncoder().encodeToString(file.getBytes());
+            String b64 = Base64.getEncoder().encodeToString(content);
             DocumentAiDto.QualityCheckRequest qcReq = DocumentAiDto.QualityCheckRequest.builder()
                     .fileName(originalFilename)
                     .fileBase64(b64)
@@ -65,7 +72,8 @@ public class DocumentSourceFileService {
             if (qcOpt.isPresent()) {
                 DocumentAiDto.QualityCheckResponse qcRes = qcOpt.get();
                 effectiveDpi = qcRes.getDpi();
-                if (qcRes.isDpiValid() && !qcRes.isBlurry()) {
+                effectivePages = qcRes.getTotalPages() != null ? qcRes.getTotalPages() : 1;
+                if (qcRes.isDpiValid() && "VALID".equals(qcRes.getQualityStatus())) {
                     qualityStatus = SourceQualityStatus.ACCEPTED;
                     rejectionReason = null;
                 } else {
@@ -76,23 +84,18 @@ public class DocumentSourceFileService {
                         qcRes.getDpi(), qcRes.isDpiValid(), qcRes.isBlurry(), qualityStatus);
             }
         } catch (Exception e) {
-            log.warn("Không thể thẩm định chất lượng tệp qua AI, dùng mặc định: {}", e.getMessage());
-            if (effectiveDpi < 300) {
-                rejectionReason = "Độ phân giải " + effectiveDpi + " DPI chưa đạt ngưỡng tối thiểu 300 DPI theo Thông tư 05/2025/TT-BNV";
-            }
+            log.warn("Không thể thẩm định chất lượng tệp qua AI: {}", e.getMessage());
         }
-
-        // Mô phỏng đường dẫn lưu trữ an toàn (MinIO / S3)
-        String storedPath = "/storage/documents/" + companyId + "/" + UUID.randomUUID() + "_" + originalFilename;
 
         DocumentSourceFile sourceFile = DocumentSourceFile.builder()
                 .companyId(companyId)
                 .fileName(originalFilename)
-                .filePath(storedPath)
+                .filePath("")
+                .content(content)
                 .fileSize(size)
                 .mimeType(mimeType)
                 .dpi(effectiveDpi)
-                .totalPages(totalPages != null && totalPages > 0 ? totalPages : 1)
+                .totalPages(effectivePages)
                 .qualityStatus(qualityStatus)
                 .rejectionReason(rejectionReason)
                 .ocrStatus(OcrStatus.PENDING)
@@ -101,9 +104,21 @@ public class DocumentSourceFileService {
                 .build();
 
         sourceFile = sourceFileRepository.save(sourceFile);
+        sourceFile.setFilePath("/document-uploads/" + sourceFile.getId() + "/content");
         log.info("Đã tiếp nhận tệp số hóa SIP: {} ({}) DPI: {} Trạng thái: {}", originalFilename, sourceFile.getId(), effectiveDpi, qualityStatus);
 
         return sourceFileMapper.toResponse(sourceFile);
+    }
+
+    @Transactional(readOnly = true)
+    public DocumentSourceFileDto.ContentResponse getContent(UUID id, UUID companyId) {
+        DocumentSourceFile source = sourceFileRepository.findByIdAndCompanyId(id, companyId)
+                .orElseThrow(() -> new AppException(DocumentErrorCode.SOURCE_FILE_NOT_FOUND));
+        if (source.getContent() == null) {
+            throw new AppException(DocumentErrorCode.SOURCE_FILE_NOT_FOUND);
+        }
+        return new DocumentSourceFileDto.ContentResponse(
+                source.getMimeType(), Base64.getEncoder().encodeToString(source.getContent()));
     }
 
     @Transactional(readOnly = true)

@@ -103,6 +103,28 @@ export function AdminSidebar({
       .filter((group) => group.items.length > 0);
   }, [can, canAnyInResource, isSuperAdmin]);
 
+  // Chọn duy nhất href khớp dài nhất để tránh active đồng thời cả mục cha và mục con cùng tiền tố (VD: /documents và /documents/upload)
+  const activeBestHref = React.useMemo(() => {
+    if (!pathname) return "";
+    const allHrefs: string[] = [];
+    filteredNavGroups.forEach((g) => {
+      g.items.forEach((item) => {
+        if (item.href) allHrefs.push(item.href);
+        item.children?.forEach((c) => {
+          if (c.href) allHrefs.push(c.href);
+        });
+      });
+    });
+
+    const matches = allHrefs.filter(
+      (href) =>
+        pathname === href ||
+        (href !== "/" && href !== "/dashboard" && pathname.startsWith(href + "/"))
+    );
+    matches.sort((a, b) => b.length - a.length);
+    return matches[0] || "";
+  }, [filteredNavGroups, pathname]);
+
   return (
     <aside
       className={cn(
@@ -111,7 +133,12 @@ export function AdminSidebar({
       )}
     >
       {/* ── Brand Logo Header ────────────────────────────────────────── */}
-      <div className="h-16 border-b border-border flex items-center px-4 shrink-0 bg-white">
+      <div
+        className={cn(
+          "h-16 border-b border-border flex items-center shrink-0 bg-white",
+          collapsed ? "justify-center px-0" : "px-4"
+        )}
+      >
         <Link href="/dashboard" className="flex items-center gap-3 no-underline hover:no-underline select-none">
           <div className="h-9 w-9 rounded-xl bg-primary text-white flex items-center justify-center font-bold shadow-xs shrink-0">
             <SpiderIcon className="h-5 w-5" />
@@ -125,7 +152,12 @@ export function AdminSidebar({
       </div>
 
       {/* ── Navigation Menu Scrollable ────────────────────────────────── */}
-      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-4 scrollbar-thin">
+      <div
+        className={cn(
+          "flex-1 overflow-y-auto py-3 space-y-4 no-scrollbar",
+          collapsed ? "px-1.5" : "px-3"
+        )}
+      >
         {filteredNavGroups.map((group, groupIdx) => (
           <div key={groupIdx} className="space-y-1">
             {!collapsed && (
@@ -140,14 +172,9 @@ export function AdminSidebar({
                 const sectionKey = `${groupIdx}_${itemIdx}`;
                 const hasChildren = Boolean(item.children && item.children.length > 0);
                 const isExpanded = expandedSections[sectionKey] ?? false;
-                const isDirectActive =
-                  pathname === item.href ||
-                  (Boolean(item.href) &&
-                    item.href !== "/" &&
-                    item.href !== "/dashboard" &&
-                    pathname?.startsWith(item.href + "/"));
+                const isDirectActive = Boolean(item.href && item.href === activeBestHref);
                 const isChildActive = item.children?.some(
-                  (c) => pathname === c.href || (Boolean(c.href) && c.href !== "/" && pathname?.startsWith(c.href + "/"))
+                  (c) => Boolean(c.href && c.href === activeBestHref)
                 );
 
                 if (hasChildren) {
@@ -155,15 +182,17 @@ export function AdminSidebar({
                     <div key={item.title}>
                       <button
                         type="button"
+                        title={collapsed ? item.title : undefined}
                         onClick={() => toggleSection(sectionKey)}
                         className={cn(
-                          "w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer select-none no-underline hover:no-underline",
+                          "w-full flex items-center rounded-lg text-[13px] font-medium transition-colors cursor-pointer select-none no-underline hover:no-underline",
+                          collapsed ? "justify-center px-0 py-2" : "justify-between px-3 py-2",
                           isChildActive
                             ? "bg-primary/10 text-primary font-semibold"
                             : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/80"
                         )}
                       >
-                        <div className="flex items-center gap-2.5 overflow-hidden">
+                        <div className={cn("flex items-center", collapsed ? "justify-center" : "gap-2.5 overflow-hidden")}>
                           <Icon className={cn("h-4 w-4 shrink-0", isChildActive ? "text-primary" : "text-slate-500")} />
                           {!collapsed && <span className="truncate">{item.title}</span>}
                         </div>
@@ -221,15 +250,17 @@ export function AdminSidebar({
                   <Link
                     key={item.title}
                     href={item.href}
+                    title={collapsed ? item.title : undefined}
                     onClick={() => onSelectItem?.(item.title)}
                     className={cn(
-                      "flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium transition-colors select-none no-underline hover:no-underline",
+                      "flex items-center rounded-lg text-[13px] font-medium transition-colors select-none no-underline hover:no-underline",
+                      collapsed ? "justify-center px-0 py-2" : "justify-between px-3 py-2",
                       isDirectActive
                         ? "bg-primary/10 text-primary font-semibold"
                         : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/80"
                     )}
                   >
-                    <div className="flex items-center gap-2.5 overflow-hidden">
+                    <div className={cn("flex items-center", collapsed ? "justify-center" : "gap-2.5 overflow-hidden")}>
                       <Icon className={cn("h-4 w-4 shrink-0", isDirectActive ? "text-primary" : "text-slate-500")} />
                       {!collapsed && <span className="truncate">{item.title}</span>}
                     </div>

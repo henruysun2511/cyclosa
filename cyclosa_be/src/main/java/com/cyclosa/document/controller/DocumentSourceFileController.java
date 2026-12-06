@@ -25,6 +25,14 @@ public class DocumentSourceFileController {
 
     private final DocumentSourceFileService sourceFileService;
 
+    @GetMapping("/{id}/content")
+    @PreAuthorize("@perm.has('digital_record.view')")
+    @RequirePermission("digital_record.view")
+    @Operation(summary = "Đọc nội dung tệp số hóa của công ty hiện tại")
+    public ResponseEntity<ApiResponse<DocumentSourceFileDto.ContentResponse>> getContent(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.ok(sourceFileService.getContent(id, SecurityUtils.getCurrentUserCompanyId())));
+    }
+
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("@perm.has('digital_record.create')")
     @RequirePermission("digital_record.create")

@@ -34,6 +34,9 @@ public class ApplicationController {
     public ResponseEntity<ApiResponse<ApplicationDto.Response>> createApplication(
             @Valid @RequestBody ApplicationDto.CreateRequest request
     ) {
+        if (request.getCompanyId() == null) {
+            request.setCompanyId(com.cyclosa.common.util.SecurityUtils.getCurrentUserCompanyId());
+        }
         ApplicationDto.Response response = applicationService.createApplication(request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.created(response, "Tiếp nhận hồ sơ ứng tuyển thành công"));

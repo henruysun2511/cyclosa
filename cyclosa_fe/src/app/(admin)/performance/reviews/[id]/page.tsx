@@ -256,7 +256,7 @@ export default function PerformanceReviewDetailPage({
               <Button
                 size="sm"
                 onClick={handleOpenPreview}
-                className="h-8 text-xs gap-1.5 bg-purple-600 hover:bg-purple-700 text-white"
+                className="h-8 text-xs gap-1.5"
               >
                 <Calculator className="w-3.5 h-3.5" />
                 <span>Xem trước & Chốt kết quả</span>

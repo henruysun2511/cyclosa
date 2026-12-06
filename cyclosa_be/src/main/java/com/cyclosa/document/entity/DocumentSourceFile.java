@@ -41,6 +41,9 @@ public class DocumentSourceFile extends BaseEntity {
     @Column(name = "file_size", nullable = false)
     private Long fileSize;
 
+    @Column(name = "content", columnDefinition = "bytea")
+    private byte[] content;
+
     @Column(name = "mime_type", nullable = false, length = 100)
     private String mimeType;
 

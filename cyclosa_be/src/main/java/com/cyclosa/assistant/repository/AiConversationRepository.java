@@ -23,5 +23,5 @@ public interface AiConversationRepository extends JpaRepository<AiConversation, 
             UUID userId, UUID companyId, Pageable pageable
     );
 
-    Optional<AiConversation> findByIdAndUserId(UUID id, UUID userId);
+    Optional<AiConversation> findByIdAndUserIdAndCompanyId(UUID id, UUID userId, UUID companyId);
 }

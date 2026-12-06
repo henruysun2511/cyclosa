@@ -1,5 +1,6 @@
 package com.cyclosa.recruitment.client.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
@@ -51,10 +52,13 @@ public class AiClientDto {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class WorkExperienceItem {
         @JsonProperty("company_name")
+        @JsonAlias({"company", "companyName", "organization"})
         private String companyName;
         @JsonProperty("job_title")
+        @JsonAlias({"role", "position", "title", "jobTitle"})
         private String jobTitle;
         @JsonProperty("start_date")
         private String startDate;
@@ -63,6 +67,7 @@ public class AiClientDto {
         @JsonProperty("is_current")
         private Boolean isCurrent;
         private String description;
+        private List<String> responsibilities;
     }
 
     @Getter
@@ -70,10 +75,13 @@ public class AiClientDto {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class EducationItem {
+        @JsonAlias({"school", "institution_name", "university"})
         private String institution;
         private String degree;
         @JsonProperty("field_of_study")
+        @JsonAlias({"major", "fieldOfStudy"})
         private String fieldOfStudy;
         @JsonProperty("graduation_year")
         private Integer graduationYear;
@@ -85,6 +93,7 @@ public class AiClientDto {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class CandidateParsedProfile {
         @JsonProperty("full_name")
         private String fullName;
@@ -97,6 +106,14 @@ public class AiClientDto {
         private String linkedinUrl;
         @JsonProperty("portfolio_url")
         private String portfolioUrl;
+        @JsonProperty("years_of_experience")
+        private Double yearsOfExperience;
+        private String education;
+        @JsonProperty("highlight_projects")
+        private List<String> highlightProjects;
+        private List<String> certifications;
+        @JsonProperty("parsed_summary")
+        private String parsedSummary;
         private List<String> skills;
         @JsonProperty("work_experiences")
         private List<WorkExperienceItem> workExperiences;

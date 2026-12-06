@@ -182,9 +182,14 @@ function EmployeePayslipContent() {
         <p className="text-xs text-muted-foreground">
           Hiện tại tài khoản của bạn chưa có bảng phân bổ phiếu lương nào được phát hành.
         </p>
-        <Button asChild size="sm" variant="outline" className="text-xs">
-          <Link href="/me">Quay lại Cổng nhân viên</Link>
-        </Button>
+        <div className="flex items-center justify-center gap-2">
+          <Button asChild size="sm" className="text-xs">
+            <Link href="/me/payroll">Xem lịch sử lương</Link>
+          </Button>
+          <Button asChild size="sm" variant="outline" className="text-xs">
+            <Link href="/me">Quay lại Cổng nhân viên</Link>
+          </Button>
+        </div>
       </div>
     );
   }

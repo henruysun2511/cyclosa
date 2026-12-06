@@ -102,15 +102,25 @@ export const VERIFICATION_RESULT_MAP: Record<
     variant: "destructive",
     description: "Tọa độ GPS nằm ngoài phạm vi cho phép của chi nhánh",
   },
+  SUSPICIOUS_LOCATION: {
+    label: "Vị trí bất thường",
+    variant: "warning",
+    description: "Vị trí thay đổi bất thường so với lượt chấm công hợp lệ gần nhất",
+  },
+  AI_UNAVAILABLE: {
+    label: "Chưa xác thực được",
+    variant: "warning",
+    description: "Dịch vụ AI chưa trả kết quả xác thực hợp lệ",
+  },
   FACE_MISMATCH: {
     label: "Không khớp mặt",
     variant: "destructive",
     description: "Điểm so khớp sinh trắc học AI thấp hơn ngưỡng quy định",
   },
   LIVENESS_FAILED: {
-    label: "Nghi vấn giả mạo",
+    label: "Ảnh xác thực chưa đạt",
     variant: "destructive",
-    description: "Không vượt qua kiểm tra chống chụp lại màn hình (Anti-Spoofing)",
+    description: "Ảnh chụp chưa đạt kiểm tra chất lượng khuôn mặt",
   },
   NO_ENROLLMENT: {
     label: "Chưa đăng ký mặt",

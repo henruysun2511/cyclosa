@@ -214,7 +214,7 @@ export function ContractDetailDialog({
               {isApproved && (
                 <Button
                   size="sm"
-                  className="gap-1.5 text-xs bg-purple-600 hover:bg-purple-700"
+                  className="gap-1.5 text-xs"
                   onClick={() => handleAction("send-signing")}
                   disabled={isSendingSigning}
                 >

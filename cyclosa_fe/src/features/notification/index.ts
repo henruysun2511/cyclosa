@@ -9,4 +9,5 @@ export * from "./components/notification-item";
 export * from "./components/notification-filters";
 export * from "./components/notification-list";
 export * from "./components/broadcast-notification-dialog";
+export * from "./components/notifications-center-view";
 

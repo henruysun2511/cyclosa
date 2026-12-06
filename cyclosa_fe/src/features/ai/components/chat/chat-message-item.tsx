@@ -9,8 +9,6 @@ import {
   ChevronDown,
   ChevronUp,
   BookOpen,
-  BarChart3,
-  Bot,
   User,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -18,8 +16,11 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { SpiderIcon } from "@/components/shared/spider-icon";
+import { useAppSelector } from "@/store/hooks";
+import { useGetMeQuery } from "@/features/auth/api/auth-api";
 import type { Citation, MessageDetail } from "../../types/ai.types";
 import { useSubmitFeedbackMutation } from "../../api/ai-api";
+import { ChatChartRenderer, type ChartData } from "./chat-chart-renderer";
 
 interface ChatMessageItemProps {
   message: MessageDetail;
@@ -29,9 +30,20 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
   const isAi = message.role === "ASSISTANT";
   const [copied, setCopied] = useState(false);
   const [showCitations, setShowCitations] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const [feedback, setFeedback] = useState<"HELPFUL" | "NOT_HELPFUL" | null>(
     message.feedback || null
   );
+
+  const authUser = useAppSelector((state) => state.auth.user);
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const { data: meResponse } = useGetMeQuery(undefined, { skip: !isAuthenticated });
+  const userProfile = meResponse?.data;
+  const userAvatarUrl = userProfile?.avatarUrl;
+  const userInitials = (userProfile?.username || authUser?.email || "")
+    .trim()
+    .substring(0, 2)
+    .toUpperCase();
 
   const [submitFeedbackApi] = useSubmitFeedbackMutation();
 
@@ -71,10 +83,7 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
   }
 
   // Parse chart config nếu có
-  let chartData: {
-    title?: string;
-    items?: { label: string; value: number }[];
-  } | null = null;
+  let chartData: ChartData | null = null;
   if (message.chartConfig) {
     try {
       chartData = JSON.parse(message.chartConfig);
@@ -82,6 +91,7 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
       chartData = null;
     }
   }
+  const hasChart = Boolean(chartData?.items && chartData.items.length > 0);
 
   return (
     <div
@@ -97,8 +107,19 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
             <SpiderIcon className="h-5 w-5" />
           </div>
         ) : (
-          <div className="h-9 w-9 rounded-full bg-muted border border-border flex items-center justify-center text-muted-foreground shadow-2xs">
-            <User className="h-5 w-5" />
+          <div className="h-9 w-9 rounded-full bg-primary/10 border border-border flex items-center justify-center text-primary font-semibold text-xs overflow-hidden shadow-2xs select-none">
+            {userAvatarUrl && !avatarError ? (
+              <img
+                src={userAvatarUrl}
+                alt={userProfile?.username || authUser?.email || "User"}
+                className="h-full w-full object-cover"
+                onError={() => setAvatarError(true)}
+              />
+            ) : userInitials ? (
+              <span>{userInitials}</span>
+            ) : (
+              <User className="h-5 w-5 text-muted-foreground" />
+            )}
           </div>
         )}
       </div>
@@ -106,13 +127,17 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
       {/* Bubble Content */}
       <div
         className={cn(
-          "flex flex-col max-w-[85%] md:max-w-[75%]",
+          "flex flex-col",
+          hasChart
+            ? "w-full sm:min-w-[440px] md:min-w-[520px] max-w-[92%] md:max-w-[82%]"
+            : "max-w-[85%] md:max-w-[75%]",
           isAi ? "items-start" : "items-end"
         )}
       >
         <div
           className={cn(
             "rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs transition-all",
+            hasChart && "w-full",
             isAi
               ? "bg-card border border-border text-foreground"
               : "bg-primary text-primary-foreground rounded-tr-xs"
@@ -124,40 +149,7 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
           </div>
 
           {/* Biểu đồ trực quan nếu có */}
-          {chartData?.items && chartData.items.length > 0 && (
-            <div className="mt-4 p-3 bg-muted/50 rounded-xl border border-border/60">
-              {chartData.title && (
-                <div className="flex items-center gap-1.5 font-semibold text-xs text-foreground mb-3">
-                  <BarChart3 className="h-3.5 w-3.5 text-primary" />
-                  <span>{chartData.title}</span>
-                </div>
-              )}
-              <div className="space-y-2">
-                {chartData.items.map((it, idx) => {
-                  const maxVal = Math.max(
-                    ...chartData!.items!.map((x) => x.value || 1)
-                  );
-                  const pct = Math.round((it.value / maxVal) * 100);
-                  return (
-                    <div key={idx} className="space-y-1">
-                      <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>{it.label}</span>
-                        <span className="font-semibold text-foreground">
-                          {it.value.toLocaleString()}
-                        </span>
-                      </div>
-                      <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-primary rounded-full transition-all duration-500"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {hasChart && chartData && <ChatChartRenderer chartData={chartData} />}
 
           {/* Khối trích dẫn chính sách RAG (Accordion) */}
           {citations.length > 0 && (

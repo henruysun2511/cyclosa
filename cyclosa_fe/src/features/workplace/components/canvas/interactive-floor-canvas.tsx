@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   Armchair,
   Layers,
@@ -41,6 +41,7 @@ interface InteractiveFloorCanvasProps {
   selectedZoneId?: string | null;
   onSelectZone?: (zone: FloorMapZone) => void;
   highlightedSeatId?: string | null;
+  highlightedSeatIds?: string[];
   readOnly?: boolean;
   className?: string;
 }
@@ -54,6 +55,7 @@ export function InteractiveFloorCanvas({
   selectedZoneId,
   onSelectZone,
   highlightedSeatId,
+  highlightedSeatIds,
   readOnly = false,
   className,
 }: InteractiveFloorCanvasProps) {
@@ -63,6 +65,34 @@ export function InteractiveFloorCanvas({
   );
   const [activeObjectId, setActiveObjectId] = useState<string | null>(selectedObjectId || null);
   const [activeZoneId, setActiveZoneId] = useState<string | null>(selectedZoneId || null);
+
+  // Đồng bộ lựa chọn từ props bên ngoài (ví dụ khi Tìm kiếm hoặc Định vị bàn)
+  useEffect(() => {
+    if (selectedSeatId) {
+      const found = mapData.seats.find((s) => s.id === selectedSeatId) || null;
+      setActiveSeat(found);
+      if (found && scrollContainerRef.current) {
+        const container = scrollContainerRef.current;
+        const targetX = (found.x + found.width / 2) * zoom - container.clientWidth / 2;
+        const targetY = (found.y + found.height / 2) * zoom - container.clientHeight / 2;
+        container.scrollTo({
+          left: Math.max(0, targetX),
+          top: Math.max(0, targetY),
+          behavior: "smooth",
+        });
+      }
+    } else {
+      setActiveSeat(null);
+    }
+  }, [selectedSeatId, mapData.seats, zoom]);
+
+  useEffect(() => {
+    setActiveObjectId(selectedObjectId || null);
+  }, [selectedObjectId]);
+
+  useEffect(() => {
+    setActiveZoneId(selectedZoneId || null);
+  }, [selectedZoneId]);
 
   // Xử lý kéo rê chuột (Pan) và thanh cuộn
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -463,7 +493,9 @@ export function InteractiveFloorCanvas({
           {/* 3. Desks Render */}
           {mapData.seats.map((seat) => {
             const isSelected = activeSeat?.id === seat.id;
-            const isHighlighted = highlightedSeatId === seat.id;
+            const isHighlighted =
+              highlightedSeatId === seat.id ||
+              (Array.isArray(highlightedSeatIds) && highlightedSeatIds.includes(seat.id));
             const badge = getSeatStatusBadge(seat.status, seat.currentOccupantName);
 
             return (

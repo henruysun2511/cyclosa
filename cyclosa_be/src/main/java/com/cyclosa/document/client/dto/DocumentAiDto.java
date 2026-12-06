@@ -35,6 +35,9 @@ public class DocumentAiDto {
     public static class QualityCheckResponse {
         private int dpi;
 
+        @JsonProperty("total_pages")
+        private Integer totalPages;
+
         @JsonProperty("is_dpi_valid")
         private boolean dpiValid;
 
@@ -80,6 +83,12 @@ public class DocumentAiDto {
 
         @JsonProperty("document_id")
         private String documentId;
+
+        @JsonProperty("page_from")
+        private Integer pageFrom;
+
+        @JsonProperty("page_to")
+        private Integer pageTo;
     }
 
     @Getter

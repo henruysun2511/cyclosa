@@ -33,6 +33,8 @@ import {
   Flame,
   BookOpen,
   HelpCircle,
+  ScanLine,
+  CalendarClock,
 } from "lucide-react";
 import { PERMISSIONS } from "@/features/authorization/constants/permission.constants";
 import type {
@@ -419,6 +421,20 @@ export const navigationConfig: NavGroup[] = [
         resource: "RECRUITMENT",
       },
       {
+        title: "Bóc tách CV AI",
+        href: "/recruitment/cv-parser",
+        icon: Sparkles,
+        permission: PERMISSIONS.RECRUITMENT.VIEW,
+        resource: "RECRUITMENT",
+      },
+      {
+        title: "Kênh tuyển dụng",
+        href: "/recruitment/channels",
+        icon: Compass,
+        permission: PERMISSIONS.RECRUITMENT.VIEW,
+        resource: "RECRUITMENT",
+      },
+      {
         title: "Hồ sơ ứng tuyển",
         href: "/recruitment/applications",
         icon: Kanban,
@@ -543,6 +559,21 @@ export const navigationConfig: NavGroup[] = [
         icon: Archive,
       },
       {
+        title: "Thu thập & Scan OCR",
+        href: "/documents/upload",
+        icon: ScanLine,
+      },
+      {
+        title: "Giấy tờ sắp hết hạn",
+        href: "/documents/expiring",
+        icon: CalendarClock,
+      },
+      {
+        title: "Xuất hồ sơ (DIP)",
+        href: "/documents/exports",
+        icon: FolderArchive,
+      },
+      {
         title: "Tạm giữ pháp lý",
         href: "/documents/legal-holds",
         icon: ShieldAlert,
@@ -568,7 +599,7 @@ export const navigationConfig: NavGroup[] = [
     label: "TRỢ LÝ AI & KHO TRI THỨC",
     items: [
       {
-        title: "Trợ lý AI Copilot",
+        title: "AI Cyclosa",
         href: "/ai/chat",
         icon: Sparkles,
         permission: "ai.chat.use",

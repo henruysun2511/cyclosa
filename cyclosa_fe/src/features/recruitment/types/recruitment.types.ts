@@ -271,9 +271,14 @@ export interface CandidateDto {
   currentPosition?: string;
   currentCompany?: string;
   yearsOfExperience?: number;
+  education?: string;
+  highlightProjects?: string[];
+  certifications?: string[];
+  parsedSummary?: string;
   expectedSalary?: number;
   currency?: string;
   resumeUrl?: string;
+  cvFileUrl?: string;
   skills?: CandidateSkillDto[];
   workExperiences?: CandidateWorkExperienceDto[];
   educations?: CandidateEducationDto[];
@@ -294,9 +299,14 @@ export interface CreateCandidatePayload {
   currentPosition?: string;
   currentCompany?: string;
   yearsOfExperience?: number;
+  education?: string;
+  highlightProjects?: string[];
+  certifications?: string[];
+  parsedSummary?: string;
   expectedSalary?: number;
   currency?: string;
   resumeUrl?: string;
+  cvFileUrl?: string;
   source?: string;
   skills?: CandidateSkillDto[];
   workExperiences?: CandidateWorkExperienceDto[];
@@ -309,6 +319,12 @@ export interface CvParsedProfileResponse {
   fullName?: string;
   email?: string;
   phone?: string;
+  address?: string;
+  linkedinUrl?: string;
+  portfolioUrl?: string;
+  education?: string;
+  highlightProjects?: string[];
+  certifications?: string[];
   skills?: string[];
   yearsOfExperience?: number;
   workExperiences?: {
@@ -357,12 +373,15 @@ export interface ApplicationDto {
   rejectionReason?: string;
   notes?: string;
   aiMatchScore?: number;
+  aiMatchingScore?: number;
+  aiSummary?: string;
   aiScreeningLog?: AiScreeningLogDto;
   createdAt?: string;
   updatedAt?: string;
 }
 
 export interface CreateApplicationPayload {
+  companyId?: string;
   jobOpeningId: string;
   candidateId: string;
   source?: string;

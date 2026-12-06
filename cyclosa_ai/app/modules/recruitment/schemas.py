@@ -5,6 +5,23 @@ from app.common.schemas.response import ApiResponse
 
 # --- 1. Schemas cho Bóc tách & Chấm điểm CV ---
 
+class WorkExperienceParsed(BaseModel):
+    company_name: Optional[str] = Field(None, description="Tên công ty / tổ chức")
+    job_title: Optional[str] = Field(None, description="Chức danh / vị trí đảm nhiệm")
+    start_date: Optional[str] = Field(None, description="Thời gian bắt đầu")
+    end_date: Optional[str] = Field(None, description="Thời gian kết thúc")
+    is_current: Optional[bool] = Field(False, description="Đang làm việc hay không")
+    description: Optional[str] = Field(None, description="Mô tả công việc, dự án, thành tựu")
+
+
+class EducationParsed(BaseModel):
+    institution: Optional[str] = Field(None, description="Tên trường / cơ sở đào tạo")
+    degree: Optional[str] = Field(None, description="Bằng cấp (Cử nhân, Thạc sĩ, Kỹ sư...)")
+    field_of_study: Optional[str] = Field(None, description="Chuyên ngành đào tạo")
+    graduation_year: Optional[int] = Field(None, description="Năm tốt nghiệp (số nguyên, VD: 2027)")
+    gpa: Optional[str] = Field(None, description="Điểm trung bình tích lũy (GPA)")
+
+
 class CandidateParsedProfile(BaseModel):
     full_name: Optional[str] = Field(None, description="Họ và tên ứng viên")
     email: Optional[str] = Field(None, description="Địa chỉ email")
@@ -17,8 +34,10 @@ class CandidateParsedProfile(BaseModel):
     years_of_experience: float = Field(default=0.0, description="Ước tính số năm kinh nghiệm làm việc")
     education: Optional[str] = Field(None, description="Trình độ học vấn / Trường đào tạo cao nhất")
     highlight_projects: List[str] = Field(default_factory=list, description="Các dự án nổi bật đã tham gia")
-    work_experiences: List[Dict[str, Any]] = Field(default_factory=list, description="Chi tiết kinh nghiệm làm việc")
-    educations: List[Dict[str, Any]] = Field(default_factory=list, description="Chi tiết quá trình đào tạo học vấn")
+    certifications: List[str] = Field(default_factory=list, description="Chứng chỉ và giải thưởng nổi bật")
+    parsed_summary: Optional[str] = Field(None, description="Nhận xét tổng quan bằng tiếng Việt về điểm mạnh, kinh nghiệm và điểm nổi bật của ứng viên")
+    work_experiences: List[WorkExperienceParsed] = Field(default_factory=list, description="Chi tiết kinh nghiệm làm việc")
+    educations: List[EducationParsed] = Field(default_factory=list, description="Chi tiết quá trình đào tạo học vấn")
 
 
 class CvScreenRequest(BaseModel):

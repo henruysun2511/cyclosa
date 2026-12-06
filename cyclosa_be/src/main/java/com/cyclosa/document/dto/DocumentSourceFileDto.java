@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class DocumentSourceFileDto {
+    public record ContentResponse(String mimeType, String base64) {}
 
     @Getter
     @Setter

@@ -192,6 +192,8 @@ CREATE TABLE IF NOT EXISTS face_enrollments (
     deleted_at TIMESTAMP
 );
 
+ALTER TABLE face_enrollments ADD COLUMN IF NOT EXISTS embedding JSONB;
+
 CREATE INDEX IF NOT EXISTS idx_face_enrollments_employee_id ON face_enrollments(employee_id);
 CREATE INDEX IF NOT EXISTS idx_face_enrollments_template ON face_enrollments(template_ref);
 

@@ -84,7 +84,7 @@ export default function InterviewDetailPage({ params }: PageProps) {
               <span>Gợi ý câu hỏi STAR (AI)</span>
             </Button>
 
-            <Button asChild size="sm" className="h-8 text-xs bg-purple-600 hover:bg-purple-700 text-white font-medium">
+            <Button asChild size="sm" className="h-8 text-xs font-medium">
               <Link href={`/recruitment/interviews/${interview.id}/scorecard`}>
                 <Lock className="h-3.5 w-3.5 mr-1" />
                 <span>Chấm điểm Blind Grading</span>

@@ -20,10 +20,20 @@ class UserContext(BaseModel):
     company_id: Optional[str] = Field("cyclosa-corp", description="ID công ty")
 
 
+class KnowledgeDocItem(BaseModel):
+    id: Optional[str] = None
+    title: str = Field(..., description="Tên tài liệu tri thức")
+    section: str = Field("Nội dung chung", description="Mục / Điều khoản")
+    content: str = Field(..., description="Nội dung đoạn tri thức")
+    keywords: List[str] = Field(default_factory=list, description="Từ khóa gợi ý")
+
+
 class ChatRequest(BaseModel):
     query: str = Field(..., description="Câu hỏi hoặc yêu cầu của người dùng")
     user_context: UserContext = Field(..., description="Ngữ cảnh người dùng hiện tại (RBAC, DataScope)")
     conversation_history: Optional[List[ChatMessage]] = Field(default_factory=list, description="Lịch sử hội thoại trước đó")
+    knowledge_documents: Optional[List[KnowledgeDocItem]] = Field(default_factory=list, description="Danh sách tài liệu tri thức từ DB công ty")
+    live_context: Optional[Dict[str, Any]] = Field(None, description="Dữ liệu nghiệp vụ thực tế từ Backend")
 
 
 class Citation(BaseModel):
@@ -37,6 +47,7 @@ class ChatResponseData(BaseModel):
     intent: str = Field(..., description="in_scope_data | in_scope_policy | out_of_scope")
     function_called: Optional[str] = Field(None, description="Tên hàm nghiệp vụ đã gọi nếu có")
     function_args: Optional[Dict[str, Any]] = Field(None, description="Tham số hàm đã truyền")
+    chart_config: Optional[str] = Field(None, description="Chuỗi JSON cấu hình biểu đồ trực quan cho Frontend")
     citations: List[Citation] = Field(default_factory=list, description="Danh sách tài liệu/quy chế trích dẫn (nếu tra cứu chính sách)")
     disclaimer: str = Field(
         "Lưu ý: CYCLOSA AI là trợ lý hỗ trợ tra cứu thông tin. Các quyết định nhân sự và phê duyệt chính thức thuộc thẩm quyền của cấp quản lý và phòng Nhân sự.",

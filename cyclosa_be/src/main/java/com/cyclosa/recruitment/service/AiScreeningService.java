@@ -75,7 +75,7 @@ public class AiScreeningService {
                     .applicationId(application.getId())
                     .redactedInput(cvText)
                     .aiOutput(objectMapper.writeValueAsString(result))
-                    .modelName("gemini-1.5-pro")
+                    .modelName("gemini-3.5-flash-lite")
                     .build());
         } catch (Exception e) {
             log.error("Lỗi khi tuần tự hóa JSON kết quả AI screening: {}", e.getMessage());

@@ -103,7 +103,7 @@ export function ExtendTransferDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isLoading}>
             Hủy
           </Button>
-          <Button onClick={handleExtend} disabled={isLoading} className="bg-purple-600 hover:bg-purple-700 text-white">
+          <Button onClick={handleExtend} disabled={isLoading}>
             {isLoading ? "Đang xử lý..." : "Xác nhận gia hạn"}
           </Button>
         </DialogFooter>

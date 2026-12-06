@@ -23,6 +23,11 @@ public class CandidateMapper {
                 .gender(request.getGender())
                 .address(request.getAddress())
                 .resumeUrl(request.getCvFileUrl())
+                .yearsOfExperience(request.getYearsOfExperience())
+                .education(request.getEducation())
+                .highlightProjects(request.getHighlightProjects())
+                .certifications(request.getCertifications())
+                .parsedSummary(request.getParsedSummary())
                 .aiScreeningConsent(true)
                 .build();
     }
@@ -47,6 +52,11 @@ public class CandidateMapper {
                 .isBlacklisted(false)
                 .blacklistReason(null)
                 .notes(entity.getParsedProfile())
+                .yearsOfExperience(entity.getYearsOfExperience())
+                .education(entity.getEducation())
+                .highlightProjects(entity.getHighlightProjects())
+                .certifications(entity.getCertifications())
+                .parsedSummary(entity.getParsedSummary())
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
                 .build();
@@ -64,6 +74,11 @@ public class CandidateMapper {
         if (request.getGender() != null) entity.setGender(request.getGender());
         if (request.getAddress() != null) entity.setAddress(request.getAddress());
         if (request.getCvFileUrl() != null) entity.setResumeUrl(request.getCvFileUrl());
+        if (request.getYearsOfExperience() != null) entity.setYearsOfExperience(request.getYearsOfExperience());
+        if (request.getEducation() != null) entity.setEducation(request.getEducation());
+        if (request.getHighlightProjects() != null) entity.setHighlightProjects(request.getHighlightProjects());
+        if (request.getCertifications() != null) entity.setCertifications(request.getCertifications());
+        if (request.getParsedSummary() != null) entity.setParsedSummary(request.getParsedSummary());
     }
 
     public CandidateDto.ExperienceDto toExperienceDto(CandidateWorkExperience entity) {

@@ -238,12 +238,13 @@ export interface CreateDocumentVersionRequest {
 
 // ── METADATA VALUES ────────────────────────────────────────────────────────
 export interface DocumentMetadataValue {
-  id: string;
+  id: string | null;
   fieldId: string;
   fieldKey: string;
   label: string;
-  value: string;
-  ocrConfidence: number;
+  value: string | null;
+  required?: boolean;
+  ocrConfidence: number | null;
   isVerified: boolean;
 }
 

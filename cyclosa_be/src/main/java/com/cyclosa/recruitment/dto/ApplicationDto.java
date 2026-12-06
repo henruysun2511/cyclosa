@@ -16,7 +16,6 @@ public class ApplicationDto {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class CreateRequest {
-        @NotNull(message = "Pháp nhân công ty không được để trống")
         private UUID companyId;
 
         @NotNull(message = "Vị trí tuyển dụng không được để trống")
@@ -38,8 +37,10 @@ public class ApplicationDto {
     @AllArgsConstructor
     public static class UpdateStageRequest {
         @NotNull(message = "Giai đoạn ứng tuyển mới không được để trống")
+        @com.fasterxml.jackson.annotation.JsonAlias("stage")
         private ApplicationStage toStage;
 
+        @com.fasterxml.jackson.annotation.JsonAlias("notes")
         private String reason;
     }
 

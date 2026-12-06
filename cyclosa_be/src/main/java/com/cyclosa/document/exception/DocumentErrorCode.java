@@ -48,7 +48,9 @@ public enum DocumentErrorCode implements ErrorCode {
     DOCUMENT_ALREADY_SIGNED(70029, "Tài liệu đã được ký số xác thực số hóa", HttpStatus.BAD_REQUEST),
 
     EXPORT_REQUEST_NOT_FOUND(70030, "Yêu cầu trích xuất hồ sơ không tồn tại", HttpStatus.NOT_FOUND),
-    EXPORT_REQUEST_FAILED(70031, "Quá trình đóng gói và đóng dấu Watermark hồ sơ thất bại", HttpStatus.INTERNAL_SERVER_ERROR);
+    EXPORT_REQUEST_FAILED(70031, "Quá trình đóng gói và đóng dấu Watermark hồ sơ thất bại", HttpStatus.INTERNAL_SERVER_ERROR),
+    OCR_EXTRACTION_FAILED(70032, "OCR chưa trích xuất được trường nào phù hợp. Vui lòng kiểm tra tệp hoặc nhập thủ công.", HttpStatus.UNPROCESSABLE_ENTITY),
+    METADATA_INCOMPLETE(70033, "Hãy đối soát và điền đầy đủ metadata bắt buộc trước khi xác nhận.", HttpStatus.BAD_REQUEST);
 
     private final int code;
     private final String message;

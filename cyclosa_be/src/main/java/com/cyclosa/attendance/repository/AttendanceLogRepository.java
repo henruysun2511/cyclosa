@@ -22,6 +22,9 @@ public interface AttendanceLogRepository extends JpaRepository<AttendanceLog, UU
 
     boolean existsByTransactionCode(String transactionCode);
 
+    Optional<AttendanceLog> findFirstByEmployeeIdAndVerificationResultAndLatitudeIsNotNullAndLongitudeIsNotNullAndOccurredAtBeforeOrderByOccurredAtDesc(
+            UUID employeeId, VerificationResult verificationResult, Instant occurredAt);
+
     @Query("SELECT al FROM AttendanceLog al " +
            "WHERE al.employeeId = :employeeId AND al.occurredAt BETWEEN :from AND :to " +
            "ORDER BY al.occurredAt ASC")

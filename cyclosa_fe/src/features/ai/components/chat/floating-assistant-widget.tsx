@@ -60,7 +60,7 @@ export function FloatingAssistantWidget() {
               <div className="h-7 w-7 rounded-lg bg-primary-foreground/15 flex items-center justify-center">
                 <SpiderIcon className="h-4 w-4 text-primary-foreground" />
               </div>
-              <span className="font-bold text-xs">CYCLOSA AI Copilot</span>
+              <span className="font-bold text-xs">AI Cyclosa</span>
             </div>
             <div className="flex items-center gap-1">
               <Link href="/ai/chat" onClick={() => setIsOpen(false)}>
