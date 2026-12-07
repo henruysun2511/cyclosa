@@ -25,6 +25,7 @@ import {
 import { useGetDepartmentsQuery } from "@/features/organization/api/department-api";
 import { usePermission } from "@/features/authorization/hooks/use-permission";
 import { DataPagination } from "@/components/common/data-pagination";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function TransfersPage() {
   const router = useRouter();
@@ -90,7 +91,7 @@ export default function TransfersPage() {
   };
 
   const handleSubmit = async (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn trình phê duyệt phiếu điều chuyển này?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn trình phê duyệt phiếu điều chuyển này?")) {
       try {
         await submitTransfer(id).unwrap();
         toast.success("Đã trình phê duyệt phiếu điều chuyển sang Workflow");
@@ -102,7 +103,7 @@ export default function TransfersPage() {
 
   const handleApply = async (id: string) => {
     if (
-      confirm(
+      await uiConfirm(
         "Xác nhận áp dụng quyết định điều chuyển vào hồ sơ nhân sự? Thông tin công tác mới sẽ có hiệu lực ngay lập tức."
       )
     ) {
@@ -117,7 +118,7 @@ export default function TransfersPage() {
 
   const handleReturn = async (id: string) => {
     if (
-      confirm(
+      await uiConfirm(
         "Xác nhận thực hiện điều chuyển hồi hương nhân sự về lại đơn vị công tác ban đầu?"
       )
     ) {
@@ -131,7 +132,7 @@ export default function TransfersPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa vĩnh viễn phiếu điều chuyển này?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn xóa vĩnh viễn phiếu điều chuyển này?")) {
       try {
         await deleteTransfer(id).unwrap();
         toast.success("Đã xóa phiếu điều chuyển");

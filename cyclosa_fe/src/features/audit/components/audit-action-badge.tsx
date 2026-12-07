@@ -26,7 +26,7 @@ export function AuditActionBadge({
       <span
         className={cn(
           "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium",
-          "bg-slate-100 text-slate-700 border-slate-200",
+          "bg-slate-600 text-white border-transparent",
           size === "sm" ? "text-[10px]" : "text-xs",
           className
         )}

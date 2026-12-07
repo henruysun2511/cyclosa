@@ -118,11 +118,11 @@ export function LeaveTypeTable({
                 </TableCell>
                 <TableCell className="text-center">
                   {item.requiresApproval ? (
-                    <Badge variant="outline" className="text-[11px] font-normal border-amber-300 text-amber-700 bg-amber-50 dark:bg-amber-950/20">
+                    <Badge variant="outline" className="text-[11px] font-normal border-transparent text-white bg-amber-600">
                       Cần duyệt
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-[11px] font-normal border-emerald-300 text-emerald-700 bg-emerald-50 dark:bg-emerald-950/20">
+                    <Badge variant="outline" className="text-[11px] font-normal border-transparent text-white bg-emerald-600">
                       Tự động
                     </Badge>
                   )}

@@ -119,7 +119,7 @@ export function OrgTableView({
                 </TableCell>
                 <TableCell className="text-center">
                   {dept.isPermissionInherited ? (
-                    <Badge variant="secondary" className="text-2xs bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200">
+                    <Badge variant="secondary" className="text-2xs bg-emerald-600 text-white border-transparent">
                       <Unlock className="h-3 w-3 mr-1 text-emerald-600" />
                       Có
                     </Badge>

@@ -31,6 +31,7 @@ export * from "./components/processes/process-filters";
 export * from "./components/processes/process-table";
 export * from "./components/processes/process-kanban-board";
 export * from "./components/processes/process-form";
+export * from "./components/processes/create-process-dialog";
 export * from "./components/processes/process-task-group-card";
 export * from "./components/processes/task-complete-dialog";
 export * from "./components/processes/ad-hoc-task-dialog";

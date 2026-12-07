@@ -19,6 +19,11 @@ public class WorkAssignmentResponse {
 
     private UUID id;
     private UUID employeeId;
+    private String employeeCode;
+    private String fullName;
+    private String firstName;
+    private String lastName;
+    private String portraitUrl;
     private LocalDate effectiveFrom;
 
     private UUID departmentId;

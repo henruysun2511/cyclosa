@@ -23,6 +23,7 @@ import {
   type CareerPathFormValues,
 } from "@/features/career";
 import { useGetAllJobTitlesQuery } from "@/features/organization/api/job-title-api";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function CareerPathsPage() {
   const [activeTab, setActiveTab] = useState<string>("list");
@@ -103,7 +104,7 @@ export default function CareerPathsPage() {
   };
 
   const handleDelete = async (item: CareerPathItem) => {
-    if (confirm(`Bạn có chắc chắn muốn xóa tuyến thăng tiến từ "${item.fromJobTitleName}" đến "${item.toJobTitleName}"?`)) {
+    if (await uiConfirm(`Bạn có chắc chắn muốn xóa tuyến thăng tiến từ "${item.fromJobTitleName}" đến "${item.toJobTitleName}"?`)) {
       try {
         await deleteCareerPath(item.id).unwrap();
         toast.success("Xóa tuyến thăng tiến thành công!");

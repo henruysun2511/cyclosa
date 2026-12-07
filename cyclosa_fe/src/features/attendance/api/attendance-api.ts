@@ -96,7 +96,7 @@ export const attendanceApi = baseApi.injectEndpoints({
     }),
 
     // ── 2. Phân Ca Làm Việc (Shift Assignments) ────────────────────────────────
-    getShiftAssignments: builder.query<ApiResponse<ShiftAssignmentResponse[]>, ShiftAssignmentFilter>({
+    getShiftAssignments: builder.query<ApiResponse<PageData<ShiftAssignmentResponse>>, ShiftAssignmentFilter>({
       query: (params) => ({
         url: "/shift-assignments",
         params,

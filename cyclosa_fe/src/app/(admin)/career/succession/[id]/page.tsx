@@ -41,6 +41,7 @@ import {
   type AddCandidateFormValues,
 } from "@/features/career";
 import { useGetEmployeesQuery } from "@/features/employee/api/employee-api";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function SuccessionPlanDetailPage() {
   const params = useParams();
@@ -87,7 +88,7 @@ export default function SuccessionPlanDetailPage() {
   };
 
   const handleRemove = async (cand: SuccessionCandidateItem) => {
-    if (confirm(`Gỡ bỏ nhân viên "${cand.employeeName}" khỏi danh sách ứng viên kế cận?`)) {
+    if (await uiConfirm(`Gỡ bỏ nhân viên "${cand.employeeName}" khỏi danh sách ứng viên kế cận?`)) {
       try {
         await removeCandidate({ planId, employeeId: cand.employeeId }).unwrap();
         toast.success(`Đã gỡ bỏ ứng viên "${cand.employeeName}" thành công!`);

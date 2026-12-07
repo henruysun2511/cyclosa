@@ -15,6 +15,8 @@ export interface AuthTokenResponse {
   userId: string;
   email: string;
   roles: string[];
+  permissions?: string[];
+  dataScopes?: Record<string, string>;
 }
 
 export type LoginResponse = AuthTokenResponse;
@@ -26,6 +28,8 @@ export interface UserProfileResponse {
   avatarUrl?: string | null;
   status: "ACTIVE" | "PENDING_ACTIVATION" | "LOCKED" | "DEACTIVATED";
   roles: string[];
+  permissions?: string[];
+  dataScopes?: Record<string, string>;
   lastLoginAt?: string | null;
   createdAt?: string | null;
 }

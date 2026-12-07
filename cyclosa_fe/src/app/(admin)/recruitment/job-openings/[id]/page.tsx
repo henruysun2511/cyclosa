@@ -33,6 +33,7 @@ import {
   WORKPLACE_TYPE_LABELS,
   INTERVIEW_ROUND_TYPE_LABELS,
 } from "@/features/recruitment/constants/recruitment.constants";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -106,7 +107,7 @@ export default function JobOpeningDetailPage({ params }: PageProps) {
   };
 
   const handleClose = async () => {
-    if (!window.confirm("Bạn có chắc chắn muốn đóng tuyển vị trí này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn đóng tuyển vị trí này?")) return;
     try {
       await closeOpening(id).unwrap();
       toast.success("Đã đóng vị trí tuyển dụng thành công.");
@@ -347,7 +348,9 @@ export default function JobOpeningDetailPage({ params }: PageProps) {
               </p>
 
               <div className="flex items-center gap-2 bg-background/80 border border-border rounded-lg p-2 font-mono text-[11px] text-foreground select-all overflow-x-auto">
-                <span className="text-primary truncate">{getCareerUrl()}</span>
+                <span className="text-primary truncate">
+                  {getCareerUrl() || "Chưa có đường dẫn công khai (landingSlug)"}
+                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-1">
@@ -355,6 +358,7 @@ export default function JobOpeningDetailPage({ params }: PageProps) {
                   size="sm"
                   variant="outline"
                   onClick={handleCopyCareerLink}
+                  disabled={!opening.landingSlug}
                   className="h-8 text-xs bg-background hover:bg-muted gap-1.5"
                 >
                   {hasCopied ? (
@@ -370,17 +374,29 @@ export default function JobOpeningDetailPage({ params }: PageProps) {
                   )}
                 </Button>
 
-                <Button
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className="h-8 text-xs bg-background hover:bg-muted gap-1.5"
-                >
-                  <Link href={`/careers/${opening.landingSlug}`} target="_blank">
+                {opening.landingSlug ? (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="h-8 text-xs bg-background hover:bg-muted gap-1.5"
+                  >
+                    <Link href={`/careers/${opening.landingSlug}`} target="_blank">
+                      <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
+                      <span>Xem trang</span>
+                    </Link>
+                  </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled
+                    className="h-8 text-xs bg-background gap-1.5"
+                  >
                     <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
                     <span>Xem trang</span>
-                  </Link>
-                </Button>
+                  </Button>
+                )}
               </div>
 
               <div className="p-2.5 rounded-lg bg-background/60 border border-border/60 text-[11px] text-muted-foreground">

@@ -173,7 +173,7 @@ export function OrgTree({
             )}
 
             {showEmployeeCount && node.employeeCount !== undefined && (
-              <Badge variant="secondary" className="px-2 py-0 text-2xs font-mono font-normal bg-slate-100 text-slate-700">
+              <Badge variant="secondary" className="px-2 py-0 text-2xs font-mono font-normal bg-slate-600 text-white">
                 <Users className="h-3 w-3 mr-1" />
                 {node.employeeCount}
               </Badge>

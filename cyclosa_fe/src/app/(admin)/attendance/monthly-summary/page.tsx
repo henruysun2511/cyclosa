@@ -30,11 +30,15 @@ export default function MonthlySummaryPage() {
     month,
   });
 
-  const summaries: MonthlyTimesheetSummaryResponse[] = Array.isArray(summaryData?.data)
-    ? summaryData.data
-    : summaryData?.data
-    ? [summaryData.data]
-    : [];
+  const rawData = summaryData?.data;
+
+  const summaries: MonthlyTimesheetSummaryResponse[] = Array.isArray(rawData)
+    ? rawData
+    : rawData && Array.isArray(rawData.rows)
+      ? rawData.rows.map((r) => ({ ...r, year: rawData.year ?? year, month: rawData.month ?? month }))
+      : rawData && rawData.employeeId
+        ? [rawData]
+        : [];
 
   const years = [currentYear - 1, currentYear, currentYear + 1];
   const months = Array.from({ length: 12 }, (_, i) => i + 1);

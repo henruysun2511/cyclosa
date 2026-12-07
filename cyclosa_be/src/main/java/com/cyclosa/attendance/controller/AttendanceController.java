@@ -111,10 +111,12 @@ public class AttendanceController {
     @RequirePermission("attendance.view")
     @Operation(summary = "Danh sách ngoại lệ chấm công cần xử lý gấp")
     public ResponseEntity<ApiResponse<List<AttendanceExceptionSummaryResponse>>> getExceptions(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
         UUID companyId = SecurityUtils.getCurrentUserCompanyId();
-        List<AttendanceExceptionSummaryResponse> result = attendanceCalculationService.getExceptionSummaries(companyId, startDate, endDate);
+        LocalDate effectiveEnd = endDate != null ? endDate : LocalDate.now();
+        LocalDate effectiveStart = startDate != null ? startDate : effectiveEnd.minusDays(7);
+        List<AttendanceExceptionSummaryResponse> result = attendanceCalculationService.getExceptionSummaries(companyId, effectiveStart, effectiveEnd);
         return ResponseEntity.ok(ApiResponse.ok(result, "Lấy danh sách ngoại lệ thành công"));
     }
 }

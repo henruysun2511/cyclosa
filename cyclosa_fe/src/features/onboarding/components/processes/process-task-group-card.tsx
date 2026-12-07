@@ -116,7 +116,7 @@ export function ProcessTaskGroupCard({
                       {task.isMandatory ? (
                         <Badge
                           variant="outline"
-                          className="text-[10px] bg-rose-50 text-rose-700 border-rose-200 font-mono py-0 shrink-0"
+                          className="text-[10px] bg-rose-600 text-white border-transparent font-mono py-0 shrink-0"
                         >
                           Bắt buộc
                         </Badge>

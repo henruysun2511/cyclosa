@@ -52,6 +52,7 @@ import {
   REQUEST_TYPE_MAP,
   REQUEST_TYPE_OPTIONS,
 } from "@/features/workflow";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function WorkflowDefinitionsPage() {
   const router = useRouter();
@@ -77,7 +78,7 @@ export default function WorkflowDefinitionsPage() {
   const companies = companiesData?.items || [];
 
   const { data, isLoading, isFetching, refetch } = useGetWorkflowDefinitionsQuery({
-    page,
+    page: Math.max(0, page - 1),
     size,
     keyword: debouncedSearch.trim() || undefined,
     companyId: companyId || undefined,
@@ -104,7 +105,7 @@ export default function WorkflowDefinitionsPage() {
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa quy trình "${name}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa quy trình "${name}"?`)) return;
     try {
       await deleteWorkflow(id).unwrap();
       toast.success("Đã xóa quy trình thành công.");

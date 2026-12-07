@@ -40,6 +40,7 @@ import {
   type AssetCategoryFormValues,
 } from "../schemas/asset.schema";
 import type { AssetCategory } from "../types/asset.types";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface AssetCategoryDialogProps {
   open: boolean;
@@ -79,7 +80,7 @@ export function AssetCategoryDialog({
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa loại tài sản này?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn xóa loại tài sản này?")) {
       try {
         await deleteCategory(id).unwrap();
         toast.success("Xóa loại tài sản thành công!");

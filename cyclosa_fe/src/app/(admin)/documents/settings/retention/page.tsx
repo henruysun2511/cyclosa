@@ -49,6 +49,7 @@ import {
   useDeleteRetentionPolicyMutation,
 } from '@/features/digital-records/api/digital-records-api';
 import type { RetentionStartEvent } from '@/features/digital-records/types/digital-records.types';
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function RetentionSettingsPage() {
   const [createOpen, setCreateOpen] = useState(false);
@@ -85,7 +86,7 @@ export default function RetentionSettingsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Bạn có chắc chắn muốn xóa chính sách lưu trữ này?')) {
+    if (await uiConfirm('Bạn có chắc chắn muốn xóa chính sách lưu trữ này?')) {
       try {
         await deleteMutation(id).unwrap();
         toast.success("Xóa chính sách lưu trữ thành công!");

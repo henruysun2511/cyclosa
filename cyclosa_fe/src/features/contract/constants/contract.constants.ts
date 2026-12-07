@@ -11,8 +11,10 @@ export const CONTRACT_STATUS_LABELS: Record<ContractStatus, string> = {
   DRAFT: "Bản nháp",
   PENDING_APPROVAL: "Chờ duyệt",
   APPROVED: "Đã duyệt",
+  PENDING_SIGNATURE: "Chờ ký",
   IN_SIGNING: "Đang ký số",
   ACTIVE: "Đang hiệu lực",
+  CANCELLED: "Đã hủy",
   EXPIRED: "Hết hạn",
   TERMINATED: "Đã chấm dứt",
 };
@@ -21,8 +23,10 @@ export const CONTRACT_STATUS_COLORS: Record<ContractStatus, { bg: string; text: 
   DRAFT: { bg: "bg-slate-600", text: "text-white", border: "border-transparent" },
   PENDING_APPROVAL: { bg: "bg-amber-600", text: "text-white", border: "border-transparent" },
   APPROVED: { bg: "bg-blue-600", text: "text-white", border: "border-transparent" },
+  PENDING_SIGNATURE: { bg: "bg-indigo-600", text: "text-white", border: "border-transparent" },
   IN_SIGNING: { bg: "bg-purple-600", text: "text-white", border: "border-transparent" },
   ACTIVE: { bg: "bg-emerald-600", text: "text-white", border: "border-transparent" },
+  CANCELLED: { bg: "bg-zinc-600", text: "text-white", border: "border-transparent" },
   EXPIRED: { bg: "bg-orange-600", text: "text-white", border: "border-transparent" },
   TERMINATED: { bg: "bg-rose-600", text: "text-white", border: "border-transparent" },
 };

@@ -24,9 +24,9 @@ export default function ShiftAssignmentsPage() {
     data: assignmentsData,
     isLoading,
     refetch,
-  } = useGetShiftAssignmentsQuery(filters);
+  } = useGetShiftAssignmentsQuery({ ...filters, size: 500 });
 
-  const assignments = assignmentsData?.data || [];
+  const assignments = assignmentsData?.data?.items || [];
 
   return (
     <div className="space-y-6">

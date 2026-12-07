@@ -52,7 +52,7 @@ export default function ApprovalsPage() {
     refetch: refetchInbox,
   } = useGetMyInboxQuery(
     {
-      page,
+      page: Math.max(0, page - 1),
       size,
       keyword: debouncedSearch.trim() || undefined,
       requestType,
@@ -67,7 +67,7 @@ export default function ApprovalsPage() {
     refetch: refetchSubmitted,
   } = useGetMySubmittedQuery(
     {
-      page,
+      page: Math.max(0, page - 1),
       size,
       keyword: debouncedSearch.trim() || undefined,
       requestType,
@@ -82,7 +82,7 @@ export default function ApprovalsPage() {
     refetch: refetchHistory,
   } = useGetWorkflowHistoryQuery(
     {
-      page,
+      page: Math.max(0, page - 1),
       size,
       keyword: debouncedSearch.trim() || undefined,
       requestType,

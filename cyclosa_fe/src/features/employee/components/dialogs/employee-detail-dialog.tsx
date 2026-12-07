@@ -54,6 +54,7 @@ import { DependentDialog } from "./dependent-dialog";
 import { EmergencyContactDialog } from "./emergency-contact-dialog";
 import { StatusChangeDialog } from "./status-change-dialog";
 import { ProbationEvaluationDialog } from "./probation-evaluation-dialog";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface EmployeeDetailDialogProps {
   open: boolean;
@@ -104,7 +105,7 @@ export function EmployeeDetailDialog({
   };
 
   const handleDeleteDocument = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa giấy tờ định danh này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa giấy tờ định danh này?")) return;
     try {
       await deleteDoc(id).unwrap();
       toast.success("Đã xóa giấy tờ định danh!");
@@ -115,7 +116,7 @@ export function EmployeeDetailDialog({
   };
 
   const handleDeleteDependent = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa người phụ thuộc này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa người phụ thuộc này?")) return;
     try {
       await deleteDep(id).unwrap();
       toast.success("Đã xóa người phụ thuộc!");
@@ -126,7 +127,7 @@ export function EmployeeDetailDialog({
   };
 
   const handleDeleteContact = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa người liên hệ khẩn cấp này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa người liên hệ khẩn cấp này?")) return;
     try {
       await deleteContact(id).unwrap();
       toast.success("Đã xóa người liên hệ khẩn cấp!");
@@ -285,7 +286,7 @@ export function EmployeeDetailDialog({
                         <span className="text-muted-foreground">Tài khoản User liên kết:</span>
                         <span className="font-medium">
                           {employee.userId ? (
-                            <Badge variant="outline" className="text-emerald-700 bg-emerald-50 border-emerald-200">
+                            <Badge variant="outline" className="text-white bg-emerald-600 border-transparent">
                               Đã cấp tài khoản
                             </Badge>
                           ) : (

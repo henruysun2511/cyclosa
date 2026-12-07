@@ -20,7 +20,7 @@ export function OnboardingStatusBadge({
 }: OnboardingStatusBadgeProps) {
   const label = ONBOARDING_STATUS_LABELS[status] || status;
   const color = ONBOARDING_STATUS_COLORS[status] || {
-    bg: "bg-slate-100",
+    bg: "bg-slate-600 text-white",
     text: "text-slate-700",
     border: "border-slate-200",
   };

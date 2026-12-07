@@ -87,27 +87,27 @@ export const ONBOARDING_STATUS_COLORS: Record<
   { bg: string; text: string; border: string }
 > = {
   PREPARING: {
-    bg: "bg-blue-50 dark:bg-blue-950/40",
+    bg: "bg-blue-600 text-white",
     text: "text-blue-700 dark:text-blue-300",
     border: "border-blue-200 dark:border-blue-800",
   },
   IN_PROGRESS: {
-    bg: "bg-amber-50 dark:bg-amber-950/40",
+    bg: "bg-amber-600 text-white",
     text: "text-amber-700 dark:text-amber-300",
     border: "border-amber-200 dark:border-amber-800",
   },
   REVIEW_PENDING: {
-    bg: "bg-purple-50 dark:bg-purple-950/40",
+    bg: "bg-purple-600 text-white",
     text: "text-purple-700 dark:text-purple-300",
     border: "border-purple-200 dark:border-purple-800",
   },
   COMPLETED: {
-    bg: "bg-emerald-50 dark:bg-emerald-950/40",
+    bg: "bg-emerald-600 text-white",
     text: "text-emerald-700 dark:text-emerald-300",
     border: "border-emerald-200 dark:border-emerald-800",
   },
   CANCELLED: {
-    bg: "bg-rose-50 dark:bg-rose-950/40",
+    bg: "bg-rose-600 text-white",
     text: "text-rose-700 dark:text-rose-300",
     border: "border-rose-200 dark:border-rose-800",
   },
@@ -139,27 +139,27 @@ export const ONBOARDING_TASK_STATUS_COLORS: Record<
   { bg: string; text: string; border: string }
 > = {
   PENDING: {
-    bg: "bg-slate-100 dark:bg-slate-800",
+    bg: "bg-slate-600 text-white",
     text: "text-slate-700 dark:text-slate-300",
     border: "border-slate-200 dark:border-slate-700",
   },
   IN_PROGRESS: {
-    bg: "bg-amber-50 dark:bg-amber-950/40",
+    bg: "bg-amber-600 text-white",
     text: "text-amber-700 dark:text-amber-300",
     border: "border-amber-200 dark:border-amber-800",
   },
   COMPLETED: {
-    bg: "bg-emerald-50 dark:bg-emerald-950/40",
+    bg: "bg-emerald-600 text-white",
     text: "text-emerald-700 dark:text-emerald-300",
     border: "border-emerald-200 dark:border-emerald-800",
   },
   SKIPPED: {
-    bg: "bg-zinc-100 dark:bg-zinc-800",
+    bg: "bg-zinc-600 text-white",
     text: "text-zinc-500 dark:text-zinc-400",
     border: "border-zinc-200 dark:border-zinc-700",
   },
   CANCELLED: {
-    bg: "bg-rose-50 dark:bg-rose-950/40",
+    bg: "bg-rose-600 text-white",
     text: "text-rose-700 dark:text-rose-300",
     border: "border-rose-200 dark:border-rose-800",
   },

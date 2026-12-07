@@ -86,12 +86,12 @@ export function AttendanceLogTable({
                   </TableCell>
                   <TableCell>
                     {log.eventType === "CHECK_IN" ? (
-                      <Badge variant="outline" className="text-emerald-600 border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 gap-1">
+                      <Badge variant="outline" className="text-white border-transparent bg-emerald-600 gap-1">
                         <LogIn className="h-3 w-3" />
                         Vào ca
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="text-blue-600 border-blue-200 bg-blue-50 dark:bg-blue-950/40 gap-1">
+                      <Badge variant="outline" className="text-white border-transparent bg-blue-600 gap-1">
                         <LogOut className="h-3 w-3" />
                         Tan ca
                       </Badge>

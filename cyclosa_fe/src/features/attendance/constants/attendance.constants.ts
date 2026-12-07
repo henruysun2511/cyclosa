@@ -19,19 +19,19 @@ export const DAILY_ATTENDANCE_STATUS_MAP: Record<
   ON_TIME: {
     label: "Đúng giờ",
     variant: "success",
-    colorClass: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+    colorClass: "bg-emerald-600 text-white border-transparent",
     badgeChar: "1.0",
   },
   LATE: {
     label: "Đi muộn",
     variant: "warning",
-    colorClass: "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30",
+    colorClass: "bg-amber-600 text-white border-transparent",
     badgeChar: "M",
   },
   EARLY: {
     label: "Về sớm",
     variant: "warning",
-    colorClass: "bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/30",
+    colorClass: "bg-orange-600 text-white border-transparent",
     badgeChar: "S",
   },
   LATE_AND_EARLY: {
@@ -43,43 +43,43 @@ export const DAILY_ATTENDANCE_STATUS_MAP: Record<
   MISSING_CHECK_OUT: {
     label: "Thiếu Check-out",
     variant: "destructive",
-    colorClass: "bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30",
+    colorClass: "bg-rose-600 text-white border-transparent",
     badgeChar: "!",
   },
   ABSENT: {
     label: "Vắng mặt",
     variant: "destructive",
-    colorClass: "bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30",
+    colorClass: "bg-red-600 text-white border-transparent",
     badgeChar: "V",
   },
   REST_DAY: {
     label: "Nghỉ tuần",
     variant: "secondary",
-    colorClass: "bg-slate-500/15 text-slate-700 dark:text-slate-400 border-slate-500/30",
+    colorClass: "bg-slate-600 text-white border-transparent",
     badgeChar: "OFF",
   },
   LEAVE_PAID: {
     label: "Nghỉ phép có lương",
     variant: "outline",
-    colorClass: "bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30",
+    colorClass: "bg-blue-600 text-white border-transparent",
     badgeChar: "P",
   },
   LEAVE_UNPAID: {
     label: "Nghỉ không lương",
     variant: "outline",
-    colorClass: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-400 border-zinc-500/30",
+    colorClass: "bg-zinc-600 text-white border-transparent",
     badgeChar: "KL",
   },
   HOLIDAY: {
     label: "Nghỉ Lễ / Tết",
     variant: "secondary",
-    colorClass: "bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-500/30",
+    colorClass: "bg-purple-600 text-white border-transparent",
     badgeChar: "LỄ",
   },
   EXPLAINED: {
     label: "Đã giải trình duyệt",
     variant: "success",
-    colorClass: "bg-teal-500/15 text-teal-700 dark:text-teal-400 border-teal-500/30",
+    colorClass: "bg-teal-600 text-white border-transparent",
     badgeChar: "GT",
   },
 };
@@ -144,8 +144,8 @@ export const VERIFICATION_RESULT_MAP: Record<
 // ==========================================
 
 export const ATTENDANCE_EVENT_TYPE_MAP: Record<AttendanceEventType, { label: string; colorClass: string }> = {
-  CHECK_IN: { label: "Vào ca (Check-in)", colorClass: "text-emerald-600 bg-emerald-50 dark:bg-emerald-950/30" },
-  CHECK_OUT: { label: "Tan ca (Check-out)", colorClass: "text-amber-600 bg-amber-50 dark:bg-amber-950/30" },
+  CHECK_IN: { label: "Vào ca (Check-in)", colorClass: "text-white bg-emerald-600" },
+  CHECK_OUT: { label: "Tan ca (Check-out)", colorClass: "text-white bg-amber-600" },
 };
 
 // ==========================================

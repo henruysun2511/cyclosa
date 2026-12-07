@@ -187,7 +187,7 @@ export function WorkplaceFloorStack({
                             {floor.name}
                           </h4>
                           {floor.publishedPlanVersion ? (
-                            <Badge variant="outline" className="text-[10px] bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 shrink-0">
+                            <Badge variant="outline" className="text-[10px] bg-emerald-600 text-white border-transparent shrink-0">
                               {floor.publishedPlanVersion}
                             </Badge>
                           ) : (

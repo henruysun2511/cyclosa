@@ -517,7 +517,7 @@ export function CvPreviewComparator({
                   ).map((skill) => (
                     <Badge
                       key={skill}
-                      className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-mono font-medium"
+                      className="bg-emerald-600 text-white border-transparent text-xs font-mono font-medium"
                     >
                       ✓ {skill}
                     </Badge>

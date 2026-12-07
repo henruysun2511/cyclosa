@@ -34,6 +34,7 @@ import {
   VIOLATION_CATEGORY_LABELS,
 } from "@/features/reward";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -81,7 +82,7 @@ export default function DisciplineDetailPage({ params }: PageProps) {
   };
 
   const handleDeleteEvidence = async (evidenceId: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa tài liệu / bằng chứng này?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn xóa tài liệu / bằng chứng này?")) {
       try {
         await deleteEvidence({ caseId: id, evidenceId }).unwrap();
         toast.success("Đã xóa bằng chứng");
@@ -93,7 +94,7 @@ export default function DisciplineDetailPage({ params }: PageProps) {
 
   const handleSubmitDismissal = async () => {
     if (
-      confirm(
+      await uiConfirm(
         `Xác nhận chuyển hồ sơ của nhân viên ${caseInfo?.employeeName} sang quy trình phê duyệt SA THẢI?`
       )
     ) {

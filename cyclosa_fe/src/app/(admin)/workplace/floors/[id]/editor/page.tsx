@@ -796,12 +796,12 @@ export default function FloorPlanEditorPage() {
             </h1>
 
             {activePlan?.status === "PUBLISHED" ? (
-              <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-xs gap-1">
+              <Badge className="bg-emerald-600 text-white border-transparent text-xs gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>v{activePlan.versionNo} chính thức</span>
               </Badge>
             ) : (
-              <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 text-xs gap-1">
+              <Badge className="bg-amber-600 text-white border-transparent text-xs gap-1">
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>Bản nháp v{activePlan?.versionNo || 1} (Đang biên tập)</span>
               </Badge>

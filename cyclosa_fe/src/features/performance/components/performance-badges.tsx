@@ -40,7 +40,7 @@ export function RatingBadge({ rating }: { rating?: PerformanceRating }) {
   if (!rating) return <span className="text-muted-foreground text-xs">—</span>;
   const conf = PERFORMANCE_RATING_BADGES[rating] || {
     label: rating,
-    className: "bg-slate-100 text-slate-800",
+    className: "bg-slate-600 text-white",
   };
   return (
     <Badge variant="outline" className={`font-semibold ${conf.className}`}>
@@ -52,7 +52,7 @@ export function RatingBadge({ rating }: { rating?: PerformanceRating }) {
 export function GoalStatusBadge({ status }: { status: GoalStatus }) {
   const conf = GOAL_STATUS_BADGES[status] || {
     label: status,
-    className: "bg-slate-100 text-slate-800",
+    className: "bg-slate-600 text-white",
   };
   return (
     <Badge variant="outline" className={`text-[11px] font-medium ${conf.className}`}>

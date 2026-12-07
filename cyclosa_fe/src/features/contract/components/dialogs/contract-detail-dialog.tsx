@@ -49,6 +49,7 @@ import {
   Calendar,
 } from "lucide-react";
 import type { ContractAppendixSummary } from "../../types/contract.types";
+import { uiConfirm, uiPrompt } from "@/components/common/global-confirm-dialog";
 
 interface ContractDetailDialogProps {
   open: boolean;
@@ -102,7 +103,7 @@ export function ContractDetailDialog({
         await approveContract(contractId).unwrap();
         toast.success("Đã phê duyệt hợp đồng lao động");
       } else if (action === "reject") {
-        const r = window.prompt("Nhập lý do từ chối hợp đồng:");
+        const r = await uiPrompt("Nhập lý do từ chối hợp đồng:");
         if (!r) return;
         await rejectContract({ id: contractId, body: { reason: r } }).unwrap();
         toast.warning("Đã từ chối phê duyệt hợp đồng");
@@ -113,7 +114,7 @@ export function ContractDetailDialog({
         await activateContract(contractId).unwrap();
         toast.success("Kích hoạt hợp đồng thành công (Đang hiệu lực)");
       } else if (action === "delete") {
-        if (!window.confirm("Bạn có chắc chắn muốn xóa bản nháp hợp đồng này?")) return;
+        if (!await uiConfirm("Bạn có chắc chắn muốn xóa bản nháp hợp đồng này?")) return;
         await deleteContract(contractId).unwrap();
         toast.success("Đã xóa bản nháp hợp đồng");
         onOpenChange(false);

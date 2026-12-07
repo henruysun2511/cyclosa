@@ -17,6 +17,7 @@ import {
   type ItAccountTypeDto,
   type ItAccountTypeFormValues,
 } from "@/features/onboarding";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function ItAccountTypesPage() {
   const { can } = usePermission();
@@ -58,7 +59,7 @@ export default function ItAccountTypesPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa loại tài khoản CNTT này?")) {
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa loại tài khoản CNTT này?")) {
       return;
     }
     try {

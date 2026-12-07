@@ -128,7 +128,7 @@ export default function WorkplaceDashboardPage() {
                 Số lượng bàn làm việc đang sử dụng và còn trống theo từng khu vực tầng
               </CardDescription>
             </div>
-            <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 text-xs font-bold gap-1">
+            <Badge className="bg-slate-600 text-white dark:text-slate-100 border border-transparent dark:border-transparent text-xs font-bold gap-1">
               <Layers className="h-3.5 w-3.5 text-blue-600" />
               {dashboard?.floorOccupancy?.length || 0} Tầng làm việc
             </Badge>
@@ -185,7 +185,7 @@ export default function WorkplaceDashboardPage() {
                 Số lượt đặt và sử dụng phòng họp theo các khung giờ trong ngày
               </CardDescription>
             </div>
-            <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+            <Badge className="bg-slate-600 text-white dark:text-slate-100 border border-transparent dark:border-transparent text-xs font-bold">
               Đỉnh điểm từ 10 giờ đến 15 giờ
             </Badge>
           </CardHeader>

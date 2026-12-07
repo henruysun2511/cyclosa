@@ -23,6 +23,7 @@ import {
 } from "@/features/career";
 import { useGetDepartmentsQuery } from "@/features/organization/api/department-api";
 import { useGetEmployeesQuery } from "@/features/employee/api/employee-api";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function TalentPoolPage() {
   const [activeTab, setActiveTab] = useState<string>("grid");
@@ -97,7 +98,7 @@ export default function TalentPoolPage() {
     : totalTalents;
 
   const handleRemove = async (item: TalentPoolItem) => {
-    if (confirm(`Bạn có chắc chắn muốn thu hồi thẻ nhân tài của nhân sự "${item.employeeName}"?`)) {
+    if (await uiConfirm(`Bạn có chắc chắn muốn thu hồi thẻ nhân tài của nhân sự "${item.employeeName}"?`)) {
       try {
         await removeTalentPoolEntry(item.id).unwrap();
         toast.success(`Đã thu hồi thẻ nhân tài của "${item.employeeName}" thành công!`);

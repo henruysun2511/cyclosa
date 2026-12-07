@@ -111,7 +111,7 @@ export function ItAccountTypeTable({
                   {t.requiresVpn ? (
                     <Badge
                       variant="outline"
-                      className="bg-purple-50 text-purple-700 border-purple-200 text-[11px] font-medium"
+                      className="bg-purple-600 text-white border-transparent text-[11px] font-medium"
                     >
                       <ShieldCheck className="h-3 w-3 mr-1" />
                       Bắt buộc VPN
@@ -125,7 +125,7 @@ export function ItAccountTypeTable({
                   {t.isActive ? (
                     <Badge
                       variant="outline"
-                      className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-medium"
+                      className="bg-emerald-600 text-white border-transparent text-xs font-medium"
                     >
                       <CheckCircle2 className="h-3 w-3 mr-1" />
                       Đang kích hoạt
@@ -133,7 +133,7 @@ export function ItAccountTypeTable({
                   ) : (
                     <Badge
                       variant="outline"
-                      className="bg-slate-50 text-slate-600 border-slate-200 text-xs font-medium"
+                      className="bg-slate-600 text-white border-transparent text-xs font-medium"
                     >
                       <XCircle className="h-3 w-3 mr-1" />
                       Tạm ngưng

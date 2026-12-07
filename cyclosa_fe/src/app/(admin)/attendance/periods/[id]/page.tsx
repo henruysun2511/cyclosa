@@ -127,7 +127,7 @@ export default function PeriodDetailPage({ params }: PeriodDetailPageProps) {
           <span className="text-muted-foreground block text-[11px]">Trạng thái kỳ:</span>
           <div className="mt-1">
             {isOpen ? (
-              <Badge variant="outline" className="text-emerald-600 border-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 gap-1">
+              <Badge variant="outline" className="text-white border-transparent bg-emerald-600 gap-1">
                 <Unlock className="h-3 w-3" /> Đang mở (OPEN)
               </Badge>
             ) : (

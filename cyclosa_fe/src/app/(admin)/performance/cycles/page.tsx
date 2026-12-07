@@ -21,6 +21,7 @@ import {
   type PerformanceCycleDto,
   type CycleFormValues,
 } from "@/features/performance";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function PerformanceCyclesPage() {
   const {
@@ -107,7 +108,7 @@ export default function PerformanceCyclesPage() {
   };
 
   const handleDelete = async (cycle: PerformanceCycleDto) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa kỳ đánh giá "${cycle.name}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa kỳ đánh giá "${cycle.name}"?`)) return;
     try {
       await deleteCycle(cycle.id).unwrap();
       toast.success("Xóa kỳ đánh giá thành công");
@@ -117,7 +118,7 @@ export default function PerformanceCyclesPage() {
   };
 
   const handleActivate = async (cycle: PerformanceCycleDto) => {
-    if (!confirm(`Kích hoạt mở kỳ "${cycle.name}" cho toàn bộ nhân viên tham gia đánh giá?`)) return;
+    if (!await uiConfirm(`Kích hoạt mở kỳ "${cycle.name}" cho toàn bộ nhân viên tham gia đánh giá?`)) return;
     try {
       await activateCycle(cycle.id).unwrap();
       toast.success("Kích hoạt kỳ đánh giá thành công");
@@ -127,7 +128,7 @@ export default function PerformanceCyclesPage() {
   };
 
   const handleClose = async (cycle: PerformanceCycleDto) => {
-    if (!confirm(`Đóng kỳ đánh giá "${cycle.name}"? Sau khi đóng sẽ ngừng nhận đánh giá mới.`)) return;
+    if (!await uiConfirm(`Đóng kỳ đánh giá "${cycle.name}"? Sau khi đóng sẽ ngừng nhận đánh giá mới.`)) return;
     try {
       await closeCycle(cycle.id).unwrap();
       toast.success("Đóng kỳ đánh giá thành công");

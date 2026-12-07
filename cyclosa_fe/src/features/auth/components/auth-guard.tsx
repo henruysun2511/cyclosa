@@ -2,9 +2,12 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useAppSelector } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { SpiderIcon } from "@/components/shared";
 import { isEmployeeOnly } from "../utils/role-redirect";
+import { useGetEffectivePermissionsQuery } from "@/features/users/api/user-api";
+import { setUserAuthorization } from "@/store/slices/auth.slice";
+import { SYSTEM_ROLE } from "@/features/authorization/constants/permission.constants";
 
 export interface AuthGuardProps {
   children: React.ReactNode;
@@ -18,9 +21,33 @@ export interface AuthGuardProps {
 export function AuthGuard({ children, requireAdmin = false }: AuthGuardProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const dispatch = useAppDispatch();
   const { isAuthenticated, isInitialized, user } = useAppSelector(
     (state) => state.auth
   );
+
+  const isSuperAdmin = user?.roles?.includes(SYSTEM_ROLE.SUPER_ADMIN) ?? false;
+  const needsPermissions =
+    isAuthenticated &&
+    !!user?.id &&
+    !isSuperAdmin &&
+    (!user.permissions || user.permissions.length === 0);
+
+  const { data: effPermsRes } = useGetEffectivePermissionsQuery(
+    { userId: user?.id || "" },
+    { skip: !needsPermissions }
+  );
+
+  useEffect(() => {
+    if (effPermsRes?.success && effPermsRes.data) {
+      const permissions = effPermsRes.data.map((p) => p.permissionCode);
+      const dataScopes = effPermsRes.data.reduce<Record<string, any>>((acc, p) => {
+        acc[p.permissionCode] = (p as { highestDataScope?: string; maxDataScope?: string }).highestDataScope ?? p.maxDataScope;
+        return acc;
+      }, {});
+      dispatch(setUserAuthorization({ permissions, dataScopes }));
+    }
+  }, [effPermsRes, dispatch]);
 
   useEffect(() => {
     if (!isInitialized) return;

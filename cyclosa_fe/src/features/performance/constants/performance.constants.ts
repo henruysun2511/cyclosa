@@ -29,7 +29,7 @@ export const PERFORMANCE_CYCLE_STATUS_BADGES: Record<
   DRAFT: {
     label: "Bản nháp",
     variant: "secondary",
-    className: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white",
   },
   ACTIVE: {
     label: "Đang mở đánh giá",
@@ -58,17 +58,17 @@ export const REVIEW_STATUS_BADGES: Record<
   DRAFT: {
     label: "Chưa đánh giá",
     variant: "secondary",
-    className: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white",
   },
   SELF_REVIEWED: {
     label: "Đã tự đánh giá",
     variant: "secondary",
-    className: "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
+    className: "bg-blue-600 text-white",
   },
   MANAGER_REVIEWED: {
     label: "Quản lý đã chấm",
     variant: "secondary",
-    className: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+    className: "bg-amber-600 text-white",
   },
   FINALIZED: {
     label: "Đã chốt kết quả",
@@ -92,23 +92,23 @@ export const PERFORMANCE_RATING_BADGES: Record<
 > = {
   EXCELLENT: {
     label: "Xuất sắc (A)",
-    className: "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   GOOD: {
     label: "Tốt (B)",
-    className: "bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950 dark:text-blue-300",
+    className: "bg-blue-600 text-white border-transparent",
   },
   SATISFACTORY: {
     label: "Đạt (C)",
-    className: "bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300",
+    className: "bg-cyan-600 text-white border-transparent",
   },
   NEEDS_IMPROVEMENT: {
     label: "Cần cải thiện (D)",
-    className: "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950 dark:text-amber-300",
+    className: "bg-amber-600 text-white border-transparent",
   },
   POOR: {
     label: "Không đạt (E)",
-    className: "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950 dark:text-rose-300",
+    className: "bg-rose-600 text-white border-transparent",
   },
 };
 
@@ -126,18 +126,18 @@ export const GOAL_STATUS_BADGES: Record<
 > = {
   NOT_STARTED: {
     label: "Chưa bắt đầu",
-    className: "bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white border-transparent",
   },
   IN_PROGRESS: {
     label: "Đang thực hiện",
-    className: "bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950 dark:text-blue-300",
+    className: "bg-blue-600 text-white border-transparent",
   },
   ACHIEVED: {
     label: "Đã hoàn thành",
-    className: "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   CANCELLED: {
     label: "Đã hủy bỏ",
-    className: "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950 dark:text-rose-300",
+    className: "bg-rose-600 text-white border-transparent",
   },
 };

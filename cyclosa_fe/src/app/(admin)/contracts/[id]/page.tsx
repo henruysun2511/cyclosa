@@ -68,6 +68,7 @@ import type { ContractAppendixSummary } from "@/features/contract/types/contract
 import { usePermission } from "@/features/authorization/hooks/use-permission";
 import { PERMISSIONS } from "@/features/authorization/constants/permission.constants";
 import { ApprovalTimeline } from "@/features/workflow";
+import { uiConfirm, uiPrompt } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -95,7 +96,9 @@ export default function ContractDetailPage({ params }: PageProps) {
   const {
     data: contract,
     isLoading,
+    isFetching,
     isError,
+    error,
     refetch,
   } = useGetContractByIdQuery(contractId, {
     skip: !contractId,
@@ -133,7 +136,7 @@ export default function ContractDetailPage({ params }: PageProps) {
         await approveContract(contractId).unwrap();
         toast.success("Đã phê duyệt hợp đồng lao động");
       } else if (action === "reject") {
-        const r = window.prompt("Nhập lý do từ chối hợp đồng:");
+        const r = await uiPrompt("Nhập lý do từ chối hợp đồng:");
         if (!r) return;
         await rejectContract({ id: contractId, body: { reason: r } }).unwrap();
         toast.warning("Đã từ chối phê duyệt hợp đồng");
@@ -144,7 +147,7 @@ export default function ContractDetailPage({ params }: PageProps) {
         await activateContract(contractId).unwrap();
         toast.success("Kích hoạt hợp đồng thành công (Đang hiệu lực)");
       } else if (action === "delete") {
-        if (!window.confirm("Bạn có chắc chắn muốn xóa bản nháp hợp đồng này?"))
+        if (!await uiConfirm("Bạn có chắc chắn muốn xóa bản nháp hợp đồng này?"))
           return;
         await deleteContract(contractId).unwrap();
         toast.success("Đã xóa bản nháp hợp đồng");
@@ -161,7 +164,7 @@ export default function ContractDetailPage({ params }: PageProps) {
     window.print();
   };
 
-  if (isLoading) {
+  if (isLoading || (isFetching && !contract)) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -173,6 +176,8 @@ export default function ContractDetailPage({ params }: PageProps) {
   }
 
   if (isError || !contract) {
+    const apiErrMsg = (error as { data?: { message?: string }; status?: number })?.data?.message;
+    const apiErrStatus = (error as { status?: number })?.status;
     return (
       <div className="p-8 max-w-xl mx-auto my-12 text-center space-y-4 border rounded-xl bg-card">
         <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
@@ -181,10 +186,15 @@ export default function ContractDetailPage({ params }: PageProps) {
             Không tìm thấy thông tin hợp đồng
           </h2>
           <p className="text-xs text-muted-foreground">
-            Hợp đồng này có thể đã bị xóa hoặc bạn không có quyền truy cập hồ sơ.
+            {apiErrMsg
+              ? `${apiErrMsg}${apiErrStatus ? ` (HTTP ${apiErrStatus})` : ""}`
+              : "Hợp đồng này có thể đã bị xóa hoặc bạn không có quyền truy cập hồ sơ."}
           </p>
         </div>
         <div className="flex items-center justify-center gap-2 pt-2">
+          <Button variant="outline" size="sm" onClick={() => refetch()} className="text-xs">
+            Thử lại
+          </Button>
           <Link href="/contracts">
             <Button variant="outline" size="sm" className="gap-1.5 text-xs">
               <ArrowLeft className="w-3.5 h-3.5" />

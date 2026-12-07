@@ -35,7 +35,8 @@ export default function AttendanceExceptionsPage() {
   const [selectedType, setSelectedType] = useState<string | undefined>(undefined);
 
   const { data: summaryData, isLoading: isSummaryLoading } = useGetExceptionSummariesQuery({
-    date: selectedDate,
+    startDate: selectedDate,
+    endDate: selectedDate,
   });
 
   // Lấy các daily records có trạng thái bất thường
@@ -160,11 +161,11 @@ export default function AttendanceExceptionsPage() {
                     {r.dailyStatus === "ABSENT" ? (
                       <Badge variant="destructive">Vắng mặt không phép</Badge>
                     ) : r.dailyStatus === "MISSING_CHECK_OUT" ? (
-                      <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50 dark:bg-amber-950/40">
+                      <Badge variant="outline" className="text-white border-transparent bg-amber-600">
                         Thiếu quẹt ra
                       </Badge>
                     ) : (r.lateMinutes || 0) > 15 ? (
-                      <Badge variant="outline" className="text-rose-600 border-rose-300 bg-rose-50 dark:bg-rose-950/40">
+                      <Badge variant="outline" className="text-white border-transparent bg-rose-600">
                         Muộn {r.lateMinutes} phút
                       </Badge>
                     ) : (

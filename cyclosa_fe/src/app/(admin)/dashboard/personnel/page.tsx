@@ -146,7 +146,7 @@ export default function PersonnelDashboardPage() {
                 Quy mô nhân sự làm việc tại các văn phòng và chi nhánh trực thuộc
               </CardDescription>
             </div>
-            <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 text-xs font-bold gap-1">
+            <Badge className="bg-slate-600 text-white dark:text-slate-100 border border-transparent dark:border-transparent text-xs font-bold gap-1">
               <Building className="h-3.5 w-3.5 text-blue-600" />
               {dashboard?.branchDistribution?.length || 0} Chi nhánh
             </Badge>

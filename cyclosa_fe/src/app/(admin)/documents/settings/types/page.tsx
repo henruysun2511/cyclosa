@@ -62,6 +62,7 @@ import type {
   CreateDocumentMetadataFieldRequest,
   MetadataDataType,
 } from '@/features/digital-records/types/digital-records.types';
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 function toFieldKey(text: string): string {
   return text
@@ -129,7 +130,7 @@ export default function DocumentTypesPage() {
 
     // Tránh trùng key
     if (draftFields.some((f) => f.fieldKey === finalKey)) {
-      alert('Mã trường đã tồn tại trong danh sách!');
+      toast.warning('Mã trường đã tồn tại trong danh sách!');
       return;
     }
 
@@ -189,7 +190,7 @@ export default function DocumentTypesPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Bạn có chắc chắn muốn xóa loại tài liệu này?')) {
+    if (await uiConfirm('Bạn có chắc chắn muốn xóa loại tài liệu này?')) {
       try {
         await deleteMutation(id).unwrap();
         toast.success("Xóa loại tài liệu thành công!");
@@ -239,7 +240,7 @@ export default function DocumentTypesPage() {
 
   const handleDeleteLiveField = async (fieldId: string) => {
     if (!selectedTypeForFields) return;
-    if (confirm('Bạn có chắc muốn xóa trường siêu dữ liệu này?')) {
+    if (await uiConfirm('Bạn có chắc muốn xóa trường siêu dữ liệu này?')) {
       try {
         await deleteFieldMutation({
           typeId: selectedTypeForFields.id,
@@ -490,7 +491,7 @@ export default function DocumentTypesPage() {
                   </TableCell>
                   <TableCell className="text-xs">
                     {t.retentionPolicyName ? (
-                      <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-400 dark:border-emerald-800 font-normal">
+                      <Badge variant="outline" className="bg-emerald-600 text-white border-transparent dark:border-transparent font-normal">
                         {t.retentionPolicyName} ({t.retentionMonths} tháng)
                       </Badge>
                     ) : (

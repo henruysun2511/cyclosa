@@ -55,11 +55,11 @@ public interface AttendanceLogRepository extends JpaRepository<AttendanceLog, UU
     );
 
     @Query("SELECT al FROM AttendanceLog al " +
-           "WHERE (:employeeId IS NULL OR al.employeeId = :employeeId) " +
+           "WHERE (CAST(:employeeId AS uuid) IS NULL OR al.employeeId = :employeeId) " +
            "AND (:eventType IS NULL OR al.eventType = :eventType) " +
            "AND (:verificationResult IS NULL OR al.verificationResult = :verificationResult) " +
-           "AND (:from IS NULL OR al.occurredAt >= :from) " +
-           "AND (:to IS NULL OR al.occurredAt <= :to)")
+           "AND (CAST(:from AS timestamp) IS NULL OR al.occurredAt >= :from) " +
+           "AND (CAST(:to AS timestamp) IS NULL OR al.occurredAt <= :to)")
     Page<AttendanceLog> searchLogs(
             @Param("employeeId") UUID employeeId,
             @Param("eventType") AttendanceEventType eventType,

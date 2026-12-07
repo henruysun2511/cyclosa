@@ -23,6 +23,7 @@ import {
 } from "@/features/career";
 import { useGetAllJobTitlesQuery } from "@/features/organization/api/job-title-api";
 import { useGetDepartmentsQuery } from "@/features/organization/api/department-api";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function SuccessionPlansPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -98,7 +99,7 @@ export default function SuccessionPlansPage() {
   };
 
   const handleDelete = async (plan: SuccessionPlanItem) => {
-    if (confirm(`Bạn có chắc chắn muốn xóa kế hoạch kế nhiệm chức danh "${plan.jobTitleName}" tại "${plan.departmentName}"?`)) {
+    if (await uiConfirm(`Bạn có chắc chắn muốn xóa kế hoạch kế nhiệm chức danh "${plan.jobTitleName}" tại "${plan.departmentName}"?`)) {
       try {
         await deletePlan(plan.id).unwrap();
         toast.success("Xóa kế hoạch kế nhiệm thành công!");

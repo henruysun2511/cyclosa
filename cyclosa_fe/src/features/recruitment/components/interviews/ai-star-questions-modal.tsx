@@ -141,7 +141,7 @@ export function AiStarQuestionsModal({
                       <Badge
                         className={`text-[10px] font-mono ${
                           q.difficulty === "HARD"
-                            ? "bg-rose-50 text-rose-700 border-rose-200"
+                            ? "bg-rose-600 text-white border-transparent"
                             : "bg-blue-50 text-blue-700 border-blue-200"
                         }`}
                       >

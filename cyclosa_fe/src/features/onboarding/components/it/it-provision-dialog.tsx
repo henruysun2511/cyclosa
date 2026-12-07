@@ -57,9 +57,18 @@ export function ItProvisionDialog({
 
   React.useEffect(() => {
     if (request) {
-      const emailGuess = `${request.employeeName.toLowerCase().replace(/\s+/g, ".")}@cyclosa.vn`;
+      const safeName = (request.employeeName || "").trim();
+      const safeCode = (request.employeeCode || "").trim();
+      const baseSlug = (safeName || safeCode || "user")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .replace(/\s+/g, ".");
+      const emailGuess = `${baseSlug}@cyclosa.vn`;
       reset({
-        provisionedUsername: request.employeeCode.toLowerCase(),
+        provisionedUsername: (safeCode || baseSlug).toLowerCase(),
         provisionedEmail: emailGuess,
         initialPasswordNote: "Mật khẩu tạm thời: Cyclosa@2026 (yêu cầu đổi sau lần đầu đăng nhập)",
         notes: "",

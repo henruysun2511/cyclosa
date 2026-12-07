@@ -109,7 +109,7 @@ export function ShiftTable({
                     {shift.isNightShift && (
                       <Badge
                         variant="secondary"
-                        className="text-[10px] bg-purple-500/15 text-purple-700 dark:text-purple-300 gap-1 px-1.5 py-0"
+                        className="text-[10px] bg-purple-600 text-white gap-1 px-1.5 py-0"
                       >
                         <Moon className="w-2.5 h-2.5" /> Ca đêm
                       </Badge>

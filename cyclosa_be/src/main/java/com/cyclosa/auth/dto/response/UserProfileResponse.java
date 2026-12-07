@@ -1,11 +1,13 @@
 package com.cyclosa.auth.dto.response;
 
 import com.cyclosa.auth.enums.UserStatus;
+import com.cyclosa.common.enums.DataScope;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Getter
@@ -33,6 +35,12 @@ public class UserProfileResponse {
 
     @Schema(description = "Danh sách vai trò hiện tại")
     private List<String> roles;
+
+    @Schema(description = "Danh sách mã quyền hiệu lực")
+    private List<String> permissions;
+
+    @Schema(description = "Phạm vi dữ liệu theo từng quyền")
+    private Map<String, DataScope> dataScopes;
 
     @Schema(description = "Thời điểm đăng nhập gần nhất")
     private LocalDateTime lastLoginAt;

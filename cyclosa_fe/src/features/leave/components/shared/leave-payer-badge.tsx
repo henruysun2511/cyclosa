@@ -12,7 +12,7 @@ interface LeavePayerBadgeProps {
 export function LeavePayerBadge({ payer, className }: LeavePayerBadgeProps) {
   const config = LEAVE_PAYER_VARIANTS[payer] || {
     label: payer,
-    className: "bg-slate-100 text-slate-700",
+    className: "bg-slate-600 text-white",
   };
 
   return (

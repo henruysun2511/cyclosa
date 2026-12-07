@@ -148,7 +148,7 @@ export function ProfileForm() {
                 <h3 className="text-lg font-bold text-foreground">
                   {user.username || user.email.split("@")[0]}
                 </h3>
-                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-xs">
+                <Badge variant="outline" className="bg-emerald-600 text-white border-transparent text-xs">
                   <CheckCircle2 className="h-3 w-3 mr-1" />
                   Đang hoạt động
                 </Badge>

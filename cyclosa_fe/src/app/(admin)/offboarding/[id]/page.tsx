@@ -44,6 +44,7 @@ import { ApproveResignationDialog } from "@/features/offboarding/components/dial
 import { RejectResignationDialog } from "@/features/offboarding/components/dialogs/reject-resignation-dialog";
 import { OffboardingHandoverTab } from "@/features/offboarding/components/offboarding-handover-tab";
 import type { OffboardingClearanceItem } from "@/features/offboarding/types/offboarding.types";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -79,7 +80,7 @@ export default function OffboardingDetailPage({ params }: PageProps) {
 
   const handleComplete = async () => {
     if (
-      !confirm(
+      !await uiConfirm(
         `Xác nhận hoàn tất toàn bộ thủ tục thôi việc cho nhân sự ${request?.employeeName}?\nHành động này sẽ cập nhật trạng thái nhân viên và vô hiệu hóa tài khoản hệ thống.`
       )
     ) {

@@ -1,9 +1,11 @@
 package com.cyclosa.auth.dto.response;
 
+import com.cyclosa.common.enums.DataScope;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Getter
@@ -35,5 +37,11 @@ public class AuthTokenResponse {
 
     @Schema(description = "Danh sách vai trò của người dùng", example = "[\"EMPLOYEE\", \"HR_ADMIN\"]")
     private List<String> roles;
+
+    @Schema(description = "Danh sách mã quyền hiệu lực")
+    private List<String> permissions;
+
+    @Schema(description = "Phạm vi dữ liệu theo từng quyền")
+    private Map<String, DataScope> dataScopes;
 }
 

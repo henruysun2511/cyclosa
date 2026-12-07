@@ -148,7 +148,7 @@ export function KpiTable({
                         Đang kích hoạt
                       </Badge>
                     ) : (
-                      <Badge variant="secondary" className="bg-slate-100 text-slate-700">
+                      <Badge variant="secondary" className="bg-slate-600 text-white">
                         Ngừng áp dụng
                       </Badge>
                     )}

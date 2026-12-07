@@ -36,6 +36,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function OrgWorkbenchPage() {
   const params = useParams();
@@ -113,7 +114,7 @@ export default function OrgWorkbenchPage() {
   };
 
   const handleDissolveDepartment = async (deptId: string) => {
-    if (window.confirm("Bạn có chắc chắn muốn giải thể phòng ban này trong kịch bản?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn giải thể phòng ban này trong kịch bản?")) {
       try {
         await dissolveDept({ scenarioId, deptId }).unwrap();
         toast.success("Giải thể phòng ban trong kịch bản thành công!");
@@ -124,7 +125,7 @@ export default function OrgWorkbenchPage() {
   };
 
   const handleSubmitScenario = async () => {
-    if (window.confirm("Bạn có chắc chắn muốn trình kịch bản này lên Ban Lãnh đạo thẩm định?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn trình kịch bản này lên Ban Lãnh đạo thẩm định?")) {
       try {
         await submitScenario(scenarioId).unwrap();
         toast.success("Trình kịch bản tái cơ cấu thẩm định thành công!");
@@ -135,7 +136,7 @@ export default function OrgWorkbenchPage() {
   };
 
   const handleApproveScenario = async () => {
-    if (window.confirm("Phê duyệt chính thức phương án tái cơ cấu này?")) {
+    if (await uiConfirm("Phê duyệt chính thức phương án tái cơ cấu này?")) {
       try {
         await approveScenario(scenarioId).unwrap();
         toast.success("Phê duyệt kịch bản tái cơ cấu thành công!");
@@ -159,7 +160,7 @@ export default function OrgWorkbenchPage() {
 
   const handleExecuteScenario = async () => {
     if (
-      window.confirm(
+      await uiConfirm(
         "CẢNH BÁO: Thao tác này sẽ áp dụng toàn bộ sơ đồ To-Be vào cơ sở dữ liệu thực tế! Bạn có chắc chắn muốn thực thi?"
       )
     ) {

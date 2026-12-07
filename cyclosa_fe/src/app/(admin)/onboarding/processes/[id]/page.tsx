@@ -33,6 +33,7 @@ import {
   type OnboardingTaskDto,
   type AdHocTaskFormValues,
 } from "@/features/onboarding";
+import { uiConfirm, uiPrompt } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -80,7 +81,7 @@ export default function OnboardingProcessDetailPage({ params }: PageProps) {
   };
 
   const handleSkipTask = async (task: OnboardingTaskDto) => {
-    if (!window.confirm(`Bạn có chắc muốn bỏ qua công việc "${task.title}"?`)) {
+    if (!await uiConfirm(`Bạn có chắc muốn bỏ qua công việc "${task.title}"?`)) {
       return;
     }
     try {
@@ -132,7 +133,7 @@ export default function OnboardingProcessDetailPage({ params }: PageProps) {
   };
 
   const handleCancelProcess = async () => {
-    const reason = window.prompt("Vui lòng nhập lý do hủy bỏ tiến trình hội nhập:");
+    const reason = await uiPrompt("Vui lòng nhập lý do hủy bỏ tiến trình hội nhập:");
     if (!reason || !reason.trim()) return;
 
     try {

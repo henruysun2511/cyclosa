@@ -26,6 +26,43 @@ import type {
   VerifyAuditResult,
 } from "../types/contract.types";
 
+type RawContract = Record<string, unknown>;
+
+function normalizeContractSummary(item: ContractSummary & RawContract): ContractSummary {
+  const contractNo = (item.contractNo as string | undefined) ?? item.contractNumber;
+  return {
+    ...item,
+    contractNumber: item.contractNumber || contractNo || "",
+  };
+}
+
+function normalizeContractDetail(item: ContractDetail & RawContract): ContractDetail {
+  const contractNo = (item.contractNo as string | undefined) ?? item.contractNumber;
+  const workingTimeDescription =
+    (item.workingTimeDescription as string | undefined) ?? item.workingTimeNote;
+  const paymentMethod =
+    (item.paymentMethod as ContractDetail["salaryPaymentMethod"] | undefined) ??
+    item.salaryPaymentMethod;
+  const latestFileUrl = (item.latestFileUrl as string | undefined) ?? item.contractFileUrl;
+  const latestFileHash = (item.latestFileHash as string | undefined) ?? item.fileHashSha256;
+  const appendices = item.appendices as unknown[] | undefined;
+
+  return {
+    ...item,
+    contractNumber: item.contractNumber || contractNo || "",
+    workingTimeNote: item.workingTimeNote ?? workingTimeDescription ?? null,
+    salaryPaymentMethod: item.salaryPaymentMethod || paymentMethod,
+    contractFileUrl: item.contractFileUrl ?? latestFileUrl ?? null,
+    fileHashSha256: item.fileHashSha256 ?? latestFileHash ?? null,
+    appendicesCount:
+      typeof item.appendicesCount === "number"
+        ? item.appendicesCount
+        : Array.isArray(appendices)
+          ? appendices.length
+          : 0,
+  };
+}
+
 export const contractApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // ═══════════════════════════════════════════════════════════════════════════
@@ -156,7 +193,12 @@ export const contractApi = baseApi.injectEndpoints({
           method: "GET",
         };
       },
-      transformResponse: (res: ApiResponse<PageData<ContractSummary>>) => res.data,
+      transformResponse: (res: ApiResponse<PageData<ContractSummary>>) => ({
+        ...res.data,
+        items: (res.data?.items || []).map((it) =>
+          normalizeContractSummary(it as ContractSummary & RawContract)
+        ),
+      }),
       providesTags: (result) =>
         result
           ? [
@@ -168,7 +210,8 @@ export const contractApi = baseApi.injectEndpoints({
 
     getContractById: builder.query<ContractDetail, string>({
       query: (id) => ({ url: `/contracts/${id}`, method: "GET" }),
-      transformResponse: (res: ApiResponse<ContractDetail>) => res.data,
+      transformResponse: (res: ApiResponse<ContractDetail>) =>
+        normalizeContractDetail(res.data as ContractDetail & RawContract),
       providesTags: (_res, _err, id) => [{ type: "Contract", id }],
     }),
 
@@ -470,13 +513,17 @@ export const contractApi = baseApi.injectEndpoints({
 
     getMyContracts: builder.query<ContractSummary[], void>({
       query: () => ({ url: "/me/contracts", method: "GET" }),
-      transformResponse: (res: ApiResponse<ContractSummary[]>) => res.data,
+      transformResponse: (res: ApiResponse<ContractSummary[]>) =>
+        (res.data || []).map((it) =>
+          normalizeContractSummary(it as ContractSummary & RawContract)
+        ),
       providesTags: [{ type: "Contract", id: "MY_LIST" }],
     }),
 
     getMyContractById: builder.query<ContractDetail, string>({
       query: (id) => ({ url: `/me/contracts/${id}`, method: "GET" }),
-      transformResponse: (res: ApiResponse<ContractDetail>) => res.data,
+      transformResponse: (res: ApiResponse<ContractDetail>) =>
+        normalizeContractDetail(res.data as ContractDetail & RawContract),
       providesTags: (_res, _err, id) => [{ type: "Contract", id }],
     }),
 

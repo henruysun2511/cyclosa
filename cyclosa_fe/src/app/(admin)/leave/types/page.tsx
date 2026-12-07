@@ -14,6 +14,7 @@ import {
 } from "@/features/leave/api/leave-api";
 import type { LeaveTypeDto } from "@/features/leave/types/leave.types";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function LeaveTypesPage() {
   const {
@@ -57,7 +58,7 @@ export default function LeaveTypesPage() {
   };
 
   const handleDelete = async (item: LeaveTypeDto) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa loại nghỉ "${item.name}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa loại nghỉ "${item.name}"?`)) return;
 
     try {
       await deleteLeaveType(item.id).unwrap();

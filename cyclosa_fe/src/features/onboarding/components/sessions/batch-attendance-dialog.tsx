@@ -129,7 +129,7 @@ export function BatchAttendanceDialog({
                     {isChecked ? (
                       <Badge
                         variant="outline"
-                        className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px]"
+                        className="bg-emerald-600 text-white border-transparent text-[10px]"
                       >
                         Có mặt
                       </Badge>

@@ -78,7 +78,7 @@ export function OrgWorkbenchToolbar({
         {warnings > 0 && (
           <Badge
             variant="outline"
-            className="text-xs border-amber-500/30 text-amber-600 bg-amber-50/50 flex items-center gap-1"
+            className="text-xs border-transparent text-white bg-amber-600/50 flex items-center gap-1"
           >
             <AlertTriangle className="h-3 w-3" />
             <span>{warnings} Cảnh báo</span>

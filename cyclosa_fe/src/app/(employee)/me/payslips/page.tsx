@@ -277,7 +277,7 @@ function EmployeePayslipContent() {
           </div>
 
           <div className="sm:text-right space-y-1">
-            <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 text-xs px-3 py-1 font-semibold">
+            <Badge variant="outline" className="border-transparent text-white bg-emerald-600 text-xs px-3 py-1 font-semibold">
               ● {payslip?.issuedAt ? "Đã phát hành" : "Đang xử lý"}
             </Badge>
             <p className="text-[11px] text-muted-foreground font-mono">
@@ -458,7 +458,7 @@ function EmployeePayslipContent() {
         )}
 
         {/* ── 3. Net Salary Highlight Box ── */}
-        <div className="rounded-2xl bg-gradient-to-r from-red-600 via-red-700 to-red-800 p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-md">
+        <div className="rounded-xl bg-primary-hover p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-red-100">
               THỰC LĨNH CHUYỂN KHOẢN (NET TAKE-HOME)

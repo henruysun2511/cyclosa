@@ -25,6 +25,7 @@ import {
   type RecruitmentRequestFormValues,
 } from "@/features/recruitment";
 import { ConfirmReasonDialog } from "@/components/shared/confirm-reason-dialog";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function RecruitmentRequestsPage() {
   const { can } = usePermission();
@@ -137,7 +138,7 @@ export default function RecruitmentRequestsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa đề xuất tuyển dụng này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa đề xuất tuyển dụng này?")) return;
     try {
       await deleteRequest(id).unwrap();
       toast.success("Đã xóa đề xuất tuyển dụng thành công.");

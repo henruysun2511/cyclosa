@@ -22,6 +22,7 @@ import { SalaryComponentFormDialog } from "./salary-component-form-dialog";
 import { Trash2, Check, X, AlertCircle, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface SalaryComponentListProps {
   formOpen?: boolean;
@@ -58,7 +59,7 @@ export function SalaryComponentList({
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Bạn có chắc chắn muốn xóa cấu phần lương này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa cấu phần lương này?")) return;
     try {
       await deleteComponent(id).unwrap();
       toast.success("Xóa cấu phần lương thành công");

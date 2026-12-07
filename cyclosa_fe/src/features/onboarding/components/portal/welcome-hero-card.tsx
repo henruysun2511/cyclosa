@@ -14,7 +14,7 @@ export function WelcomeHeroCard({ process }: WelcomeHeroCardProps) {
   const percent = process.progressPercentage || 0;
 
   return (
-    <Card className="border-0 bg-gradient-to-r from-red-600 via-red-700 to-red-800 text-white shadow-md rounded-2xl overflow-hidden relative">
+    <Card className="border-0 bg-primary-hover text-white shadow-xs rounded-xl overflow-hidden relative">
       <CardContent className="p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
           <div className="flex items-center gap-2 flex-wrap">

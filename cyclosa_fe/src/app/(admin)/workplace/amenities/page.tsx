@@ -26,6 +26,7 @@ import { WorkplaceAmenityTable } from "@/features/workplace/components/admin/wor
 import { AmenityFormDialog } from "@/features/workplace/components/dialogs/amenity-form-dialog";
 import type { WorkplaceAmenity } from "@/features/workplace/types/workplace.types";
 import type { AmenityFormValues } from "@/features/workplace/schemas/workplace.schema";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function WorkplaceAmenitiesPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -73,7 +74,7 @@ export default function WorkplaceAmenitiesPage() {
   };
 
   const handleDeleteAmenity = async (id: string, name: string) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa tiện ích "${name}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa tiện ích "${name}"?`)) return;
 
     try {
       await deleteAmenity(id).unwrap();

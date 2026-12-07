@@ -105,7 +105,7 @@ export function AiScreeningScorecard({
               <Badge
                 className={`text-xs font-semibold px-3 py-1 ${
                   score >= 85
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    ? "bg-emerald-600 text-white border-transparent"
                     : score >= 70
                     ? "bg-amber-50 text-amber-700 border-amber-200"
                     : "bg-rose-50 text-rose-700 border-rose-200"

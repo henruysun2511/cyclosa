@@ -950,14 +950,14 @@ export default function RecruitmentCvParserPage() {
                                   {row.isParsed ? (
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] bg-emerald-50 text-emerald-700 border-emerald-200"
+                                      className="text-[10px] bg-emerald-600 text-white border-transparent"
                                     >
                                       Đã bóc tách
                                     </Badge>
                                   ) : (
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] bg-amber-50 text-amber-700 border-amber-200"
+                                      className="text-[10px] bg-amber-600 text-white border-transparent"
                                     >
                                       Chưa bóc tách
                                     </Badge>

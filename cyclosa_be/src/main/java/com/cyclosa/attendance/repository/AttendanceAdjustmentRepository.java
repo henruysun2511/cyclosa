@@ -17,10 +17,13 @@ public interface AttendanceAdjustmentRepository extends JpaRepository<Attendance
 
     Optional<AttendanceAdjustment> findByAttendanceRequestId(UUID attendanceRequestId);
 
-    @Query("SELECT adj FROM AttendanceAdjustment adj JOIN FETCH adj.attendanceRequest req " +
+    @Query(value = "SELECT adj FROM AttendanceAdjustment adj JOIN FETCH adj.attendanceRequest req " +
            "WHERE adj.companyId = :companyId " +
-           "AND (:employeeId IS NULL OR adj.employeeId = :employeeId) " +
-           "ORDER BY adj.createdAt DESC")
+           "AND (CAST(:employeeId AS uuid) IS NULL OR adj.employeeId = :employeeId) " +
+           "ORDER BY adj.createdAt DESC",
+           countQuery = "SELECT COUNT(adj) FROM AttendanceAdjustment adj " +
+           "WHERE adj.companyId = :companyId " +
+           "AND (CAST(:employeeId AS uuid) IS NULL OR adj.employeeId = :employeeId)")
     Page<AttendanceAdjustment> searchAdjustments(
             @Param("companyId") UUID companyId,
             @Param("employeeId") UUID employeeId,

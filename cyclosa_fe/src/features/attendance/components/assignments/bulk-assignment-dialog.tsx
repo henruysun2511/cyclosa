@@ -33,6 +33,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { bulkShiftAssignmentSchema, type BulkShiftAssignmentFormValues } from "../../schemas/attendance.schema";
 import { useBulkAssignShiftsMutation } from "../../api/attendance-api";
+import { useGetEmployeesQuery } from "@/features/employee";
 import type { ShiftResponse } from "../../types/attendance.types";
 import { DAYS_OF_WEEK } from "../../constants/attendance.constants";
 
@@ -50,7 +51,10 @@ export function BulkAssignmentDialog({
   onSuccess,
 }: BulkAssignmentDialogProps) {
   const [bulkAssign, { isLoading }] = useBulkAssignShiftsMutation();
-  const [rawEmployeeIds, setRawEmployeeIds] = useState("");
+  const { data: employeesData } = useGetEmployeesQuery({ page: 0, size: 100 }, { skip: !open });
+  const employees = employeesData?.items || [];
+  const [empSearch, setEmpSearch] = useState("");
+  const [selectedEmployeeIds, setSelectedEmployeeIds] = useState<string[]>([]);
 
   const form = useForm<BulkShiftAssignmentFormValues>({
     resolver: zodResolver(bulkShiftAssignmentSchema as any),
@@ -65,34 +69,48 @@ export function BulkAssignmentDialog({
   });
 
   const onSubmit = async (values: BulkShiftAssignmentFormValues) => {
-    // Parse raw employee IDs if entered as comma-separated or space-separated
-    let empIds = values.employeeIds;
-    if (rawEmployeeIds.trim()) {
-      empIds = rawEmployeeIds
-        .split(/[\n, ]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-    }
-
-    if (empIds.length === 0) {
-      toast.error("Vui lòng nhập ít nhất 1 mã nhân viên hoặc UUID");
+    if (selectedEmployeeIds.length === 0) {
+      toast.error("Vui lòng chọn ít nhất 1 nhân viên");
       return;
     }
 
     try {
       await bulkAssign({
         ...values,
-        employeeIds: empIds,
+        employeeIds: selectedEmployeeIds,
       }).unwrap();
 
       toast.success("Phân ca làm việc hàng loạt thành công");
       form.reset();
-      setRawEmployeeIds("");
+      setSelectedEmployeeIds([]);
+      setEmpSearch("");
       onOpenChange(false);
       onSuccess?.();
     } catch (error: any) {
       toast.error(error?.data?.message || "Không thể phân ca làm việc");
     }
+  };
+
+  const filteredEmployees = employees.filter((emp) => {
+    const q = empSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      emp.fullName?.toLowerCase().includes(q) ||
+      emp.employeeCode?.toLowerCase().includes(q) ||
+      emp.currentDepartmentName?.toLowerCase().includes(q)
+    );
+  });
+
+  const updateSelectedEmployees = (next: string[]) => {
+    setSelectedEmployeeIds(next);
+    form.setValue("employeeIds", next, { shouldValidate: true });
+  };
+
+  const toggleEmployee = (id: string) => {
+    const next = selectedEmployeeIds.includes(id)
+      ? selectedEmployeeIds.filter((x) => x !== id)
+      : [...selectedEmployeeIds, id];
+    updateSelectedEmployees(next);
   };
 
   return (
@@ -116,8 +134,21 @@ export function BulkAssignmentDialog({
                   <FormLabel>Ca làm việc áp dụng <span className="text-destructive">*</span></FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Chọn ca làm việc" />
+                      <SelectTrigger className="w-full">
+                        <span
+                          className={
+                            field.value
+                              ? "truncate text-left flex-1"
+                              : "truncate text-left flex-1 text-muted-foreground"
+                          }
+                        >
+                          {(() => {
+                            const selected = shifts.find((s) => s.id === field.value);
+                            return selected
+                              ? `${selected.shiftName} (${selected.shiftCode}) - ${selected.startTime} đến ${selected.endTime}`
+                              : "Chọn ca làm việc";
+                          })()}
+                        </span>
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -135,22 +166,69 @@ export function BulkAssignmentDialog({
 
             {/* Danh sách nhân viên */}
             <div className="space-y-2">
-              <FormLabel>Mã định danh nhân viên (Employee IDs/UUIDs) <span className="text-destructive">*</span></FormLabel>
+              <div className="flex items-center justify-between">
+                <FormLabel>
+                  Chọn nhân viên áp dụng ({selectedEmployeeIds.length}) <span className="text-destructive">*</span>
+                </FormLabel>
+                <div className="flex items-center gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => updateSelectedEmployees(filteredEmployees.map((e) => e.id))}
+                    className="text-primary hover:underline cursor-pointer"
+                  >
+                    Chọn tất cả
+                  </button>
+                  <span className="text-muted-foreground">•</span>
+                  <button
+                    type="button"
+                    onClick={() => updateSelectedEmployees([])}
+                    className="text-muted-foreground hover:text-foreground cursor-pointer"
+                  >
+                    Bỏ chọn
+                  </button>
+                </div>
+              </div>
+
               <Input
-                placeholder="Nhập ID/UUID nhân viên (ngăn cách bởi dấu phẩy hoặc khoảng trắng)"
-                value={rawEmployeeIds}
-                onChange={(e) => {
-                  setRawEmployeeIds(e.target.value);
-                  const parsed = e.target.value
-                    .split(/[\n, ]+/)
-                    .map((s) => s.trim())
-                    .filter(Boolean);
-                  form.setValue("employeeIds", parsed);
-                }}
+                placeholder="Tìm theo tên, mã nhân viên hoặc phòng ban..."
+                value={empSearch}
+                onChange={(e) => setEmpSearch(e.target.value)}
+                className="h-8 text-xs"
               />
-              <p className="text-[11px] text-muted-foreground">
-                Ví dụ: 00000000-0000-0000-0000-000000000001, 00000000-0000-0000-0000-000000000002
-              </p>
+
+              <div className="max-h-40 overflow-y-auto rounded-md border border-input divide-y divide-border/60">
+                {filteredEmployees.length === 0 ? (
+                  <p className="p-3 text-center text-xs text-muted-foreground">
+                    Không tìm thấy nhân viên phù hợp
+                  </p>
+                ) : (
+                  filteredEmployees.map((emp) => {
+                    const checked = selectedEmployeeIds.includes(emp.id);
+                    return (
+                      <label
+                        key={emp.id}
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-muted/40 cursor-pointer"
+                      >
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={() => toggleEmployee(emp.id)}
+                        />
+                        <span className="font-medium text-foreground truncate">
+                          {emp.fullName}
+                        </span>
+                        <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                          ({emp.employeeCode})
+                        </span>
+                        {emp.currentDepartmentName && (
+                          <span className="text-[11px] text-muted-foreground truncate ml-auto">
+                            {emp.currentDepartmentName}
+                          </span>
+                        )}
+                      </label>
+                    );
+                  })
+                )}
+              </div>
             </div>
 
             {/* Dải ngày áp dụng */}

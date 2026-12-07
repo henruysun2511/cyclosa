@@ -32,6 +32,7 @@ import {
   INTERVIEW_STATUS_OPTIONS,
   INTERVIEW_ROUND_TYPE_OPTIONS,
 } from "@/features/recruitment/constants/recruitment.constants";
+import { uiPrompt } from "@/components/common/global-confirm-dialog";
 
 export default function InterviewsPage() {
   const { can } = usePermission();
@@ -92,7 +93,7 @@ export default function InterviewsPage() {
   };
 
   const handleCancel = async (id: string) => {
-    const reason = window.prompt("Nhập lý do hủy buổi phỏng vấn:");
+    const reason = await uiPrompt("Nhập lý do hủy buổi phỏng vấn:");
     if (!reason) return;
     try {
       await cancelInterview({ id, reason }).unwrap();

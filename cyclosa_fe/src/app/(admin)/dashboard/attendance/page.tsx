@@ -144,7 +144,7 @@ export default function AttendanceDashboardPage() {
                 Số lượt ghi nhận đi muộn và vắng mặt theo từng ngày trong tuần
               </CardDescription>
             </div>
-            <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 text-xs font-bold gap-1">
+            <Badge className="bg-emerald-600 text-white border border-transparent dark:border-transparent text-xs font-bold gap-1">
               <TrendingDown className="h-3 w-3 text-emerald-700" />
               Xu hướng giảm dần
             </Badge>

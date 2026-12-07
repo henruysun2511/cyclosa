@@ -49,7 +49,7 @@ export function ItRequestTable({
         return (
           <Badge
             variant="outline"
-            className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs"
+            className="bg-emerald-600 text-white border-transparent text-xs"
           >
             <CheckCircle2 className="h-3 w-3 mr-1" />
             Đã cấp tài khoản
@@ -59,7 +59,7 @@ export function ItRequestTable({
         return (
           <Badge
             variant="outline"
-            className="bg-rose-50 text-rose-700 border-rose-200 text-xs"
+            className="bg-rose-600 text-white border-transparent text-xs"
           >
             <XCircle className="h-3 w-3 mr-1" />
             Không thể cấp
@@ -69,7 +69,7 @@ export function ItRequestTable({
         return (
           <Badge
             variant="outline"
-            className="bg-amber-50 text-amber-700 border-amber-200 text-xs"
+            className="bg-amber-600 text-white border-transparent text-xs"
           >
             <Clock className="h-3 w-3 mr-1" />
             Chờ IT cấp phát
@@ -160,7 +160,7 @@ export function ItRequestTable({
                     {req.requiresVpn ? (
                       <Badge
                         variant="outline"
-                        className="bg-purple-50 text-purple-700 border-purple-200 text-[10px]"
+                        className="bg-purple-600 text-white border-transparent text-[10px]"
                       >
                         <ShieldCheck className="h-3 w-3 mr-1" />
                         Cần VPN

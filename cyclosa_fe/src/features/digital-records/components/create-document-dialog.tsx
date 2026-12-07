@@ -397,7 +397,7 @@ export function CreateDocumentDialog({
                   ) : (
                     <Badge
                       variant="outline"
-                      className="font-mono text-[10px] text-emerald-700 bg-emerald-50 border-emerald-200 truncate max-w-[220px]"
+                      className="font-mono text-[10px] text-white bg-emerald-600 border-transparent truncate max-w-[220px]"
                       title={sha256Checksum}
                     >
                       {sha256Checksum ? `${sha256Checksum.slice(0, 16)}...` : "Đã xác thực"}

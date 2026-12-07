@@ -26,6 +26,7 @@ import {
   COMPLAINT_CATEGORY_LABELS,
 } from "@/features/reward";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -56,7 +57,7 @@ export default function ComplaintDetailPage({ params }: PageProps) {
   };
 
   const handleClose = async () => {
-    if (confirm("Xác nhận đóng vĩnh viễn hồ sơ khiếu nại này?")) {
+    if (await uiConfirm("Xác nhận đóng vĩnh viễn hồ sơ khiếu nại này?")) {
       try {
         await closeComplaint(id).unwrap();
         toast.success("Đã đóng hồ sơ khiếu nại");

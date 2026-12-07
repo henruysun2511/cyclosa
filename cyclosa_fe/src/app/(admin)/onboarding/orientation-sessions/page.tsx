@@ -19,6 +19,7 @@ import {
   type OrientationSessionDto,
   type OrientationSessionFormValues,
 } from "@/features/onboarding";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function OrientationSessionsPage() {
   const { can } = usePermission();
@@ -81,7 +82,7 @@ export default function OrientationSessionsPage() {
   };
 
   const handleCancel = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn hủy lớp đào tạo định hướng này?")) {
+    if (!await uiConfirm("Bạn có chắc chắn muốn hủy lớp đào tạo định hướng này?")) {
       return;
     }
     try {

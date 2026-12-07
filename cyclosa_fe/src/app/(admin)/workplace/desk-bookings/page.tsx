@@ -33,6 +33,7 @@ import { WorkplaceDeskBookingTable } from "@/features/workplace/components/admin
 import { WorkplaceDeskBookingCalendar } from "@/features/workplace/components/admin/workplace-desk-booking-calendar";
 import { useWorkplaceFilters } from "@/features/workplace/hooks/use-workplace-filters";
 import type { DeskBooking } from "@/features/workplace/types/workplace.types";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function WorkplaceDeskBookingsPage() {
   const { filters, setFilter, resetFilters, page, setPage } = useWorkplaceFilters();
@@ -77,7 +78,7 @@ export default function WorkplaceDeskBookingsPage() {
   const cancelledCount = allBookings.filter((b) => cancelledMap[b.id] || b.status === "CANCELLED").length;
 
   const handleCancelBooking = async (booking: DeskBooking) => {
-    if (!confirm(`Bạn có chắc chắn muốn hủy lượt đặt bàn ${booking.seatCode} của ${booking.employeeName}?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn hủy lượt đặt bàn ${booking.seatCode} của ${booking.employeeName}?`)) return;
 
     setCancelledMap((prev) => ({ ...prev, [booking.id]: true }));
     try {

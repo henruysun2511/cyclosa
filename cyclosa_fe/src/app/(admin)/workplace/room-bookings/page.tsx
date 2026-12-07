@@ -37,6 +37,7 @@ import { RoomBookingFormDialog } from "@/features/workplace/components/dialogs/r
 import { useWorkplaceFilters } from "@/features/workplace/hooks/use-workplace-filters";
 import type { RoomBooking } from "@/features/workplace/types/workplace.types";
 import type { BookRoomValues } from "@/features/workplace/schemas/workplace.schema";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function WorkplaceRoomBookingsPage() {
   const { filters, setFilter, resetFilters, page, setPage } = useWorkplaceFilters();
@@ -103,7 +104,7 @@ export default function WorkplaceRoomBookingsPage() {
   };
 
   const handleCancelBooking = async (booking: RoomBooking) => {
-    if (!confirm(`Bạn có chắc chắn muốn hủy lịch phòng họp "${booking.title}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn hủy lịch phòng họp "${booking.title}"?`)) return;
 
     setCancelledMap((prev) => ({ ...prev, [booking.id]: true }));
     try {

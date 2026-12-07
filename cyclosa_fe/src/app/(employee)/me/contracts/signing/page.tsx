@@ -318,22 +318,22 @@ function ContractSigningContent() {
 
             {/* Trạng thái ký */}
             {signingStatus === "WAITING_MY_SIGN" && (
-              <Badge className="bg-red-50 text-primary border-red-200 text-xs font-semibold animate-pulse">
+              <Badge className="bg-red-600 text-white text-primary border-transparent text-xs font-semibold animate-pulse">
                 ● Chờ bạn ký
               </Badge>
             )}
             {signingStatus === "PARTIALLY_SIGNED" && (
-              <Badge className="bg-amber-50 text-amber-700 border-amber-300 text-xs font-semibold">
+              <Badge className="bg-amber-600 text-white border-transparent text-xs font-semibold">
                 ● Đã ký (Chờ đại diện ký duyệt)
               </Badge>
             )}
             {signingStatus === "FULLY_SIGNED" && (
-              <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 text-xs font-semibold">
+              <Badge className="bg-emerald-600 text-white border-transparent text-xs font-semibold">
                 ● Hoàn tất ký số
               </Badge>
             )}
             {signingStatus === "REJECTED" && (
-              <Badge className="bg-slate-100 text-slate-700 border-slate-300 text-xs font-semibold">
+              <Badge className="bg-slate-600 text-white border-transparent text-xs font-semibold">
                 ● Đã từ chối ký
               </Badge>
             )}

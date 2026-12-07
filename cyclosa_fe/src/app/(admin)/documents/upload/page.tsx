@@ -336,7 +336,7 @@ export default function DocumentUploadWizardPage() {
               </div>
               <div className="rounded-lg border border-border p-3">
                 <span className="text-muted-foreground block">Chất lượng (DPI)</span>
-                <Badge variant="outline" className="mt-1 bg-emerald-50 text-emerald-700 border-emerald-200">
+                <Badge variant="outline" className="mt-1 bg-emerald-600 text-white border-transparent">
                   {uploadedSource.dpi != null ? uploadedSource.dpi + " DPI" : "Chưa kiểm định DPI"} • {uploadedSource.qualityStatus}
                 </Badge>
               </div>

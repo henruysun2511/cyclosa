@@ -16,6 +16,7 @@ import {
   type RewardDecision,
 } from "@/features/reward";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function RewardsPage() {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
@@ -38,7 +39,7 @@ export default function RewardsPage() {
   } = useRewardFilters();
 
   const { data, isLoading, isFetching, refetch } = useGetRewardDecisionsQuery({
-    page,
+    page: Math.max(0, page - 1),
     size,
     keyword: debouncedSearch || undefined,
     rewardType: rewardType || undefined,
@@ -60,7 +61,7 @@ export default function RewardsPage() {
   };
 
   const handleDelete = async (reward: RewardDecision) => {
-    if (confirm(`Bạn có chắc chắn muốn xóa quyết định khen thưởng "${reward.title}"?`)) {
+    if (await uiConfirm(`Bạn có chắc chắn muốn xóa quyết định khen thưởng "${reward.title}"?`)) {
       try {
         await deleteReward(reward.id).unwrap();
         toast.success("Xóa quyết định khen thưởng thành công");

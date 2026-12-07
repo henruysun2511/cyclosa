@@ -28,6 +28,7 @@ export const COMMON_SELECT_LABELS: Record<string, string> = {
   DRAFT: "Bản nháp",
   PENDING: "Chờ phê duyệt",
   PENDING_APPROVAL: "Chờ phê duyệt",
+  PENDING_SIGNATURE: "Chờ ký",
   WAITING_FOR_APPROVAL: "Chờ phê duyệt",
   PENDING_ACTIVATION: "Chờ kích hoạt",
   IN_PROGRESS: "Đang xử lý",

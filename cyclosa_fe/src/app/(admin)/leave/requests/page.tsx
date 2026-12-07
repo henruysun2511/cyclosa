@@ -17,6 +17,7 @@ import {
 } from "@/features/leave/api/leave-api";
 import type { LeaveRequestDto } from "@/features/leave/types/leave.types";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function LeaveRequestsDirectoryPage() {
   const {
@@ -55,7 +56,7 @@ export default function LeaveRequestsDirectoryPage() {
   const [rejectRequest, { isLoading: isRejecting }] = useRejectLeaveRequestMutation();
 
   const handleApprove = async (item: LeaveRequestDto) => {
-    if (!confirm(`Phê duyệt đơn nghỉ phép của ${item.employeeFullName}?`)) return;
+    if (!await uiConfirm(`Phê duyệt đơn nghỉ phép của ${item.employeeFullName}?`)) return;
 
     try {
       await approveRequest(item.id).unwrap();

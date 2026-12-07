@@ -31,6 +31,7 @@ import {
   type PerformanceRating,
 } from "@/features/performance";
 import { useGetEmployeesQuery } from "@/features/employee";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function PerformanceCycleDetailPage({
   params,
@@ -93,7 +94,7 @@ export default function PerformanceCycleDetailPage({
   };
 
   const handleActivate = async () => {
-    if (!confirm("Kích hoạt mở kỳ đánh giá này cho toàn công ty?")) return;
+    if (!await uiConfirm("Kích hoạt mở kỳ đánh giá này cho toàn công ty?")) return;
     try {
       await activateCycle(cycleId).unwrap();
       toast.success("Kích hoạt kỳ đánh giá thành công");
@@ -104,7 +105,7 @@ export default function PerformanceCycleDetailPage({
   };
 
   const handleClose = async () => {
-    if (!confirm("Đóng kỳ đánh giá này? Kết quả sẽ được tổng kết.")) return;
+    if (!await uiConfirm("Đóng kỳ đánh giá này? Kết quả sẽ được tổng kết.")) return;
     try {
       await closeCycle(cycleId).unwrap();
       toast.success("Đóng kỳ đánh giá thành công");

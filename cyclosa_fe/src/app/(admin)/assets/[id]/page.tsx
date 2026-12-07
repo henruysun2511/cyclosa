@@ -456,7 +456,7 @@ export default function AssetDetailPage() {
                         ) : (
                           <Badge
                             variant="outline"
-                            className="text-[10px] bg-blue-50 text-blue-700 border-blue-200"
+                            className="text-[10px] bg-blue-600 text-white border-transparent"
                           >
                             Đang sử dụng
                           </Badge>

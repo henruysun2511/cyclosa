@@ -435,7 +435,7 @@ export const navigationConfig: NavGroup[] = [
         resource: "RECRUITMENT",
       },
       {
-        title: "Hồ sơ ứng tuyển",
+        title: "Tiến độ ứng tuyển (ATS)",
         href: "/recruitment/applications",
         icon: Kanban,
         permission: PERMISSIONS.RECRUITMENT.VIEW,

@@ -20,6 +20,7 @@ import {
 import { DAY_PORTION_LABELS } from "@/features/leave/constants/leave.constants";
 import { useState } from "react";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface LeaveRequestDetailPageProps {
   params: Promise<{ id: string }>;
@@ -60,7 +61,7 @@ export default function LeaveRequestDetailPage({ params }: LeaveRequestDetailPag
   }
 
   const handleCancel = async () => {
-    if (!confirm("Bạn có chắc chắn muốn hủy đơn xin nghỉ phép này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn hủy đơn xin nghỉ phép này?")) return;
     try {
       await cancelRequest(request.id).unwrap();
       toast.success("Hủy đơn thành công");

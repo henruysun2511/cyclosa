@@ -44,7 +44,8 @@ export function ShiftScheduleMatrix({
       }
     >();
 
-    assignments.forEach((assignment) => {
+    const list = Array.isArray(assignments) ? assignments : [];
+    list.forEach((assignment) => {
       const empId = assignment.employeeId;
       if (!map.has(empId)) {
         map.set(empId, {

@@ -36,7 +36,7 @@ export const leaveApi = baseApi.injectEndpoints({
         if (params?.leaveGroup && params.leaveGroup !== "ALL") p.leaveGroup = params.leaveGroup;
         if (params?.payer && params.payer !== "ALL") p.payer = params.payer;
         if (params?.isActive !== undefined && params.isActive !== "ALL") p.isActive = params.isActive;
-        if (params?.page !== undefined) p.page = params.page;
+        if (params?.page !== undefined) p.page = Math.max(0, params.page - 1);
         if (params?.size !== undefined) p.size = params.size;
         if (params?.sortBy) p.sortBy = params.sortBy;
         if (params?.direction) p.direction = params.direction;
@@ -117,7 +117,7 @@ export const leaveApi = baseApi.injectEndpoints({
         if (params?.keyword) p.keyword = params.keyword;
         if (params?.leaveTypeId && params.leaveTypeId !== "ALL") p.leaveTypeId = params.leaveTypeId;
         if (params?.contractType && params.contractType !== "ALL") p.contractType = params.contractType;
-        if (params?.page !== undefined) p.page = params.page;
+        if (params?.page !== undefined) p.page = Math.max(0, params.page - 1);
         if (params?.size !== undefined) p.size = params.size;
         if (params?.sortBy) p.sortBy = params.sortBy;
         if (params?.direction) p.direction = params.direction;
@@ -187,7 +187,7 @@ export const leaveApi = baseApi.injectEndpoints({
         if (params?.leaveTypeId && params.leaveTypeId !== "ALL") p.leaveTypeId = params.leaveTypeId;
         if (params?.employeeId) p.employeeId = params.employeeId;
         if (params?.departmentId) p.departmentId = params.departmentId;
-        if (params?.page !== undefined) p.page = params.page;
+        if (params?.page !== undefined) p.page = Math.max(0, params.page - 1);
         if (params?.size !== undefined) p.size = params.size;
         if (params?.sortBy) p.sortBy = params.sortBy;
         if (params?.direction) p.direction = params.direction;
@@ -313,7 +313,7 @@ export const leaveApi = baseApi.injectEndpoints({
         if (params?.status && params.status !== "ALL") p.status = params.status;
         if (params?.year) p.year = params.year;
         if (params?.leaveTypeId && params.leaveTypeId !== "ALL") p.leaveTypeId = params.leaveTypeId;
-        if (params?.page !== undefined) p.page = params.page;
+        if (params?.page !== undefined) p.page = Math.max(0, params.page - 1);
         if (params?.size !== undefined) p.size = params.size;
         if (params?.sortBy) p.sortBy = params.sortBy;
         if (params?.direction) p.direction = params.direction;
@@ -347,7 +347,7 @@ export const leaveApi = baseApi.injectEndpoints({
         if (params?.status && params.status !== "ALL") p.status = params.status;
         if (params?.from) p.from = params.from;
         if (params?.to) p.to = params.to;
-        if (params?.page !== undefined) p.page = params.page;
+        if (params?.page !== undefined) p.page = Math.max(0, params.page - 1);
         if (params?.size !== undefined) p.size = params.size;
         if (params?.sortBy) p.sortBy = params.sortBy;
         if (params?.direction) p.direction = params.direction;

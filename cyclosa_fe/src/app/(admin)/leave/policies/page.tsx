@@ -15,6 +15,7 @@ import {
 } from "@/features/leave/api/leave-api";
 import type { LeavePolicyDto } from "@/features/leave/types/leave.types";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function LeavePoliciesPage() {
   const {
@@ -58,7 +59,7 @@ export default function LeavePoliciesPage() {
   };
 
   const handleDelete = async (item: LeavePolicyDto) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa chính sách này?`)) return;
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa chính sách này?`)) return;
 
     try {
       await deletePolicy(item.id).unwrap();

@@ -20,6 +20,7 @@ import {
   type KpiFormValues,
 } from "@/features/performance";
 import { useGetDepartmentsQuery } from "@/features/organization/api";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function PerformanceKpisPage() {
   const {
@@ -109,7 +110,7 @@ export default function PerformanceKpisPage() {
   };
 
   const handleDelete = async (kpi: KpiDto) => {
-    if (!confirm(`Bạn có chắc muốn xóa chỉ số KPI "${kpi.name}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc muốn xóa chỉ số KPI "${kpi.name}"?`)) return;
     try {
       await deleteKpi(kpi.id).unwrap();
       toast.success("Xóa chỉ số KPI thành công");

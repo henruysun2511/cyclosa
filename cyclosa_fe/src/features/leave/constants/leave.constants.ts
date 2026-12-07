@@ -53,27 +53,27 @@ export const LEAVE_STATUS_VARIANTS: Record<
   DRAFT: {
     label: "Bản nháp",
     variant: "secondary",
-    className: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200",
+    className: "bg-slate-600 text-white border-transparent",
   },
   PENDING_APPROVAL: {
     label: "Chờ phê duyệt",
     variant: "outline",
-    className: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-300",
+    className: "bg-amber-600 text-white border-transparent",
   },
   APPROVED: {
     label: "Đã phê duyệt",
     variant: "default",
-    className: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   REJECTED: {
     label: "Từ chối",
     variant: "destructive",
-    className: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-300",
+    className: "bg-rose-600 text-white border-transparent",
   },
   CANCELLED: {
     label: "Đã hủy",
     variant: "secondary",
-    className: "bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400 border-gray-200 line-through",
+    className: "bg-slate-600 text-white text-gray-500 border-transparent line-through",
   },
 };
 
@@ -83,27 +83,27 @@ export const LEAVE_GROUP_VARIANTS: Record<
 > = {
   ANNUAL: {
     label: "Nghỉ phép năm",
-    className: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200",
+    className: "bg-blue-600 text-white border-transparent",
   },
   PUBLIC_HOLIDAY: {
     label: "Nghỉ lễ / Tết",
-    className: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200",
+    className: "bg-purple-600 text-white border-transparent",
   },
   PERSONAL_PAID: {
     label: "Việc riêng có lương",
-    className: "bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 border-teal-200",
+    className: "bg-teal-600 text-white border-transparent",
   },
   PERSONAL_UNPAID: {
     label: "Việc riêng không lương",
-    className: "bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300 border-orange-200",
+    className: "bg-orange-600 text-white border-transparent",
   },
   SICK: {
     label: "Ốm đau (BHXH)",
-    className: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200",
+    className: "bg-rose-600 text-white border-transparent",
   },
   MATERNITY: {
     label: "Thai sản (BHXH)",
-    className: "bg-pink-50 text-pink-700 dark:bg-pink-950/40 dark:text-pink-300 border-pink-200",
+    className: "bg-pink-600 text-white border-transparent",
   },
 };
 
@@ -113,15 +113,15 @@ export const LEAVE_PAYER_VARIANTS: Record<
 > = {
   EMPLOYER: {
     label: "Doanh nghiệp trả lương",
-    className: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   SOCIAL_INSURANCE: {
     label: "Bảo hiểm xã hội chi trả",
-    className: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border-indigo-200",
+    className: "bg-indigo-600 text-white border-transparent",
   },
   NONE: {
     label: "Không hưởng lương",
-    className: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 border-zinc-200",
+    className: "bg-zinc-600 text-white border-transparent",
   },
 };
 

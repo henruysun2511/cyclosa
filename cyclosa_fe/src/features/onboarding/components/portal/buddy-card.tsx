@@ -5,6 +5,7 @@ import { MessageSquare } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
 
 interface BuddyCardProps {
   mentorName?: string;
@@ -45,7 +46,7 @@ export function BuddyCard({ mentorName, directManagerName }: BuddyCardProps) {
               variant="outline"
               size="sm"
               className="h-8 text-xs gap-1.5 shrink-0"
-              onClick={() => alert(`Kết nối trao đổi với Mentor: ${mentorName}`)}
+              onClick={() => toast.info(`Kết nối trao đổi với Mentor: ${mentorName}`)}
             >
               <MessageSquare className="h-3.5 w-3.5" />
               <span>Trao đổi</span>

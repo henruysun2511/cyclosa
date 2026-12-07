@@ -302,7 +302,7 @@ export function OrgTreeView({
           {/* Cột giữa: Tag Trung tâm chi phí & Kế thừa quyền & Số nhân sự */}
           <div className="flex items-center gap-2 shrink-0 text-xs">
             {node.costCenterName && (
-              <Badge variant="outline" className="hidden lg:flex font-normal text-2xs bg-slate-50 text-slate-500">
+              <Badge variant="outline" className="hidden lg:flex font-normal text-2xs bg-slate-600 text-white text-slate-500">
                 <Tag className="h-3 w-3 mr-1 text-slate-400" />
                 {node.costCenterName}
               </Badge>

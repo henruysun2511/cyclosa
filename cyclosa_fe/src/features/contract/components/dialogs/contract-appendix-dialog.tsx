@@ -43,6 +43,7 @@ import {
   Zap,
   Trash2,
 } from "lucide-react";
+import { uiConfirm, uiPrompt } from "@/components/common/global-confirm-dialog";
 
 interface ContractAppendixDialogProps {
   open: boolean;
@@ -155,7 +156,7 @@ export function ContractAppendixDialog({
         await approveAppendix(appendix.id).unwrap();
         toast.success("Đã phê duyệt phụ lục hợp đồng");
       } else if (action === "reject") {
-        const r = window.prompt("Nhập lý do từ chối phê duyệt:");
+        const r = await uiPrompt("Nhập lý do từ chối phê duyệt:");
         if (!r) return;
         await rejectAppendix({ id: appendix.id, body: { reason: r } }).unwrap();
         toast.warning("Đã từ chối phụ lục hợp đồng");
@@ -166,7 +167,7 @@ export function ContractAppendixDialog({
         await activateAppendix(appendix.id).unwrap();
         toast.success("Kích hoạt hiệu lực phụ lục thành công");
       } else if (action === "delete") {
-        if (!window.confirm("Bạn có chắc chắn muốn xóa phụ lục bản nháp này?")) return;
+        if (!await uiConfirm("Bạn có chắc chắn muốn xóa phụ lục bản nháp này?")) return;
         await deleteAppendix(appendix.id).unwrap();
         toast.success("Đã xóa phụ lục bản nháp");
         onOpenChange(false);

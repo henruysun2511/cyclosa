@@ -21,67 +21,67 @@ export const AUDIT_ACTION_CONFIG: Record<
   CREATE: {
     label: "Tạo mới",
     className:
-      "bg-emerald-100 text-emerald-800 border border-emerald-200",
+      "bg-emerald-600 text-white border border-transparent",
     dotClassName: "bg-emerald-500",
   },
   UPDATE: {
     label: "Cập nhật",
     className:
-      "bg-blue-100 text-blue-800 border border-blue-200",
+      "bg-blue-600 text-white border border-transparent",
     dotClassName: "bg-blue-500",
   },
   DELETE: {
     label: "Xóa",
     className:
-      "bg-rose-100 text-rose-800 border border-rose-200",
+      "bg-rose-600 text-white border border-transparent",
     dotClassName: "bg-rose-500",
   },
   APPROVE: {
     label: "Phê duyệt",
     className:
-      "bg-violet-100 text-violet-800 border border-violet-200",
+      "bg-violet-600 text-white border border-transparent",
     dotClassName: "bg-violet-500",
   },
   REJECT: {
     label: "Từ chối",
     className:
-      "bg-orange-100 text-orange-800 border border-orange-200",
+      "bg-orange-600 text-white border border-transparent",
     dotClassName: "bg-orange-500",
   },
   OVERRIDE: {
     label: "Ghi đè",
     className:
-      "bg-amber-100 text-amber-800 border border-amber-200",
+      "bg-amber-600 text-white border border-transparent",
     dotClassName: "bg-amber-500",
   },
   EXPORT: {
     label: "Xuất dữ liệu",
     className:
-      "bg-cyan-100 text-cyan-800 border border-cyan-200",
+      "bg-cyan-600 text-white border border-transparent",
     dotClassName: "bg-cyan-500",
   },
   VIEW: {
     label: "Xem",
     className:
-      "bg-slate-100 text-slate-700 border border-slate-200",
+      "bg-slate-600 text-white border border-transparent",
     dotClassName: "bg-slate-400",
   },
   DOWNLOAD: {
     label: "Tải xuống",
     className:
-      "bg-indigo-100 text-indigo-800 border border-indigo-200",
+      "bg-indigo-600 text-white border border-transparent",
     dotClassName: "bg-indigo-500",
   },
   LOGIN: {
     label: "Đăng nhập",
     className:
-      "bg-teal-100 text-teal-800 border border-teal-200",
+      "bg-teal-600 text-white border border-transparent",
     dotClassName: "bg-teal-500",
   },
   LOCK: {
     label: "Khóa tài khoản",
     className:
-      "bg-red-100 text-red-900 border border-red-200",
+      "bg-red-600 text-white border border-transparent",
     dotClassName: "bg-red-600",
   },
   UNLOCK: {
@@ -93,7 +93,7 @@ export const AUDIT_ACTION_CONFIG: Record<
   PUBLISH: {
     label: "Công bố",
     className:
-      "bg-pink-100 text-pink-800 border border-pink-200",
+      "bg-pink-600 text-white border border-transparent",
     dotClassName: "bg-pink-500",
   },
 };

@@ -29,6 +29,9 @@ export const workflowApi = baseApi.injectEndpoints({
         method: "GET",
         params,
       }),
+      transformResponse: (
+        res: ApiResponse<PageData<WorkflowDefinitionResponse>>
+      ) => res.data,
       providesTags: (result) =>
         result?.items
           ? [
@@ -133,6 +136,9 @@ export const workflowApi = baseApi.injectEndpoints({
         method: "GET",
         params,
       }),
+      transformResponse: (
+        res: ApiResponse<PageData<WorkflowRequestResponse>>
+      ) => res.data,
       providesTags: [{ type: "WorkflowRequest", id: "INBOX" }],
     }),
 
@@ -145,6 +151,9 @@ export const workflowApi = baseApi.injectEndpoints({
         method: "GET",
         params,
       }),
+      transformResponse: (
+        res: ApiResponse<PageData<WorkflowRequestResponse>>
+      ) => res.data,
       providesTags: [{ type: "WorkflowRequest", id: "SUBMITTED" }],
     }),
 
@@ -157,6 +166,9 @@ export const workflowApi = baseApi.injectEndpoints({
         method: "GET",
         params,
       }),
+      transformResponse: (
+        res: ApiResponse<PageData<WorkflowRequestResponse>>
+      ) => res.data,
       providesTags: [{ type: "WorkflowRequest", id: "HISTORY" }],
     }),
 

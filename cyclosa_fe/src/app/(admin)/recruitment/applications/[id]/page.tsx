@@ -93,7 +93,7 @@ export default function ApplicationDetailPage({ params }: PageProps) {
         icon={Kanban}
         breadcrumbs={[
           { label: "Tuyển dụng", href: "/recruitment/job-openings" },
-          { label: "Hồ sơ ứng tuyển", href: "/recruitment/applications" },
+          { label: "Tiến độ ứng tuyển (ATS)", href: "/recruitment/applications" },
           { label: application.candidateName || "Chi tiết" },
         ]}
         actions={

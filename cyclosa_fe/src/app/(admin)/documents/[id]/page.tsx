@@ -224,18 +224,18 @@ export default function DocumentDetailPage() {
           {statusCfg.label}
         </Badge>
         {doc.isSensitive && (
-          <Badge variant="outline" className="bg-rose-50 text-rose-700 border-rose-200">
+          <Badge variant="outline" className="bg-rose-600 text-white border-transparent">
             Tài liệu nhạy cảm
           </Badge>
         )}
         {doc.isLegalHold && (
-          <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-300 gap-1">
+          <Badge variant="outline" className="bg-amber-600 text-white border-transparent gap-1">
             <Lock className="h-3 w-3" />
             Đang tạm giữ pháp lý
           </Badge>
         )}
         {doc.isDigitallySigned && (
-          <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 gap-1">
+          <Badge variant="outline" className="bg-emerald-600 text-white border-transparent gap-1">
             <ShieldCheck className="h-3 w-3" />
             Đã ký số xác thực
           </Badge>
@@ -416,7 +416,7 @@ export default function DocumentDetailPage() {
                         <div className="flex items-center justify-between">
                           <span className="font-semibold text-foreground">Phiên bản v{v.versionNo}</span>
                           {v.isCurrent && (
-                            <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px]">
+                            <Badge variant="outline" className="bg-emerald-600 text-white border-transparent text-[10px]">
                               Hiện hành
                             </Badge>
                           )}

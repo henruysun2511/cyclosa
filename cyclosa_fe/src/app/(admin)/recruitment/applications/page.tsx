@@ -126,11 +126,11 @@ export default function AtsPipelinePage() {
     <div className="space-y-6 pb-12">
       {/* Header */}
       <RecruitmentPageHeader
-        title="Hồ sơ ứng tuyển"
+        title="Tiến độ ứng tuyển (ATS)"
         icon={Kanban}
         breadcrumbs={[
           { label: "Tuyển dụng", href: "/recruitment/job-openings" },
-          { label: "Hồ sơ ứng tuyển" },
+          { label: "Tiến độ ứng tuyển (ATS)" },
         ]}
         actions={
           <div className="flex items-center gap-2">

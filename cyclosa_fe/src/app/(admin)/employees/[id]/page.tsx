@@ -71,6 +71,7 @@ import { EmergencyContactDialog } from "@/features/employee/components/dialogs/e
 import { StatusChangeDialog } from "@/features/employee/components/dialogs/status-change-dialog";
 import { ProbationEvaluationDialog } from "@/features/employee/components/dialogs/probation-evaluation-dialog";
 import { ApprovalTimeline } from "@/features/workflow";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -160,7 +161,7 @@ export default function EmployeeDetailPage({ params }: PageProps) {
   };
 
   const handleDeleteDocument = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa giấy tờ định danh này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa giấy tờ định danh này?")) return;
     try {
       await deleteDoc(id).unwrap();
       toast.success("Đã xóa giấy tờ định danh!");
@@ -171,7 +172,7 @@ export default function EmployeeDetailPage({ params }: PageProps) {
   };
 
   const handleDeleteDependent = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa người phụ thuộc này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa người phụ thuộc này?")) return;
     try {
       await deleteDep(id).unwrap();
       toast.success("Đã xóa người phụ thuộc!");
@@ -182,7 +183,7 @@ export default function EmployeeDetailPage({ params }: PageProps) {
   };
 
   const handleDeleteContact = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa liên hệ khẩn cấp này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa liên hệ khẩn cấp này?")) return;
     try {
       await deleteContact(id).unwrap();
       toast.success("Đã xóa người liên hệ khẩn cấp!");
@@ -193,7 +194,7 @@ export default function EmployeeDetailPage({ params }: PageProps) {
   };
 
   const handleRevokeFace = async (enrollmentId: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn thu hồi dữ liệu khuôn mặt sinh trắc học này?"))
+    if (!await uiConfirm("Bạn có chắc chắn muốn thu hồi dữ liệu khuôn mặt sinh trắc học này?"))
       return;
     try {
       await revokeFace({
@@ -791,27 +792,39 @@ export default function EmployeeDetailPage({ params }: PageProps) {
               </CardHeader>
               <CardContent className="p-0 divide-y divide-border max-h-[360px] overflow-y-auto">
                 {directReports.map((sub) => {
+                  const targetEmployeeId = sub.employeeId || sub.id;
+                  const displayName = sub.fullName || "Nhân viên";
+                  const displayJobTitle = sub.currentJobTitleName || sub.jobTitleName || "Nhân viên";
                   const subInitials =
-                    `${sub.lastName?.charAt(0) || ""}${sub.firstName?.charAt(0) || "NV"}`.toUpperCase() ||
+                    `${sub.lastName?.charAt(0) || ""}${sub.firstName?.charAt(0) || ""}`.toUpperCase() ||
                     "NV";
                   return (
                     <div
                       key={sub.id}
                       className="p-3.5 flex items-center justify-between hover:bg-muted/40 transition-colors"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center shrink-0">
-                          {subInitials}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                          {sub.portraitUrl ? (
+                            <img
+                              src={sub.portraitUrl}
+                              alt={displayName}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            subInitials
+                          )}
                         </div>
                         <div className="min-w-0">
                           <Link
-                            href={`/employees/${sub.id}`}
+                            href={`/employees/${targetEmployeeId}`}
                             className="font-semibold text-foreground text-xs hover:text-primary transition-colors block truncate"
                           >
-                            {sub.fullName}
+                            {displayName}
                           </Link>
                           <p className="text-[11px] text-muted-foreground truncate">
-                            {sub.currentJobTitleName || "Nhân viên"} • {sub.employeeCode}
+                            {displayJobTitle}
+                            {sub.employeeCode ? ` • ${sub.employeeCode}` : ""}
                           </p>
                         </div>
                       </div>
@@ -822,7 +835,7 @@ export default function EmployeeDetailPage({ params }: PageProps) {
                         size="icon"
                         className="h-7 w-7 text-muted-foreground hover:text-foreground shrink-0"
                       >
-                        <Link href={`/employees/${sub.id}`} title="Xem hồ sơ">
+                        <Link href={`/employees/${targetEmployeeId}`} title="Xem hồ sơ">
                           <ChevronRight className="h-4 w-4" />
                         </Link>
                       </Button>
@@ -1435,7 +1448,7 @@ export default function EmployeeDetailPage({ params }: PageProps) {
                       Đã đăng ký nhận diện khuôn mặt
                     </strong>
                   </div>
-                  <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-300">
+                  <Badge variant="outline" className="bg-emerald-600 text-white border-transparent">
                     Đang kích hoạt
                   </Badge>
                 </div>

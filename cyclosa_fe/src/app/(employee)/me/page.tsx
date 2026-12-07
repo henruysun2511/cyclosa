@@ -285,7 +285,7 @@ function EmployeeOverviewContent() {
                 trong tháng
               </CardDescription>
             </div>
-            <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 text-xs font-semibold gap-1">
+            <Badge className="bg-emerald-600 text-white border border-transparent dark:border-transparent text-xs font-semibold gap-1">
               <TrendingUp className="h-3 w-3 text-emerald-700" />
               Chuyên cần 98%
             </Badge>
@@ -440,11 +440,11 @@ function EmployeeOverviewContent() {
                         </TableCell>
                         <TableCell className="text-right">
                           {rec.lateMinutes && rec.lateMinutes > 0 ? (
-                            <Badge className="bg-amber-100 text-amber-800 border-amber-300 text-[11px] font-semibold">
+                            <Badge className="bg-amber-600 text-white border-transparent text-[11px] font-semibold">
                               Muộn {rec.lateMinutes}p
                             </Badge>
                           ) : rec.status === "ON_TIME" || rec.checkInTime ? (
-                            <Badge className="bg-emerald-100 text-emerald-800 border-emerald-300 text-[11px] font-semibold">
+                            <Badge className="bg-emerald-600 text-white border-transparent text-[11px] font-semibold">
                               Đúng giờ
                             </Badge>
                           ) : (
@@ -568,7 +568,7 @@ function EmployeeOverviewContent() {
                   <span className="text-xs text-muted-foreground">
                     Bàn làm việc chỉ định
                   </span>
-                  <Badge className="bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-semibold">
+                  <Badge className="bg-emerald-600 text-white border-transparent text-[10px] font-semibold">
                     Đã cấp phát
                   </Badge>
                 </div>

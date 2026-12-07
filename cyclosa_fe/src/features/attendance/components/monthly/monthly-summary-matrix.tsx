@@ -39,25 +39,39 @@ export function MonthlySummaryMatrix({
     };
   };
 
-  const getStatusSymbol = (status?: DailyAttendanceStatus) => {
+  const getStatusSymbol = (status?: DailyAttendanceStatus | string) => {
     switch (status) {
       case "ON_TIME":
+      case "X":
+      case "✓":
         return <span className="font-bold text-emerald-600 dark:text-emerald-400" title="Đủ công">✓</span>;
       case "LATE":
+      case "M":
         return <span className="font-bold text-amber-600 dark:text-amber-400" title="Đi muộn">M</span>;
       case "EARLY":
+      case "S":
         return <span className="font-bold text-orange-600 dark:text-orange-400" title="Về sớm">S</span>;
       case "LATE_AND_EARLY":
+      case "MS":
         return <span className="font-bold text-amber-700 dark:text-amber-300" title="Muộn & Sớm">MS</span>;
+      case "HALF_DAY":
+      case "½":
+        return <span className="font-bold text-blue-600 dark:text-blue-400" title="Nửa công">½</span>;
       case "MISSING_CHECK_OUT":
+      case "!":
         return <span className="font-bold text-rose-500" title="Thiếu ra">!</span>;
       case "ABSENT":
+      case "V":
         return <span className="font-bold text-rose-600 dark:text-rose-400" title="Vắng">V</span>;
       case "EXPLAINED":
+      case "GT":
         return <span className="font-bold text-purple-600 dark:text-purple-400" title="Giải trình">GT</span>;
       case "LEAVE_PAID":
       case "LEAVE_UNPAID":
+      case "P":
         return <span className="font-bold text-muted-foreground" title="Nghỉ phép">P</span>;
+      case "OFF":
+        return <span className="text-muted-foreground/40" title="Ngày nghỉ">-</span>;
       default:
         return <span className="text-muted-foreground/30">-</span>;
     }
@@ -125,8 +139,19 @@ export function MonthlySummaryMatrix({
               </TableRow>
             ) : (
               summaries.map((s, sIdx) => {
-                // Tạo map day -> record
-                const dayMap = new Map<number, DailyAttendanceStatus>();
+                // Tạo map day -> record (hỗ trợ cả dayStatusMap từ Backend và dailyRecords)
+                const dayMap = new Map<number, DailyAttendanceStatus | string>();
+                const rawRow = s as MonthlyTimesheetSummaryResponse & {
+                  dayStatusMap?: Record<string, string>;
+                };
+                if (rawRow.dayStatusMap) {
+                  Object.entries(rawRow.dayStatusMap).forEach(([k, v]) => {
+                    const dayNum = Number(k);
+                    if (!Number.isNaN(dayNum) && v) {
+                      dayMap.set(dayNum, v);
+                    }
+                  });
+                }
                 s.dailyRecords?.forEach((r) => {
                   const d = new Date(r.workDate || r.attendanceDate || "").getDate();
                   const st = r.dailyStatus || r.status;

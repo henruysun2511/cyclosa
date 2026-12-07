@@ -377,7 +377,7 @@ export function UserBulkImportDialog({
                     <Badge variant="outline" className="text-[11px] bg-background">
                       Tổng: {rows.length} dòng
                     </Badge>
-                    <Badge variant="outline" className="text-[11px] bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
+                    <Badge variant="outline" className="text-[11px] bg-emerald-600 text-white border-transparent">
                       Hợp lệ: {validRows.length}
                     </Badge>
                     {invalidRows.length > 0 && (

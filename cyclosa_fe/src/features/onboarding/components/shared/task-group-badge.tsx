@@ -26,17 +26,17 @@ export function TaskGroupBadge({
   const getStyle = (group: OnboardingTaskGroup) => {
     switch (group) {
       case "DOCS":
-        return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300";
+        return "bg-blue-600 text-white border-transparent";
       case "EQUIPMENT":
-        return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300";
+        return "bg-amber-600 text-white border-transparent";
       case "ACCOUNTS":
-        return "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300";
+        return "bg-purple-600 text-white border-transparent";
       case "TRAINING":
-        return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300";
+        return "bg-emerald-600 text-white border-transparent";
       case "ORIENTATION":
-        return "bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/40 dark:text-pink-300";
+        return "bg-pink-600 text-white border-transparent";
       default:
-        return "bg-slate-50 text-slate-700 border-slate-200";
+        return "bg-slate-600 text-white border-transparent";
     }
   };
 

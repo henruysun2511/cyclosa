@@ -171,7 +171,7 @@ export default function PublicJobOpeningLandingPage({ params }: PageProps) {
   return (
     <div className="pb-24">
       {/* Top Banner Navigation */}
-      <div className="bg-muted/30 border-b border-border py-3">
+      <div className="bg-card border-b border-border py-2.5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs">
           <Link
             href="/careers"
@@ -187,19 +187,19 @@ export default function PublicJobOpeningLandingPage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Hero Header of Opening */}
-      <section className="bg-linear-to-b from-primary/5 via-background to-background border-b border-border/50 py-10 sm:py-14">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
+      {/* Header of Opening */}
+      <section className="bg-card border-b border-border py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-muted text-foreground">
               {job.departmentName || "Khối Công nghệ & Vận hành"}
             </span>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900">
               Đang mở tuyển dụng
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             {job.title}
           </h1>
 
@@ -236,13 +236,13 @@ export default function PublicJobOpeningLandingPage({ params }: PageProps) {
       </section>
 
       {/* Main Content Layout: 2 Columns */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Job Details & Perks (7 cols) */}
-        <div className="lg:col-span-7 space-y-8">
+        <div className="lg:col-span-7 space-y-5">
           {/* Mô tả công việc */}
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-2xs space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
-              <FileText className="h-4 w-4" />
+          <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center gap-2 border-b border-border pb-2.5">
+              <FileText className="h-4 w-4 text-primary" />
               Bản mô tả trách nhiệm công việc (JD)
             </h2>
             <div className="text-xs text-foreground leading-relaxed whitespace-pre-line space-y-2">
@@ -252,9 +252,9 @@ export default function PublicJobOpeningLandingPage({ params }: PageProps) {
 
           {/* Yêu cầu năng lực */}
           {job.requirements && (
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-2xs space-y-4">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
-                <Sparkles className="h-4 w-4" />
+            <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center gap-2 border-b border-border pb-2.5">
+                <Sparkles className="h-4 w-4 text-primary" />
                 Yêu cầu năng lực & Trình độ chuyên môn
               </h2>
               <div className="text-xs text-foreground leading-relaxed whitespace-pre-line space-y-2">
@@ -265,9 +265,9 @@ export default function PublicJobOpeningLandingPage({ params }: PageProps) {
 
           {/* Quyền lợi và chế độ đãi ngộ */}
           {job.benefits && (
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-2xs space-y-4">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-emerald-600 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4" />
+            <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center gap-2 border-b border-border pb-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                 Chế độ đãi ngộ & Phúc lợi tại CYCLOSA
               </h2>
               <div className="text-xs text-foreground leading-relaxed whitespace-pre-line space-y-2">
@@ -277,23 +277,22 @@ export default function PublicJobOpeningLandingPage({ params }: PageProps) {
           )}
 
           {/* Cam kết quy trình tuyển dụng thông minh */}
-          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 space-y-3">
+          <div className="rounded-xl border border-border bg-card p-5 space-y-2">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              <h3 className="font-bold text-xs text-foreground">
+              <h3 className="font-semibold text-xs text-foreground">
                 Quy trình ứng tuyển nhanh với AI Screening tại CYCLOSA
               </h3>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              CYCLOSA áp dụng công nghệ AI tiên tiến giúp bóc tách và khớp nối hồ sơ của bạn với vị trí tuyển dụng trong vòng 24 giờ. 
-              Các ứng viên tiềm năng sẽ nhận được phản hồi lịch phỏng vấn sớm nhất từ chuyên viên nhân sự.
+              Hồ sơ của bạn sẽ được bóc tách và đánh giá mức độ phù hợp tự động; bộ phận Nhân sự sẽ phản hồi lịch phỏng vấn trong thời gian sớm nhất.
             </p>
           </div>
         </div>
 
         {/* Right Column: Application Form or Success State (5 cols) */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-xs space-y-5">
+          <div className="sticky top-20 rounded-xl border border-border bg-card p-5 sm:p-6 space-y-5">
             {isSubmittedSuccess ? (
               /* Success Screen */
               <div className="py-6 text-center space-y-4">

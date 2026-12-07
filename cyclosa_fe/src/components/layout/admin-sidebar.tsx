@@ -222,7 +222,7 @@ export function AdminSidebar({
                                 className={cn(
                                   "flex items-center justify-between py-1.5 px-2.5 rounded-md text-[12.5px] transition-colors select-none no-underline hover:no-underline",
                                   active
-                                    ? "bg-primary/10 text-primary font-semibold"
+                                    ? "bg-primary text-white font-semibold"
                                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
                                 )}
                               >
@@ -231,7 +231,7 @@ export function AdminSidebar({
                                   <span
                                     className={cn(
                                       "text-[10px] px-1.5 py-0.5 rounded font-medium",
-                                      active ? "bg-primary text-white" : "bg-primary/10 text-primary"
+                                      active ? "bg-white/20 text-white" : "bg-primary/10 text-primary"
                                     )}
                                   >
                                     {child.badge}
@@ -256,19 +256,19 @@ export function AdminSidebar({
                       "flex items-center rounded-lg text-[13px] font-medium transition-colors select-none no-underline hover:no-underline",
                       collapsed ? "justify-center px-0 py-2" : "justify-between px-3 py-2",
                       isDirectActive
-                        ? "bg-primary/10 text-primary font-semibold"
+                        ? "bg-primary text-white font-semibold"
                         : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/80"
                     )}
                   >
                     <div className={cn("flex items-center", collapsed ? "justify-center" : "gap-2.5 overflow-hidden")}>
-                      <Icon className={cn("h-4 w-4 shrink-0", isDirectActive ? "text-primary" : "text-slate-500")} />
+                      <Icon className={cn("h-4 w-4 shrink-0", isDirectActive ? "text-white" : "text-slate-500")} />
                       {!collapsed && <span className="truncate">{item.title}</span>}
                     </div>
                     {!collapsed && item.badge && (
                       <span
                         className={cn(
                           "text-[10px] px-1.5 py-0.5 rounded font-medium",
-                          isDirectActive ? "bg-primary text-white" : "bg-primary/10 text-primary"
+                          isDirectActive ? "bg-white/20 text-white" : "bg-primary/10 text-primary"
                         )}
                       >
                         {item.badge}

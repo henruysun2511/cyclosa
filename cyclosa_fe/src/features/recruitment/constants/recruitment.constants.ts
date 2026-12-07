@@ -33,22 +33,22 @@ export const RECRUITMENT_REQUEST_STATUS_BADGES: Record<
   PENDING_APPROVAL: {
     label: "Chờ phê duyệt",
     variant: "secondary",
-    className: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300",
+    className: "bg-amber-600 text-white border-transparent",
   },
   APPROVED: {
     label: "Đã phê duyệt",
     variant: "default",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   REJECTED: {
     label: "Đã từ chối",
     variant: "destructive",
-    className: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300",
+    className: "bg-rose-600 text-white border-transparent",
   },
   CANCELLED: {
     label: "Đã hủy bỏ",
     variant: "outline",
-    className: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400",
+    className: "bg-slate-600 text-white border-transparent",
   },
 };
 
@@ -76,23 +76,23 @@ export const JOB_OPENING_STATUS_BADGES: Record<
 > = {
   DRAFT: {
     label: "Bản nháp",
-    className: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white border-transparent",
   },
   OPEN: {
     label: "Đang mở tuyển",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   ON_HOLD: {
     label: "Tạm dừng",
-    className: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300",
+    className: "bg-amber-600 text-white border-transparent",
   },
   CLOSED: {
     label: "Đã đóng tuyển",
-    className: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300",
+    className: "bg-blue-600 text-white border-transparent",
   },
   CANCELLED: {
     label: "Đã hủy",
-    className: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300",
+    className: "bg-rose-600 text-white border-transparent",
   },
 };
 
@@ -160,43 +160,43 @@ export const ATS_PIPELINE_STAGES: {
     id: "APPLIED",
     label: "Mới ứng tuyển",
     accentColor: "bg-sky-500",
-    badgeBg: "text-sky-700 bg-sky-50 dark:bg-sky-950/40 dark:text-sky-300",
+    badgeBg: "text-white bg-sky-600",
   },
   {
     id: "SCREENING",
     label: "Sàng lọc CV",
     accentColor: "bg-blue-500",
-    badgeBg: "text-blue-700 bg-blue-50 dark:bg-blue-950/40 dark:text-blue-300",
+    badgeBg: "text-white bg-blue-600",
   },
   {
     id: "INTERVIEW",
     label: "Phỏng vấn",
     accentColor: "bg-purple-500",
-    badgeBg: "text-purple-700 bg-purple-50 dark:bg-purple-950/40 dark:text-purple-300",
+    badgeBg: "text-white bg-purple-600",
   },
   {
     id: "OFFER",
     label: "Đề xuất Offer",
     accentColor: "bg-amber-500",
-    badgeBg: "text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300",
+    badgeBg: "text-white bg-amber-600",
   },
   {
     id: "HIRED",
     label: "Đã tiếp nhận",
     accentColor: "bg-emerald-500",
-    badgeBg: "text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-300",
+    badgeBg: "text-white bg-emerald-600",
   },
   {
     id: "REJECTED",
     label: "Không phù hợp",
     accentColor: "bg-slate-400",
-    badgeBg: "text-slate-600 bg-slate-100 dark:bg-slate-800 dark:text-slate-300",
+    badgeBg: "text-white bg-slate-600",
   },
   {
     id: "WITHDRAWN",
     label: "Rút hồ sơ",
     accentColor: "bg-zinc-400",
-    badgeBg: "text-zinc-600 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300",
+    badgeBg: "text-white bg-zinc-600",
   },
 ];
 
@@ -246,19 +246,19 @@ export const INTERVIEW_STATUS_BADGES: Record<
 > = {
   SCHEDULED: {
     label: "Đã lên lịch",
-    className: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300",
+    className: "bg-blue-600 text-white border-transparent",
   },
   COMPLETED: {
     label: "Đã hoàn thành",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   CANCELLED: {
     label: "Đã hủy bỏ",
-    className: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white border-transparent",
   },
   RESCHEDULED: {
     label: "Đã đổi lịch",
-    className: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300",
+    className: "bg-amber-600 text-white border-transparent",
   },
 };
 
@@ -297,35 +297,35 @@ export const OFFER_STATUS_BADGES: Record<
 > = {
   DRAFT: {
     label: "Bản nháp",
-    className: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white border-transparent",
   },
   PENDING_APPROVAL: {
     label: "Chờ duyệt lương",
-    className: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300",
+    className: "bg-amber-600 text-white border-transparent",
   },
   APPROVED: {
     label: "Đã duyệt lương",
-    className: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300",
+    className: "bg-blue-600 text-white border-transparent",
   },
   SENT: {
     label: "Đã gửi ứng viên",
-    className: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300",
+    className: "bg-purple-600 text-white border-transparent",
   },
   ACCEPTED: {
     label: "Ứng viên đã nhận việc",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300",
+    className: "bg-emerald-600 text-white border-transparent",
   },
   DECLINED: {
     label: "Ứng viên từ chối",
-    className: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300",
+    className: "bg-rose-600 text-white border-transparent",
   },
   EXPIRED: {
     label: "Đã hết hạn",
-    className: "bg-zinc-100 text-zinc-600 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300",
+    className: "bg-zinc-600 text-white border-transparent",
   },
   CANCELLED: {
     label: "Đã hủy",
-    className: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white border-transparent",
   },
 };
 

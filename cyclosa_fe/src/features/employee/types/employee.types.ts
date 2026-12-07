@@ -41,6 +41,8 @@ export interface EmployeeSummary {
   portraitUrl?: string | null;
 
   // Chiều 1: Tổ chức
+  employeeId?: string;
+  jobTitleName?: string | null;
   currentDepartmentId?: string | null;
   currentDepartmentName?: string | null;
 

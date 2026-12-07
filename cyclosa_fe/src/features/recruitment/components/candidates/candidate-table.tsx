@@ -208,14 +208,14 @@ export function CandidateTable({
                       {cand.isBlacklisted ? (
                         <Badge
                           variant="destructive"
-                          className="text-[11px] font-medium bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300"
+                          className="text-[11px] font-medium bg-rose-600 text-white border-transparent"
                         >
                           Blacklist
                         </Badge>
                       ) : (
                         <Badge
                           variant="outline"
-                          className="text-[11px] font-medium bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300"
+                          className="text-[11px] font-medium bg-emerald-600 text-white border-transparent"
                         >
                           Hợp lệ
                         </Badge>

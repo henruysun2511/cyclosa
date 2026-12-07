@@ -134,7 +134,12 @@ public class EmployeeMapper {
 
         return WorkAssignmentResponse.builder()
                 .id(assignment.getId())
-                .employeeId(assignment.getEmployee().getId())
+                .employeeId(assignment.getEmployee() != null ? assignment.getEmployee().getId() : null)
+                .employeeCode(assignment.getEmployee() != null ? assignment.getEmployee().getEmployeeCode() : null)
+                .fullName(assignment.getEmployee() != null ? assignment.getEmployee().getFullName() : null)
+                .firstName(assignment.getEmployee() != null ? assignment.getEmployee().getFirstName() : null)
+                .lastName(assignment.getEmployee() != null ? assignment.getEmployee().getLastName() : null)
+                .portraitUrl(assignment.getEmployee() != null ? assignment.getEmployee().getPortraitUrl() : null)
                 .effectiveFrom(assignment.getEffectiveFrom())
                 .departmentId(assignment.getDepartment() != null ? assignment.getDepartment().getId() : null)
                 .departmentName(deptName)

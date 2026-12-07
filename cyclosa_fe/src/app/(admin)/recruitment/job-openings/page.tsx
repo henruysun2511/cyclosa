@@ -21,6 +21,7 @@ import {
   type JobOpeningDto,
   type PublishJobPostingPayload,
 } from "@/features/recruitment";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function JobOpeningsPage() {
   const { can } = usePermission();
@@ -80,7 +81,7 @@ export default function JobOpeningsPage() {
   };
 
   const handleCloseOpening = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn đóng đợt tuyển dụng cho vị trí này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn đóng đợt tuyển dụng cho vị trí này?")) return;
     try {
       await closeJobOpening(id).unwrap();
       toast.success("Đã đóng vị trí tuyển dụng thành công.");
@@ -90,7 +91,7 @@ export default function JobOpeningsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa vị trí tuyển dụng này?")) return;
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa vị trí tuyển dụng này?")) return;
     try {
       await deleteJobOpening(id).unwrap();
       toast.success("Đã xóa vị trí tuyển dụng thành công.");

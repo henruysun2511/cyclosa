@@ -171,6 +171,7 @@ public class JobOpeningDto {
         private UUID id;
         private UUID companyId;
         private String jobCode;
+        private String landingSlug;
         private UUID recruitmentRequestId;
         private UUID departmentId;
         private UUID positionId;

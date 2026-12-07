@@ -179,7 +179,7 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
                         <span>{c.document_title || c.documentTitle}</span>
                         <Badge
                           variant="outline"
-                          className="text-[10px] bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-0"
+                          className="text-[10px] bg-emerald-600 text-white border-0"
                         >
                           {c.section}
                         </Badge>

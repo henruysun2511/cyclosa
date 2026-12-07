@@ -161,7 +161,7 @@ export function TemplateTable({
                     {tpl.isActive ? (
                       <Badge
                         variant="outline"
-                        className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-medium dark:bg-emerald-950/40 dark:text-emerald-300"
+                        className="bg-emerald-600 text-white border-transparent text-xs font-medium"
                       >
                         <CheckCircle2 className="h-3 w-3 mr-1" />
                         Đang kích hoạt
@@ -169,7 +169,7 @@ export function TemplateTable({
                     ) : (
                       <Badge
                         variant="outline"
-                        className="bg-slate-50 text-slate-600 border-slate-200 text-xs font-medium dark:bg-slate-800 dark:text-slate-400"
+                        className="bg-slate-600 text-white border-transparent text-xs font-medium"
                       >
                         <XCircle className="h-3 w-3 mr-1" />
                         Tạm ngưng

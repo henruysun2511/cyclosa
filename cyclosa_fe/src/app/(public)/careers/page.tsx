@@ -42,61 +42,57 @@ export default function PublicCareersPage() {
 
   return (
     <div className="pb-20">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-linear-to-b from-primary/10 via-background to-background py-16 sm:py-24 border-b border-border/40">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>AI-Driven Hiring • Cơ hội bứt phá sự nghiệp</span>
+      {/* Header Section */}
+      <section className="bg-card border-b border-border py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-muted text-muted-foreground text-[11px] font-medium">
+              <Briefcase className="h-3.5 w-3.5 text-primary" />
+              <span>Cơ hội nghề nghiệp tại CYCLOSA</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              Vị trí đang tuyển dụng
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Tìm kiếm vị trí phù hợp với chuyên môn và nộp hồ sơ trực tuyến ngay trên hệ thống.
+            </p>
           </div>
-
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground">
-            Khám phá cơ hội nghề nghiệp tại{" "}
-            <span className="text-primary underline decoration-primary/40 underline-offset-8">
-              CYCLOSA
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Chúng tôi xây dựng nền tảng quản trị nhân sự thế hệ mới ứng dụng Trí tuệ nhân tạo. 
-            Tìm kiếm công việc lý tưởng và bắt đầu hành trình kiến tạo tương lai cùng chúng tôi ngay hôm nay!
-          </p>
 
           {/* Search Bar */}
           <form
             onSubmit={handleSearch}
-            className="flex flex-col sm:flex-row items-center gap-2 max-w-xl mx-auto pt-2"
+            className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto md:min-w-[380px]"
           >
             <div className="relative w-full">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="text"
-                placeholder="Tìm vị trí tuyển dụng, kỹ năng, chuyên môn..."
+                placeholder="Tìm vị trí, kỹ năng..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="pl-10 h-11 bg-card text-xs sm:text-sm shadow-xs border-border"
+                className="pl-9 h-9 bg-background text-xs border-border"
               />
             </div>
             <Button
               type="submit"
-              size="lg"
-              className="w-full sm:w-auto h-11 px-6 text-xs sm:text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shrink-0 shadow-sm"
+              size="sm"
+              className="w-full sm:w-auto h-9 px-4 text-xs font-medium shrink-0"
             >
-              Tìm việc làm
+              Tìm kiếm
             </Button>
           </form>
         </div>
       </section>
 
       {/* Job Openings Grid Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-        <div className="flex items-center justify-between border-b border-border pb-4">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+        <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-foreground">
-              Vị trí đang mở tuyển ({jobs.length})
+            <h2 className="text-base font-semibold text-foreground">
+              Danh sách vị trí ({jobs.length})
             </h2>
             <p className="text-xs text-muted-foreground">
-              Tất cả các cơ hội việc làm toàn thời gian và bán thời gian đang sẵn sàng tiếp nhận hồ sơ.
+              Chọn vị trí để xem chi tiết mô tả công việc và nộp CV.
             </p>
           </div>
           {keyword && (
@@ -138,7 +134,7 @@ export default function PublicCareersPage() {
             {jobs.map((job) => (
               <div
                 key={job.id}
-                className="group rounded-2xl border border-border bg-card p-6 shadow-2xs hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between space-y-4"
+                className="group rounded-xl border border-border bg-card p-5 hover:border-primary/50 transition-colors flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">

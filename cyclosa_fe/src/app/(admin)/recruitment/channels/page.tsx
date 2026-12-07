@@ -135,12 +135,12 @@ export default function RecruitmentChannelsPage() {
                   </TableCell>
                   <TableCell>
                     {ch.isActive ? (
-                      <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 gap-1">
+                      <Badge variant="outline" className="bg-emerald-600 text-white border-transparent gap-1">
                         <CheckCircle2 className="h-3 w-3" />
                         Đang hoạt động
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="bg-slate-100 text-slate-600 gap-1">
+                      <Badge variant="outline" className="bg-slate-600 text-white gap-1">
                         <XCircle className="h-3 w-3" />
                         Tạm ngưng
                       </Badge>

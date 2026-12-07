@@ -18,6 +18,7 @@ import {
   useDeleteScenarioMutation,
 } from "@/features/org-restructuring/api/org-restructuring-api";
 import type { CreateOrgScenarioFormValues } from "@/features/org-restructuring/schemas/org-restructuring.schemas";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function OrgScenariosPage() {
   const [openDialog, setOpenDialog] = useState(false);
@@ -52,7 +53,7 @@ export default function OrgScenariosPage() {
   };
 
   const handleDeleteScenario = async (id: string) => {
-    if (window.confirm("Bạn có chắc chắn muốn xóa kịch bản tái cơ cấu này?")) {
+    if (await uiConfirm("Bạn có chắc chắn muốn xóa kịch bản tái cơ cấu này?")) {
       try {
         await deleteScenario(id).unwrap();
         toast.success("Xóa kịch bản tái cơ cấu thành công!");

@@ -149,7 +149,7 @@ export default function ExecutiveOverviewPage() {
                 Tổng số lượng nhân sự và số lượng gia nhập mới qua các kỳ
               </CardDescription>
             </div>
-            <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 text-xs font-bold gap-1">
+            <Badge className="bg-emerald-600 text-white border border-transparent dark:border-transparent text-xs font-bold gap-1">
               <TrendingUp className="h-3 w-3 text-emerald-700" />
               Tăng trưởng ổn định
             </Badge>

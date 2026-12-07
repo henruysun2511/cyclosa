@@ -12,7 +12,7 @@ interface LeaveGroupBadgeProps {
 export function LeaveGroupBadge({ group, className }: LeaveGroupBadgeProps) {
   const config = LEAVE_GROUP_VARIANTS[group] || {
     label: group,
-    className: "bg-slate-100 text-slate-700",
+    className: "bg-slate-600 text-white",
   };
 
   return (

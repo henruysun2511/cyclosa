@@ -20,7 +20,7 @@ public interface WorkflowRequestRepository extends JpaRepository<WorkflowRequest
 
     @Query("SELECT r FROM WorkflowRequest r WHERE r.requestedByUserId = :userId " +
            "AND (:requestType IS NULL OR r.requestType = :requestType) " +
-           "AND (:keyword IS NULL OR :keyword = '' OR LOWER(r.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(r.referenceCode) LIKE LOWER(CONCAT('%', :keyword, '%')))")
+           "AND (CAST(:keyword AS string) IS NULL OR CAST(:keyword AS string) = '' OR LOWER(r.title) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%')) OR LOWER(r.referenceCode) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%')))")
     Page<WorkflowRequest> findMySubmitted(
             @Param("userId") UUID userId,
             @Param("requestType") RequestType requestType,

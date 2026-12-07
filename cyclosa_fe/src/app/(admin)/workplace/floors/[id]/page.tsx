@@ -627,12 +627,12 @@ export default function FloorPlanDetailPage() {
             </h1>
 
             {activePlan?.status === "PUBLISHED" ? (
-              <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-xs gap-1">
+              <Badge className="bg-emerald-600 text-white border-transparent text-xs gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>v{activePlan.versionNo} chính thức</span>
               </Badge>
             ) : (
-              <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 text-xs gap-1">
+              <Badge className="bg-amber-600 text-white border-transparent text-xs gap-1">
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>Bản nháp v{activePlan?.versionNo || 1} (Ưu tiên hiển thị)</span>
               </Badge>
@@ -782,13 +782,13 @@ export default function FloorPlanDetailPage() {
                     {floorName}
                   </CardTitle>
                   {activePlan?.status === "PUBLISHED" ? (
-                    <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[11px] gap-1">
+                    <Badge className="bg-emerald-600 text-white border-transparent text-[11px] gap-1">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>v{activePlan.versionNo} chính thức</span>
                     </Badge>
                   ) : (
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 text-[11px] gap-1">
+                      <Badge className="bg-amber-600 text-white border-transparent text-[11px] gap-1">
                         <AlertCircle className="w-3 h-3" />
                         <span>Bản nháp v{activePlan?.versionNo || 1} (Ưu tiên hiển thị)</span>
                       </Badge>
@@ -1218,7 +1218,7 @@ export default function FloorPlanDetailPage() {
                           {asset.assetCode} {asset.serialNumber ? `• SN: ${asset.serialNumber}` : ""}
                         </p>
                       </div>
-                      <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[9px] px-1.5 py-0 h-4 shrink-0 font-medium">
+                      <Badge className="bg-emerald-600 text-white border-transparent text-[9px] px-1.5 py-0 h-4 shrink-0 font-medium">
                         Tốt
                       </Badge>
                     </div>

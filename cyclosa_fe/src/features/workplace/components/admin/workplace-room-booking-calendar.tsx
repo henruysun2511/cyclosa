@@ -240,7 +240,7 @@ export function WorkplaceRoomBookingCalendar({
                   {hasBookings && (
                     <Badge
                       variant="secondary"
-                      className="text-[10px] h-4 px-1 font-mono bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20"
+                      className="text-[10px] h-4 px-1 font-mono bg-purple-600 text-white border-transparent"
                     >
                       {dayBookings.length}
                     </Badge>

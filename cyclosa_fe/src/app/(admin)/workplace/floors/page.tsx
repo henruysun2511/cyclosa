@@ -45,6 +45,7 @@ import {
   WorkplaceFloorList,
   type WorkplaceFloor,
 } from "@/features/workplace";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function WorkplaceFloorsPage() {
   const router = useRouter();
@@ -166,7 +167,7 @@ export default function WorkplaceFloorsPage() {
 
   const handleDeleteFloor = async (id: string, name: string) => {
     if (
-      !window.confirm(
+      !await uiConfirm(
         `Bạn có chắc muốn xóa tầng "${name}" không? Toàn bộ sơ đồ mặt bằng và chỗ ngồi sẽ bị xóa vĩnh viễn.`
       )
     ) {
@@ -318,7 +319,7 @@ export default function WorkplaceFloorsPage() {
                         {activeSite?.name || activeFloor.siteName}
                       </Badge>
                       {activeFloor.publishedPlanVersion ? (
-                        <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 text-[11px] gap-1">
+                        <Badge className="bg-emerald-600 text-white border-transparent text-[11px] gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>Bản vẽ v{activeFloor.publishedPlanVersion}</span>
                         </Badge>

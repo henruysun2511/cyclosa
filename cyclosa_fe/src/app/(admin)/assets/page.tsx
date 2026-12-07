@@ -40,6 +40,7 @@ import type {
   AssignAssetFormValues,
   ReturnAssetFormValues,
 } from "@/features/asset/schemas/asset.schema";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function AssetsPage() {
   const {
@@ -114,7 +115,7 @@ export default function AssetsPage() {
 
   const handleDelete = async (asset: AssetSummary) => {
     if (
-      confirm(
+      await uiConfirm(
         `Bạn có chắc chắn muốn xóa tài sản "${asset.name}" (${asset.assetCode}) khỏi hệ thống?`
       )
     ) {

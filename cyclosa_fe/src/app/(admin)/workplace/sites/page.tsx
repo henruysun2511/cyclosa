@@ -42,6 +42,7 @@ import { useGetCompaniesQuery, useGetBranchesByCompanyQuery } from "@/features/o
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function WorkplaceSitesPage() {
   const router = useRouter();
@@ -108,7 +109,7 @@ export default function WorkplaceSitesPage() {
   };
 
   const handleDeleteSite = async (id: string, name: string) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa tòa nhà / cơ sở "${name}" không?`)) {
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa tòa nhà / cơ sở "${name}" không?`)) {
       return;
     }
     try {

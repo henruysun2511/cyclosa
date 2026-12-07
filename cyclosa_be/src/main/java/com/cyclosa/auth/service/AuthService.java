@@ -11,8 +11,10 @@ import com.cyclosa.auth.exception.AuthErrorCode;
 import com.cyclosa.auth.mapper.UserMapper;
 import com.cyclosa.auth.repository.UserRepository;
 import com.cyclosa.auth.security.JwtUtil;
+import com.cyclosa.common.enums.DataScope;
 import com.cyclosa.common.exception.AppException;
 import com.cyclosa.common.util.SecurityUtils;
+import com.cyclosa.authorization.dto.response.UserRoleAssignmentResponse;
 import com.cyclosa.authorization.service.UserRoleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +26,7 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -189,6 +192,9 @@ public class AuthService {
 
         UserProfileResponse profile = userMapper.toProfileResponse(user);
         profile.setRoles(resolveUserRoles(user.getId()));
+        Map<String, DataScope> effPerms = resolveEffectivePermissions(user.getId());
+        profile.setPermissions(effPerms.keySet().stream().sorted().toList());
+        profile.setDataScopes(effPerms);
         return profile;
     }
 
@@ -222,6 +228,9 @@ public class AuthService {
 
         UserProfileResponse profile = userMapper.toProfileResponse(user);
         profile.setRoles(resolveUserRoles(user.getId()));
+        Map<String, DataScope> effPerms = resolveEffectivePermissions(user.getId());
+        profile.setPermissions(effPerms.keySet().stream().sorted().toList());
+        profile.setDataScopes(effPerms);
         return profile;
     }
 
@@ -359,6 +368,8 @@ public class AuthService {
         Duration refreshTtl = Duration.ofMillis(jwtUtil.getRefreshTokenExpiry());
         redisTokenService.saveRefreshToken(user.getId(), refreshToken, refreshTtl);
 
+        Map<String, DataScope> effPerms = resolveEffectivePermissions(user.getId());
+
         return AuthTokenResponse.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
@@ -367,7 +378,17 @@ public class AuthService {
                 .userId(user.getId())
                 .email(user.getEmail())
                 .roles(roles)
+                .permissions(effPerms.keySet().stream().sorted().toList())
+                .dataScopes(effPerms)
                 .build();
+    }
+
+    private Map<String, DataScope> resolveEffectivePermissions(UUID userId) {
+        UUID companyId = userRoleService.getUserRoles(userId).stream()
+                .map(UserRoleAssignmentResponse::getCompanyId)
+                .findFirst()
+                .orElse(UUID.fromString("00000000-0000-0000-0000-000000000001"));
+        return userRoleService.calculateEffectivePermissions(userId, companyId);
     }
 
     private List<String> resolveUserRoles(UUID userId) {

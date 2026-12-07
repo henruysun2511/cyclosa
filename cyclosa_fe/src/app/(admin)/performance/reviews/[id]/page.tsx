@@ -39,6 +39,7 @@ import {
   type GoalFormValues,
   type ManagerAssessmentPayload,
 } from "@/features/performance";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function PerformanceReviewDetailPage({
   params,
@@ -124,7 +125,7 @@ export default function PerformanceReviewDetailPage({
   };
 
   const handleDeleteGoal = async (goal: PerformanceGoalDto) => {
-    if (!confirm(`Bạn có chắc muốn xóa mục tiêu "${goal.name}"?`)) return;
+    if (!await uiConfirm(`Bạn có chắc muốn xóa mục tiêu "${goal.name}"?`)) return;
     try {
       await deleteGoal({ goalId: goal.id, reviewId }).unwrap();
       toast.success("Xóa mục tiêu thành công");
@@ -265,7 +266,7 @@ export default function PerformanceReviewDetailPage({
           )}
 
           {isFinalized && (
-            <Badge variant="outline" className="h-8 px-3 text-xs gap-1.5 bg-purple-50 text-purple-700 border-purple-300">
+            <Badge variant="outline" className="h-8 px-3 text-xs gap-1.5 bg-purple-600 text-white border-transparent">
               <Lock className="w-3.5 h-3.5" />
               <span>Đã chốt kết quả bất biến</span>
             </Badge>

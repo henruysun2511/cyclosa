@@ -337,7 +337,7 @@ export function TemplateItemBuilder({
                     {item.isMandatory ? (
                       <Badge
                         variant="outline"
-                        className="bg-rose-50 text-rose-700 border-rose-200 text-[10px] font-mono shrink-0"
+                        className="bg-rose-600 text-white border-transparent text-[10px] font-mono shrink-0"
                       >
                         Bắt buộc
                       </Badge>
@@ -352,7 +352,7 @@ export function TemplateItemBuilder({
                     {item.documentRequired && (
                       <Badge
                         variant="outline"
-                        className="text-[10px] bg-blue-50 text-blue-700 border-blue-200 shrink-0"
+                        className="text-[10px] bg-blue-600 text-white border-transparent shrink-0"
                       >
                         File đính kèm
                       </Badge>

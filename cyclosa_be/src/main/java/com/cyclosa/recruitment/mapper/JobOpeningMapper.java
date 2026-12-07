@@ -53,6 +53,7 @@ public class JobOpeningMapper {
                 .id(entity.getId())
                 .companyId(entity.getCompanyId())
                 .jobCode(entity.getId() != null ? "JOB-" + entity.getId().toString().substring(0, 8).toUpperCase() : null)
+                .landingSlug(entity.getLandingSlug())
                 .recruitmentRequestId(entity.getRecruitmentRequestId())
                 .departmentId(entity.getDepartmentId())
                 .positionId(entity.getJobTitleId())

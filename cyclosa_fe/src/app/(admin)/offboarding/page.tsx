@@ -18,6 +18,7 @@ import { CreateTerminationDialog } from "@/features/offboarding/components/dialo
 import { ApproveResignationDialog } from "@/features/offboarding/components/dialogs/approve-resignation-dialog";
 import { RejectResignationDialog } from "@/features/offboarding/components/dialogs/reject-resignation-dialog";
 import type { OffboardingRequest } from "@/features/offboarding/types/offboarding.types";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function OffboardingPage() {
   const {
@@ -62,7 +63,7 @@ export default function OffboardingPage() {
   };
 
   const handleDelete = async (req: OffboardingRequest) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa hồ sơ của nhân viên ${req.employeeName}?`)) {
+    if (!await uiConfirm(`Bạn có chắc chắn muốn xóa hồ sơ của nhân viên ${req.employeeName}?`)) {
       return;
     }
     try {

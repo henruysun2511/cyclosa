@@ -118,7 +118,7 @@ export default function PerformanceDashboardPage() {
                 So sánh tỷ trọng thực tế của doanh nghiệp với đường cong phân phối chuẩn lý tưởng
               </CardDescription>
             </div>
-            <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 text-xs font-bold gap-1">
+            <Badge className="bg-emerald-600 text-white border border-transparent dark:border-transparent text-xs font-bold gap-1">
               <TrendingUp className="h-3 w-3 text-emerald-700" />
               Phân bổ cân đối
             </Badge>

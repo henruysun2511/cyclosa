@@ -12,6 +12,7 @@ import {
   History,
   MoreHorizontal,
   FileCheck,
+  FileText,
   FolderOpen,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -174,9 +175,12 @@ export function DocumentTable({
                   </TableCell>
 
                   <TableCell>
-                    <div className="font-medium text-foreground text-sm leading-tight">
+                    <Link
+                      href={`/documents/${doc.id}`}
+                      className="font-medium text-foreground text-sm leading-tight hover:text-primary hover:underline block"
+                    >
                       {doc.title}
-                    </div>
+                    </Link>
                     {doc.dossierTitle && (
                       <div className="text-xs text-muted-foreground mt-0.5">
                         Bộ hồ sơ: {doc.dossierTitle}
@@ -235,6 +239,12 @@ export function DocumentTable({
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-52">
+                        <DropdownMenuItem asChild className="gap-2 text-xs">
+                          <Link href={`/documents/${doc.id}`}>
+                            <FileText className="h-4 w-4 text-primary" /> Xem chi tiết tài liệu
+                          </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
                         {!doc.isDigitallySigned && doc.status !== "DESTROYED" && (
                           <DropdownMenuItem
                             onClick={() => onOpenSignModal(doc)}

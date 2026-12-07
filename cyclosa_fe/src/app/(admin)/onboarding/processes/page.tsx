@@ -1,7 +1,6 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import React, { useState } from "react";
 import { Plus, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePermission } from "@/features/authorization/hooks/use-permission";
@@ -14,11 +13,13 @@ import {
   ProcessFilters,
   ProcessTable,
   ProcessKanbanBoard,
+  CreateProcessDialog,
 } from "@/features/onboarding";
 
 export default function OnboardingProcessesPage() {
   const { can } = usePermission();
   const canManage = can(PERMISSIONS.ONBOARDING.MANAGE);
+  const [createOpen, setCreateOpen] = useState(false);
 
   const {
     filters,
@@ -56,14 +57,12 @@ export default function OnboardingProcessesPage() {
         actions={
           canManage && (
             <Button
-              asChild
               size="sm"
+              onClick={() => setCreateOpen(true)}
               className="h-8 text-xs bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
-              <Link href="/onboarding/processes/new">
-                <Plus className="h-3.5 w-3.5 mr-1" />
-                <span>Tiếp nhận nhân sự mới</span>
-              </Link>
+              <Plus className="h-3.5 w-3.5 mr-1" />
+              <span>Tiếp nhận nhân sự mới</span>
             </Button>
           )
         }
@@ -98,6 +97,8 @@ export default function OnboardingProcessesPage() {
           onPageChange={setPage}
         />
       )}
+
+      <CreateProcessDialog open={createOpen} onOpenChange={setCreateOpen} />
     </div>
   );
 }

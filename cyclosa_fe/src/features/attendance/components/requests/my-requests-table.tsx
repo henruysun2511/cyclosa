@@ -33,13 +33,13 @@ export function MyRequestsTable({
     switch (status) {
       case "PENDING":
         return (
-          <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50 dark:bg-amber-950/40 gap-1">
+          <Badge variant="outline" className="text-white border-transparent bg-amber-600 gap-1">
             <Clock className="h-3 w-3" /> Chờ duyệt
           </Badge>
         );
       case "APPROVED":
         return (
-          <Badge variant="outline" className="text-emerald-600 border-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 gap-1">
+          <Badge variant="outline" className="text-white border-transparent bg-emerald-600 gap-1">
             <CheckCircle2 className="h-3 w-3" /> Đã duyệt
           </Badge>
         );

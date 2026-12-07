@@ -24,7 +24,7 @@ public interface ShiftRepository extends JpaRepository<Shift, UUID>, JpaSpecific
     List<Shift> findAllActiveByCompanyId(@Param("companyId") UUID companyId);
 
     @Query("SELECT s FROM Shift s WHERE s.companyId = :companyId " +
-           "AND (:keyword IS NULL OR LOWER(s.name) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(s.code) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
+           "AND (:keyword IS NULL OR LOWER(s.name) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%')) OR LOWER(s.code) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%'))) " +
            "AND (:isActive IS NULL OR s.isActive = :isActive)")
     Page<Shift> searchShifts(
             @Param("companyId") UUID companyId,

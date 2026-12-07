@@ -23,10 +23,10 @@ public interface WorkflowDefinitionRepository extends JpaRepository<WorkflowDefi
 
     List<WorkflowDefinition> findByCompanyIdAndRequestType(UUID companyId, RequestType requestType);
 
-    @Query("SELECT d FROM WorkflowDefinition d WHERE (:companyId IS NULL OR d.companyId = :companyId) " +
+    @Query("SELECT d FROM WorkflowDefinition d WHERE (CAST(:companyId AS uuid) IS NULL OR d.companyId = :companyId) " +
            "AND (:requestType IS NULL OR d.requestType = :requestType) " +
            "AND (:isActive IS NULL OR d.isActive = :isActive) " +
-           "AND (:keyword IS NULL OR :keyword = '' OR LOWER(d.name) LIKE LOWER(CONCAT('%', :keyword, '%')))")
+           "AND (CAST(:keyword AS string) IS NULL OR CAST(:keyword AS string) = '' OR LOWER(d.name) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%')))")
     Page<WorkflowDefinition> search(
             @Param("companyId") UUID companyId,
             @Param("requestType") RequestType requestType,

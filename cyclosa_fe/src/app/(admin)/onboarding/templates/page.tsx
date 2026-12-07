@@ -15,6 +15,7 @@ import {
   TemplateFilters,
   TemplateTable,
 } from "@/features/onboarding";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function OnboardingTemplatesPage() {
   const { can } = usePermission();
@@ -34,7 +35,7 @@ export default function OnboardingTemplatesPage() {
   const [deleteTemplate] = useDeleteOnboardingTemplateMutation();
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Bạn có chắc chắn muốn xóa mẫu checklist hội nhập này?")) {
+    if (!await uiConfirm("Bạn có chắc chắn muốn xóa mẫu checklist hội nhập này?")) {
       return;
     }
     try {

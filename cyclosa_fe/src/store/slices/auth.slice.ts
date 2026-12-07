@@ -58,6 +58,8 @@ export const authSlice = createSlice({
         id: data.userId,
         email: data.email,
         roles: data.roles || [],
+        permissions: data.permissions,
+        dataScopes: data.dataScopes as Partial<Record<string, DataScope>> | undefined,
       };
       state.isAuthenticated = true;
       state.isInitialized = true;
@@ -74,12 +76,18 @@ export const authSlice = createSlice({
         state.user.email = profile.email;
         state.user.roles = profile.roles || [];
         state.user.status = profile.status;
+        if (profile.permissions) state.user.permissions = profile.permissions;
+        if (profile.dataScopes) {
+          state.user.dataScopes = profile.dataScopes as Partial<Record<string, DataScope>>;
+        }
       } else {
         state.user = {
           id: profile.id,
           email: profile.email,
           roles: profile.roles || [],
           status: profile.status,
+          permissions: profile.permissions,
+          dataScopes: profile.dataScopes as Partial<Record<string, DataScope>> | undefined,
         };
       }
       state.isAuthenticated = true;

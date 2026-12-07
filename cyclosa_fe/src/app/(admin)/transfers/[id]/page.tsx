@@ -38,6 +38,7 @@ import { ApproveTransferDialog } from "@/features/transfer/components/approve-tr
 import { RejectTransferDialog } from "@/features/transfer/components/reject-transfer-dialog";
 import { ExtendTransferDialog } from "@/features/transfer/components/extend-transfer-dialog";
 import { usePermission } from "@/features/authorization/hooks/use-permission";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 interface TransferDetailPageProps {
   params: Promise<{ id: string }>;
@@ -103,7 +104,7 @@ export default function TransferDetailPage({ params }: TransferDetailPageProps) 
     : "NV";
 
   const handleSubmit = async () => {
-    if (confirm("Trình duyệt phiếu điều chuyển này?")) {
+    if (await uiConfirm("Trình duyệt phiếu điều chuyển này?")) {
       try {
         await submitTransfer(transfer.id).unwrap();
         toast.success("Đã trình phê duyệt phiếu điều chuyển");
@@ -116,7 +117,7 @@ export default function TransferDetailPage({ params }: TransferDetailPageProps) 
 
   const handleApply = async () => {
     if (
-      confirm(
+      await uiConfirm(
         "Xác nhận áp dụng quyết định điều chuyển vào hồ sơ nhân sự? Thông tin công tác mới sẽ có hiệu lực ngay lập tức."
       )
     ) {
@@ -131,7 +132,7 @@ export default function TransferDetailPage({ params }: TransferDetailPageProps) 
   };
 
   const handleReturn = async () => {
-    if (confirm("Xác nhận thực hiện điều chuyển hồi hương về đơn vị cũ?")) {
+    if (await uiConfirm("Xác nhận thực hiện điều chuyển hồi hương về đơn vị cũ?")) {
       try {
         await returnTransfer(transfer.id).unwrap();
         toast.success("Điều chuyển hồi hương thành công");

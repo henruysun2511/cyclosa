@@ -18,6 +18,7 @@ import {
   type Complaint,
 } from "@/features/reward";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function ComplaintsPage() {
   const router = useRouter();
@@ -39,7 +40,7 @@ export default function ComplaintsPage() {
   } = useComplaintFilters();
 
   const { data, isLoading, isFetching, refetch } = useGetComplaintsQuery({
-    page,
+    page: Math.max(0, page - 1),
     size,
     keyword: debouncedSearch || undefined,
     status: status || undefined,
@@ -76,7 +77,7 @@ export default function ComplaintsPage() {
   };
 
   const handleClose = async (id: string) => {
-    if (confirm("Xác nhận đóng hồ sơ khiếu nại này?")) {
+    if (await uiConfirm("Xác nhận đóng hồ sơ khiếu nại này?")) {
       try {
         await closeComplaint(id).unwrap();
         toast.success("Đã đóng hồ sơ khiếu nại");

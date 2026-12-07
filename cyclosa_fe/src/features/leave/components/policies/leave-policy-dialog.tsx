@@ -170,8 +170,21 @@ export function LeavePolicyDialog({
                     onValueChange={(val) => field.onChange(val)}
                     disabled={isEdit}
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Chọn loại nghỉ" />
+                    <SelectTrigger className="w-full">
+                      <span
+                        className={
+                          field.value
+                            ? "truncate text-left flex-1"
+                            : "truncate text-left flex-1 text-muted-foreground"
+                        }
+                      >
+                        {(() => {
+                          const selected = leaveTypes.find((t) => t.id === field.value);
+                          return selected
+                            ? `${selected.name} (${selected.code})`
+                            : "Chọn loại nghỉ";
+                        })()}
+                      </span>
                     </SelectTrigger>
                     <SelectContent>
                       {leaveTypes.map((t) => (
@@ -200,7 +213,7 @@ export function LeavePolicyDialog({
                     value={field.value || "ALL"}
                     onValueChange={(val) => field.onChange(val === "ALL" ? null : val)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full">
                       <SelectValue placeholder="Áp dụng tất cả" />
                     </SelectTrigger>
                     <SelectContent>

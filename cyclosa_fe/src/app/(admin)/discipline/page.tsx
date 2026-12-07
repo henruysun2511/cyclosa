@@ -17,6 +17,7 @@ import {
   type DisciplineCase,
 } from "@/features/reward";
 import { toast } from "sonner";
+import { uiConfirm } from "@/components/common/global-confirm-dialog";
 
 export default function DisciplinePage() {
   const router = useRouter();
@@ -38,7 +39,7 @@ export default function DisciplinePage() {
   } = useDisciplineFilters();
 
   const { data, isLoading, isFetching, refetch } = useGetDisciplineCasesQuery({
-    page,
+    page: Math.max(0, page - 1),
     size,
     keyword: debouncedSearch || undefined,
     status: status || undefined,
@@ -63,7 +64,7 @@ export default function DisciplinePage() {
 
   const handleSubmitDismissal = async (item: DisciplineCase) => {
     if (
-      confirm(
+      await uiConfirm(
         `Xác nhận chuyển hồ sơ của nhân viên ${item.employeeName} sang quy trình phê duyệt SA THẢI?`
       )
     ) {

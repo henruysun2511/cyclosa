@@ -13,22 +13,22 @@ export const SCENARIO_STATUS_CONFIG: Record<
   DRAFT: {
     label: "Bản nháp",
     variant: "secondary",
-    className: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    className: "bg-slate-600 text-white",
   },
   ANALYZING: {
     label: "Đang phân tích",
     variant: "outline",
-    className: "border-sky-500/30 text-sky-600 bg-sky-50/50 dark:bg-sky-950/30",
+    className: "border-transparent text-white bg-sky-600/50",
   },
   SUBMITTED: {
     label: "Chờ phê duyệt",
     variant: "outline",
-    className: "border-amber-500/30 text-amber-600 bg-amber-50/50 dark:bg-amber-950/30",
+    className: "border-transparent text-white bg-amber-600/50",
   },
   APPROVED: {
     label: "Đã phê duyệt",
     variant: "outline",
-    className: "border-emerald-500/30 text-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/30",
+    className: "border-transparent text-white bg-emerald-600/50",
   },
   REJECTED: {
     label: "Bị từ chối",
@@ -58,33 +58,33 @@ export const DEPT_SCENARIO_STATUS_CONFIG: Record<
 > = {
   UNCHANGED: {
     label: "Giữ nguyên",
-    badgeClass: "bg-slate-100 text-slate-700 border-slate-300",
+    badgeClass: "bg-slate-600 text-white border-transparent",
     nodeClass: "border-border/80 bg-card",
   },
   ADDED: {
     label: "Thành lập mới",
-    badgeClass: "bg-emerald-100 text-emerald-700 border-emerald-300",
-    nodeClass: "border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/20",
+    badgeClass: "bg-emerald-600 text-white border-transparent",
+    nodeClass: "border-transparent ring-2 ring-emerald-500/20 bg-emerald-600 text-white/20",
   },
   MODIFIED: {
     label: "Có điều chỉnh",
-    badgeClass: "bg-amber-100 text-amber-700 border-amber-300",
-    nodeClass: "border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/20",
+    badgeClass: "bg-amber-600 text-white border-transparent",
+    nodeClass: "border-transparent ring-2 ring-amber-500/20 bg-amber-600 text-white/20",
   },
   MERGED: {
     label: "Đã sáp nhập",
-    badgeClass: "bg-purple-100 text-purple-700 border-purple-300",
-    nodeClass: "border-purple-400 opacity-60 bg-purple-50/20",
+    badgeClass: "bg-purple-600 text-white border-transparent",
+    nodeClass: "border-transparent opacity-60 bg-purple-600 text-white/20",
   },
   SPLIT: {
     label: "Đã chia tách",
-    badgeClass: "bg-blue-100 text-blue-700 border-blue-300",
-    nodeClass: "border-blue-400 opacity-60 bg-blue-50/20",
+    badgeClass: "bg-blue-600 text-white border-transparent",
+    nodeClass: "border-transparent opacity-60 bg-blue-600 text-white/20",
   },
   DISSOLVED: {
     label: "Giải thể",
-    badgeClass: "bg-rose-100 text-rose-700 border-rose-300",
-    nodeClass: "border-rose-400 opacity-50 bg-rose-50/20 line-through",
+    badgeClass: "bg-rose-600 text-white border-transparent",
+    nodeClass: "border-transparent opacity-50 bg-rose-600 text-white/20 line-through",
   },
 };
 
@@ -105,16 +105,16 @@ export const CONFLICT_SEVERITY_CONFIG: Record<
   CRITICAL: {
     label: "Nghiêm trọng (Chặn đệ trình)",
     color: "text-rose-600",
-    badgeClass: "bg-rose-100 text-rose-700 border-rose-300",
+    badgeClass: "bg-rose-600 text-white border-transparent",
   },
   WARNING: {
     label: "Cảnh báo cần lưu ý",
     color: "text-amber-600",
-    badgeClass: "bg-amber-100 text-amber-700 border-amber-300",
+    badgeClass: "bg-amber-600 text-white border-transparent",
   },
   INFO: {
     label: "Thông tin tham khảo",
     color: "text-sky-600",
-    badgeClass: "bg-sky-100 text-sky-700 border-sky-300",
+    badgeClass: "bg-sky-600 text-white border-transparent",
   },
 };
