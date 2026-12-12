@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12",
+  "role_code": "QA_TEMP_A43E7335",
+  "steps": [
+    {
+      "action": "create",
+      "http": 201,
+      "success": true
+    },
+    {
+      "action": "list_and_verify_code_name",
+      "http": 200,
+      "success": true
+    },
+    {
+      "action": "update_name_description",
+      "http": 200,
+      "success": true
+    },
+    {
+      "action": "read_permissions",
+      "http": 200,
+      "permissions": []
+    },
+    {
+      "action": "cleanup_delete",
+      "http": 200,
+      "success": true
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "BUG-008",
+    "case": "Supplemental branch creation check",
+    "severity": "Medium",
+    "steps": "POST /api/v1/branches with new valid regionId/code/name and omitted attendanceRadiusMeters (documented default 100).",
+    "expected": "Create branch with default attendance radius 100.",
+    "actual": "HTTP 409, code 4009; backend PostgreSQL log reports null attendance_radius_meters violates NOT NULL. Sending radius=100 explicitly succeeds.",
+    "evidence": "test-evidence/remaining-results.json (fixture_create_http) and Docker log captured in session"
+  },
+  {
+    "id": "BUG-009",
+    "case": "TC-03-07-02-001",
+    "severity": "High",
+    "steps": "Create temporary region and active child branch. DELETE region. Compare active branch against parent deleted_at. Also delete an empty control region.",
+    "expected": "No active orphan branch after deletion; reject or safely process dependent records.",
+    "actual": "DELETE returns HTTP 200. One active branch remains linked to soft-deleted parent region. Empty control region deletes successfully. Test branch was cleaned after validation.",
+    "evidence": "test-evidence/remaining-results.json"
+  },
+  {
+    "id": "BUG-010",
+    "case": "TC-19-03-03-001",
+    "severity": "High",
+    "steps": "Create a test asset, assign to employee A, return, assign to employee B, return damaged. Capture asset_assignments count and checksum, then DELETE /api/v1/assets/{id}.",
+    "expected": "Asset deletion preserves integrity of prior assignment history.",
+    "actual": "DELETE returns 200; asset_assignments physical row count goes from 2 to 0. History endpoint returns 404. Only a temporary test asset was affected. Asset entity has CascadeType.ALL and orphanRemoval=true on assignments.",
+    "evidence": "test-evidence/remaining-results.json (TC-19-03-03-001, run_at 2026-12-12T22:55:59+07:00)"
+  },
+  {
+    "id": "BUG-011",
+    "case": "Supplemental employee creation after soft delete",
+    "severity": "High",
+    "steps": "Create an employee fixture using POST /employees, soft-delete the fixture during cleanup, then POST a new employee with a distinct personal email and tax identifier.",
+    "expected": "Generate a new unique employee code and create the second distinct employee.",
+    "actual": "Second create returns 409. PostgreSQL reports duplicate employee_code NV-2026-00013. generateNextEmployeeCode uses countByPrefix + 1, which can reuse the code of a soft-deleted row. To continue tests, only the prior archived QA fixture code was renamed to QA_<id>; application code was not changed.",
+    "evidence": "Docker log at 2026-12-12T15:59:18Z; test-evidence/check_employee_documents.py documents fixture workaround"
+  },
+  {
+    "id": "BUG-012",
+    "case": "TC-11-04-02-002",
+    "severity": "High",
+    "steps": "As PAYROLL_ACCOUNTANT in a fresh QA company, POST /payroll-periods with valid code/name/December dates/planned payment date/standard days. Omit optional timesheetPeriodId.",
+    "expected": "Create valid payroll period per case and DTO.",
+    "actual": "HTTP 409/code 4009; PostgreSQL rejects null timesheet_period_id. API DTO allows the field to be omitted. No period persisted.",
+    "evidence": "test-evidence/remaining-results.json; backend log 2026-12-12T16:16:35Z"
+  },
+  {
+    "id": "BUG-013",
+    "case": "Supplemental workflow request type compatibility",
+    "severity": "Medium",
+    "steps": "Create/activate a workflow definition for the API enum SALARY_ADJUSTMENT, then submit a matching synthetic request.",
+    "expected": "Persist a request of the supported enum type.",
+    "actual": "Definition succeeds; request POST fails HTTP 409. PostgreSQL workflow_requests_request_type_check excludes SALARY_ADJUSTMENT even though the API enum exposes it. Follow-up tests used a fresh RECRUITMENT_REQUEST workflow.",
+    "evidence": "test-evidence/check_workflow.py initial execution; backend log 2026-12-12T16:19:01Z"
+  },
+  {
+    "id": "BUG-014",
+    "case": "TC-09-05-02-001",
+    "severity": "High",
+    "steps": "Admin creates an isolated workflow request. A different authenticated QA account without workflow administration permissions calls detail by request ID and by reference.",
+    "expected": "Reject access outside authority.",
+    "actual": "Both endpoints return HTTP 200 and request detail.",
+    "evidence": "test-evidence/remaining-results.json"
+  },
+  {
+    "id": "BUG-015",
+    "case": "TC-09-02-01-004",
+    "severity": "Critical",
+    "steps": "Create a two-step request assigned to employee A. Authenticate a different QA account with no employee link and no workflow admin permission; POST approve for the current step.",
+    "expected": "Reject unauthorized approval.",
+    "actual": "HTTP 200; the approval advances the synthetic request to its next pending step. No real business document affected.",
+    "evidence": "test-evidence/remaining-results.json"
+  },
+  {
+    "id": "BUG-016",
+    "case": "TC-09-02-03-002",
+    "severity": "Low",
+    "steps": "Reject a pending workflow step with comment abcd, then retry with abcde.",
+    "expected": "Four characters returns REJECTION_REASON_REQUIRED (1907); five characters rejects request and skips remaining step.",
+    "actual": "Four characters blocked with generic validation code 4000. Five characters succeeds as REJECTED and one later step is SKIPPED.",
+    "evidence": "test-evidence/remaining-results.json"
+  },
+  {
+    "id": "BUG-017",
+    "case": "TC-09-02-04-002",
+    "severity": "High",
+    "steps": "Admin submits an isolated pending request. Another authenticated QA user without workflow management permissions posts cancel on that request.",
+    "expected": "Reject cancellation and preserve request status.",
+    "actual": "HTTP 200; cancelled_at changes from NULL to a timestamp. The synthetic request is cancelled by an unauthorized actor.",
+    "evidence": "test-evidence/remaining-results.json"
+  },
+  {
+    "id": "BUG-018",
+    "case": "TC-12-02-01-001",
+    "severity": "Specification clarification",
+    "steps": "Create KPI with unit %, criterion and requested weight=40, then read KPI back.",
+    "expected": "Workbook expects criterion, unit and weight to be retained on KPI configuration.",
+    "actual": "Name/unit persist; response has no weight field. CreateKpiRequest also exposes no weight field. Goal weights are supported and separately tested. BA must confirm whether this workbook case incorrectly assigns review-goal weight to the KPI catalog.",
+    "evidence": "test-evidence/remaining-results.json; CreateKpiRequest.java"
+  }
+]

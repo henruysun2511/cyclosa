@@ -1,0 +1,10 @@
+{
+  "http": 200,
+  "request": {
+    "action": "VIEW",
+    "dataScope": "OWN",
+    "documentTypeId": "60536bd9-d655-4014-b090-3572f4a18fe7"
+  },
+  "database_persisted_count": 1,
+  "cleanup": "temporary role deleted"
+}

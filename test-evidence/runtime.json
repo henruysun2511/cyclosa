@@ -1,0 +1,8 @@
+{
+  "backend": "Docker cyclosa-be",
+  "image": "sha256:3e38a74c0201d0fe9ac917caf79c74a33f87685f8ca2c86fd7180abe47708793",
+  "profile": "docker",
+  "previous_runtime": "host Java local profile",
+  "frontend": "host port 3000",
+  "AI": "host port 8000; backend compose currently references cyclosa-ai DNS, verify before AI integration tests"
+}

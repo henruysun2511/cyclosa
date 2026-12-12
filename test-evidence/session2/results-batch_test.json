@@ -1,0 +1,50 @@
+[
+  {
+    "tc": "TC-01-01-01-001",
+    "status": "BLOCKED",
+    "steps": [
+      {
+        "action": "exception",
+        "error": "requests.sessions.Session.get() got multiple values for keyword argument 'timeout'"
+      }
+    ],
+    "run_at": "2026-12-12T23:57:17.469152+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "action": "get_me",
+        "http": 200
+      }
+    ],
+    "run_at": "2026-12-12T23:57:47.523851+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "action": "get_me",
+        "http": 200
+      }
+    ],
+    "run_at": "2026-12-12T23:58:10.815160+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "action": "get_me",
+        "http": 200
+      }
+    ],
+    "run_at": "2026-12-12T23:58:22.374766+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  }
+]

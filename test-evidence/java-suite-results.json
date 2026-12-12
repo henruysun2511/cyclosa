@@ -1,0 +1,478 @@
+[
+  {
+    "class": "com.cyclosa.attendance.AttendanceCalculationServiceTest",
+    "test": "computeDayRecord_WeekendWithoutShift",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.AttendanceCalculationServiceTest",
+    "test": "computeDayRecord_Absent",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.AttendanceCalculationServiceTest",
+    "test": "computeDayRecord_OnTime",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.AttendanceCalculationServiceTest",
+    "test": "computeDayRecord_Late",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.AttendanceCalculationServiceTest",
+    "test": "computeDayRecord_MissingCheckOut",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.ShiftServiceTest",
+    "test": "createShift_CodeDuplicated_ThrowsException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.ShiftServiceTest",
+    "test": "deleteShift_Assigned_ThrowsException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.ShiftServiceTest",
+    "test": "createShift_Success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.attendance.ShiftServiceTest",
+    "test": "activateShift_Success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.audit.AuditLogServiceTest",
+    "test": "testRecordLogSuccess",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.audit.AuditLogServiceTest",
+    "test": "testGetEntityAuditTrail",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.audit.AuditLogServiceTest",
+    "test": "testExportLogs",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.audit.AuditLogServiceTest",
+    "test": "testGetActionDefinitions",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.audit.AuditMaskingUtilsTest",
+    "test": "testMaskPartialKeys",
+    "status": "FAIL",
+    "issue_type": "java.lang.AssertionError",
+    "message": "\nExpecting actual:\n  \"{\"citizenId\":\"079******678\",\"bankAccountNumber\":\"190********345\"}\"\nto contain:\n  \"0790******678\" "
+  },
+  {
+    "class": "com.cyclosa.audit.AuditMaskingUtilsTest",
+    "test": "testMaskSensitiveFullKeys",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.audit.JsonDiffUtilsTest",
+    "test": "testComputeDiff",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "refreshToken_whenValid_shouldReturnNewAccessToken",
+    "status": "ERROR",
+    "issue_type": "java.lang.NullPointerException",
+    "message": "Cannot invoke \"com.cyclosa.authorization.service.UserRoleService.getUserRoleCodes(java.util.UUID)\" because \"this.userRoleService\" is null"
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "changePassword_whenNewPasswordSameAsOld_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "changePassword_whenValidCredentials_shouldUpdatePasswordAndInvalidateSession",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "login_whenLocked_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "resetPassword_whenPasswordsMismatch_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "login_whenValidCredentials_shouldReturnTokens",
+    "status": "ERROR",
+    "issue_type": "java.lang.NullPointerException",
+    "message": "Cannot invoke \"com.cyclosa.authorization.service.UserRoleService.getUserRoleCodes(java.util.UUID)\" because \"this.userRoleService\" is null"
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "resetPassword_whenOtpInvalid_shouldIncrementAttemptsAndThrow",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "logout_whenBearerTokenProvided_shouldBlacklistAndRemoveSession",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "activateAccount_whenTokenValid_shouldActivateAndLogin",
+    "status": "ERROR",
+    "issue_type": "java.lang.NullPointerException",
+    "message": "Cannot invoke \"com.cyclosa.authorization.service.UserRoleService.getUserRoleCodes(java.util.UUID)\" because \"this.userRoleService\" is null"
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "changePassword_whenCurrentPasswordWrong_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "login_whenPendingActivation_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "resetPassword_whenOtpExpired_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "forgotPassword_whenUserActive_shouldSaveOtpAndSendEmail",
+    "status": "FAIL",
+    "issue_type": "Wanted but not invoked",
+    "message": "\nWanted but not invoked:\nredisTokenService.savePasswordResetOtp(\n    \"active@cyclosa.com\",\n    <any string>,\n    PT15M\n);\n-> at com.cyclosa.auth.AuthServiceTest.forgotPassword_whenUserActive_shouldSaveOtpAndSendEmail(AuthServiceTest.java:244)\nActually, there were zero interactions with this mock.\n"
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "resetPassword_whenValidOtp_shouldUpdatePassword",
+    "status": "ERROR",
+    "issue_type": "com.cyclosa.common.exception.AppException",
+    "message": "Không tìm thấy người dùng"
+  },
+  {
+    "class": "com.cyclosa.auth.AuthServiceTest",
+    "test": "forgotPassword_whenUserNotFound_shouldNotSendOtp",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.UserServiceTest",
+    "test": "getUsers_shouldReturnPagedData",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.UserServiceTest",
+    "test": "createUser_whenEmailExists_shouldThrowException",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.UserServiceTest",
+    "test": "lockUser_shouldUpdateStatusAndRemoveSession",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.auth.UserServiceTest",
+    "test": "createUser_whenEmailNotExists_shouldSaveAndSendMail",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "createRole_Success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "deleteRole_Success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "updateRole_Success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "deleteRole_ThrowsException_WhenRoleInUse",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "updateRole_Success_WhenSystemRole",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "createRole_ThrowsException_WhenCodeExists",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.RoleServiceTest",
+    "test": "assignPermissions_Success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.UserRoleServiceTest",
+    "test": "assignRoleToUser_ThrowsConflict_WhenAlreadyAssigned",
+    "status": "FAIL",
+    "issue_type": "java.lang.AssertionError",
+    "message": "\nExpecting actual throwable to be an instance of:\n  com.cyclosa.common.exception.AppException\nbut was:\n  java.lang.NullPointerException: Cannot invoke \"com.cyclosa.auth.service.UserService.findUserEntityById(java.util.UUID)\" because \"this.userService\" is null\n at com.cyclosa.authorization.service.UserRoleService.assignRoleToUser(UserRoleService.java:63)\n at com.cyclosa.authorization.UserRoleServiceTest.lambda$assignRoleToUser_ThrowsConflict_WhenAlreadyAssigned$0(UserRoleServiceTest.java:115)\n at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)\n ...(85 remaining line"
+  },
+  {
+    "class": "com.cyclosa.authorization.UserRoleServiceTest",
+    "test": "calculateEffectivePermissions_ResolvesMaxDataScope",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.authorization.UserRoleServiceTest",
+    "test": "assignRoleToUser_Success",
+    "status": "ERROR",
+    "issue_type": "java.lang.NullPointerException",
+    "message": "Cannot invoke \"com.cyclosa.auth.service.UserService.findUserEntityById(java.util.UUID)\" because \"this.userService\" is null"
+  },
+  {
+    "class": "com.cyclosa.document.DigitalRecordsMigrationRunnerTest",
+    "test": "executeMigrationAndSeed",
+    "status": "ERROR",
+    "issue_type": "java.lang.IllegalStateException",
+    "message": "Failed to load ApplicationContext for [WebMergedContextConfiguration@497a10bd testClass = com.cyclosa.document.DigitalRecordsMigrationRunnerTest, locations = [], classes = [com.cyclosa.CyclosaApplication], contextInitializerClasses = [], activeProfiles = [\"local\"], propertySourceDescriptors = [], propertySourceProperties = [\"org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true\"], contextCustomizers = [org.springframework.boot.test.context.PropertyMappingContextCustomizer@0, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@68e47e7, org.springfr"
+  },
+  {
+    "class": "com.cyclosa.MasterSystemDataSeederTest",
+    "test": "",
+    "status": "ERROR",
+    "issue_type": "java.lang.IllegalStateException",
+    "message": "Unable to find a @SpringBootConfiguration by searching packages upwards from the test. You can use @ContextConfiguration, @SpringBootTest(classes=...) or other Spring Test supported mechanisms to explicitly declare the configuration classes to load. Classes annotated with @TestConfiguration are not considered."
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "getMyNotifications_success",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/notification/dto/response/NotificationResponse$NotificationResponseBuilder"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "markAsRead_success",
+    "status": "ERROR",
+    "issue_type": "org.mockito.exceptions.misusing.UnfinishedStubbingException",
+    "message": "\nUnfinished stubbing detected here:\n-> at com.cyclosa.notification.NotificationServiceTest.getMyNotifications_success(NotificationServiceTest.java:99)\n\nE.g. thenReturn() may be missing.\nExamples of correct stubbing:\n    when(mock.isOk()).thenReturn(true);\n    when(mock.isOk()).thenThrow(exception);\n    doThrow(exception).when(mock).someVoidMethod();\nHints:\n 1. missing thenReturn()\n 2. you are trying to stub a final method, which is not supported\n 3. you are stubbing the behaviour of another mock inside before 'thenReturn' instruction is completed, possibly on another thread\n"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "markAllAsRead_success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "deleteNotification_success",
+    "status": "PASS",
+    "issue_type": null,
+    "message": ""
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "getUnreadCount_success",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/notification/dto/response/UnreadCountResponse$UnreadCountResponseBuilder"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "broadcast_emptyTarget",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/notification/dto/request/BroadcastNotificationRequest$BroadcastNotificationRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "markAsRead_notFound",
+    "status": "FAIL",
+    "issue_type": "org.opentest4j.AssertionFailedError",
+    "message": "Unexpected exception type thrown, expected: <com.cyclosa.common.exception.AppException> but was: <java.lang.NoClassDefFoundError>"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "sendInternalNotification_success",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/notification/dto/request/InternalNotificationRequest$InternalNotificationRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "deleteNotification_notFound",
+    "status": "FAIL",
+    "issue_type": "org.opentest4j.AssertionFailedError",
+    "message": "Unexpected exception type thrown, expected: <com.cyclosa.common.exception.AppException> but was: <java.lang.NoClassDefFoundError>"
+  },
+  {
+    "class": "com.cyclosa.notification.NotificationServiceTest",
+    "test": "broadcast_success",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/notification/dto/request/BroadcastNotificationRequest$BroadcastNotificationRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.product.ProductServiceTest",
+    "test": "getProductById_whenFound_shouldReturnDetail",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/product/dto/request/CreateProductRequest$CreateProductRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.product.ProductServiceTest",
+    "test": "createProduct_whenDuplicateSku_shouldThrowException",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/product/dto/request/CreateProductRequest$CreateProductRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.product.ProductServiceTest",
+    "test": "deleteProduct_shouldSoftDelete",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/product/dto/request/CreateProductRequest$CreateProductRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.product.ProductServiceTest",
+    "test": "createProduct_shouldSaveAndReturn",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/product/dto/request/CreateProductRequest$CreateProductRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.product.ProductServiceTest",
+    "test": "getProducts_shouldReturnPagedData",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/product/dto/request/CreateProductRequest$CreateProductRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.product.ProductServiceTest",
+    "test": "getProductById_whenNotFound_shouldThrowException",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/product/dto/request/CreateProductRequest$CreateProductRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.workflow.WorkflowServiceTest",
+    "test": "rejectStep_requiresComment",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/workflow/dto/request/RejectStepRequest$RejectStepRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.workflow.WorkflowServiceTest",
+    "test": "submit_withSteps_success",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/workflow/dto/request/SubmitWorkflowRequest$SubmitWorkflowRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.workflow.WorkflowServiceTest",
+    "test": "submit_autoApprove_whenNoDefinition",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/workflow/dto/request/SubmitWorkflowRequest$SubmitWorkflowRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.workflow.WorkflowServiceTest",
+    "test": "approveStep_advancesNextStep",
+    "status": "ERROR",
+    "issue_type": "java.lang.NoClassDefFoundError",
+    "message": "com/cyclosa/workflow/dto/request/ApproveStepRequest$ApproveStepRequestBuilder"
+  },
+  {
+    "class": "com.cyclosa.workplace.WorkplaceMigrationRunnerTest",
+    "test": "",
+    "status": "ERROR",
+    "issue_type": "java.lang.IllegalStateException",
+    "message": "Unable to find a @SpringBootConfiguration by searching packages upwards from the test. You can use @ContextConfiguration, @SpringBootTest(classes=...) or other Spring Test supported mechanisms to explicitly declare the configuration classes to load. Classes annotated with @TestConfiguration are not considered."
+  }
+]

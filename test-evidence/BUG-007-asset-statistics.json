@@ -1,0 +1,20 @@
+{
+  "method": "GET",
+  "endpoint": "/api/v1/assets/statistics",
+  "http_status": 200,
+  "response": {
+    "totalAssets": 0,
+    "assignedAssets": 0,
+    "availableAssets": 0,
+    "maintenanceAssets": 0,
+    "totalValue": 0
+  },
+  "database_expected": {
+    "totalAssets": 4,
+    "assignedAssets": 4,
+    "availableAssets": 0,
+    "maintenanceAssets": 0,
+    "totalValue": 0
+  },
+  "company_id": "00000000-0000-0000-0000-000000000001"
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "tc": "TC-01-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "action": "list_employees",
+        "total": 23
+      }
+    ],
+    "run_at": "2026-12-12T23:55:08.161217+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-005",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "code": 200
+      }
+    ],
+    "run_at": "2026-12-12T23:55:08.636474+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-006",
+    "status": "FAIL",
+    "steps": [
+      {
+        "http": 400,
+        "code": 4000,
+        "msg": "Dữ liệu đầu vào không hợp lệ"
+      }
+    ],
+    "run_at": "2026-12-12T23:55:08.662129+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "action": "list_employees",
+        "total": 23
+      }
+    ],
+    "run_at": "2026-12-12T23:56:21.294019+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-005",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "code": 200
+      }
+    ],
+    "run_at": "2026-12-12T23:56:21.781940+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-006",
+    "status": "FAIL",
+    "steps": [
+      {
+        "http": 401,
+        "code": 1003
+      }
+    ],
+    "run_at": "2026-12-12T23:56:22.168738+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-01-01-01-004",
+    "status": "FAIL",
+    "steps": [
+      {
+        "http": 400
+      }
+    ],
+    "run_at": "2026-12-12T23:56:22.190937+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  },
+  {
+    "tc": "TC-02-02-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200
+      }
+    ],
+    "run_at": "2026-12-12T23:56:22.230224+07:00",
+    "runtime": "Docker cyclosa-be profile=docker; PostgreSQL/Redis containers"
+  }
+]

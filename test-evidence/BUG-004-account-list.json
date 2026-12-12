@@ -1,0 +1,42 @@
+{
+  "method": "GET",
+  "path": "/api/v1/users",
+  "results": [
+    {
+      "user": "codex_qa_1212",
+      "roles": [
+        "SUPER_ADMIN"
+      ],
+      "status": 200,
+      "count_returned": 13,
+      "total": null,
+      "fields": [
+        "avatarUrl",
+        "createdAt",
+        "email",
+        "id",
+        "lastLoginAt",
+        "status",
+        "username"
+      ]
+    },
+    {
+      "user": "codex_qa_norole_1212",
+      "roles": [
+        "EMPLOYEE"
+      ],
+      "status": 200,
+      "count_returned": 13,
+      "total": null,
+      "fields": [
+        "avatarUrl",
+        "createdAt",
+        "email",
+        "id",
+        "lastLoginAt",
+        "status",
+        "username"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1896 @@
+[
+  {
+    "tc": "TC-03-07-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "action": "create",
+        "http": 201,
+        "code": 201
+      },
+      {
+        "action": "update",
+        "http": 200
+      },
+      {
+        "action": "readback",
+        "http": 200,
+        "name": "QA updated",
+        "code": "QA_C9FDCC57C4"
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-07-01-001",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "http": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-08-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "action": "create",
+        "http": 201,
+        "code": 201
+      },
+      {
+        "action": "update",
+        "http": 200
+      },
+      {
+        "action": "readback",
+        "http": 200,
+        "name": "QA updated",
+        "code": "QA_BEA99C692B"
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-08-01-001",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "http": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-28-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "bytes": 1662227,
+        "sha256": "489e3ba26365cd18def1e031ce2bd74cc4f30befdb8a750845e4607ed337e361",
+        "path": "test-evidence\\cyclosa-test-backup.sql",
+        "pg_dump_exit": 0
+      }
+    ]
+  },
+  {
+    "tc": "TC-28-01-02-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "restored_database": "qa_restore_c61c6db87556",
+        "tables": 156,
+        "mismatches": [
+          {
+            "table": "users",
+            "source": "13|7e753ad324bbb67bda290807b36dc9b5",
+            "restored": "13|78041622eec41c7d7959eb5dd81210b7",
+            "match": false
+          }
+        ],
+        "evidence": "test-evidence/backup-restore-comparison.json"
+      },
+      {
+        "interpretation": "155/156 tables match; users source changed due to resetting QA fixture password/status during comparison. Restore execution succeeded; cannot attribute mismatch to product defect."
+      }
+    ]
+  },
+  {
+    "tc": "TC-10-01-01-002",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "reason": "Backend stopped serving 8080 during login; no shift requests executed."
+      }
+    ]
+  },
+  {
+    "tc": "TC-10-01-01-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "input": "same code in lowercase",
+        "http": 409,
+        "code": 1802,
+        "message": "Mã ca làm việc đã tồn tại trong doanh nghiệp"
+      }
+    ]
+  },
+  {
+    "tc": "TC-10-01-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "input": {
+          "breakMinutes": -1
+        },
+        "http": 400,
+        "api_code": 4000
+      },
+      {
+        "input": {
+          "workCredit": 0
+        },
+        "http": 400,
+        "api_code": 4000
+      },
+      {
+        "input": {
+          "lateGraceMinutes": -1
+        },
+        "http": 400,
+        "api_code": 4000
+      },
+      {
+        "input": "valid overnight",
+        "http": 201,
+        "api_code": 201
+      }
+    ]
+  },
+  {
+    "tc": "TC-10-01-01-002",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "id": "6c75df3f-4194-4fdb-ac9f-e50a9cbe59de",
+        "http": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-04-01-002",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "region_delete": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-04-01-002",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "fixture_create_http": 409,
+        "code": 4009,
+        "message": "Dữ liệu đã tồn tại"
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-04-01-002",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "region_delete": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-04-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 409,
+        "code": 1406,
+        "message": "Mã chi nhánh đã tồn tại trong khu vực",
+        "matching_rows": "1"
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-05-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "update_http": 200,
+        "read_http": 200,
+        "latitude": 21.0285,
+        "longitude": 105.8542,
+        "radius": 100,
+        "branch_matches": true
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-05-01-001",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "branch_delete": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-04-01-002",
+    "status": "CLEANUP",
+    "steps": [
+      {
+        "region_delete": 200
+      }
+    ]
+  },
+  {
+    "tc": "TC-20-02-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "before": {
+          "unreadCount": 2
+        },
+        "after": {
+          "unreadCount": 1
+        },
+        "read_http": 200,
+        "second_still_unread": "t"
+      }
+    ]
+  },
+  {
+    "tc": "TC-20-02-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "unread_after": {
+          "unreadCount": 0
+        }
+      }
+    ]
+  },
+  {
+    "tc": "TC-20-02-03-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "method": "POST",
+        "http": 404,
+        "code": 2001
+      },
+      {
+        "method": "DELETE",
+        "http": 404,
+        "code": 2001
+      },
+      {
+        "target_unchanged": "1"
+      }
+    ]
+  },
+  {
+    "tc": "TC-20-02-03-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "remaining_active_rows": "0"
+      }
+    ]
+  },
+  {
+    "tc": "TC-20-03-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 403,
+        "code": 4003
+      }
+    ]
+  },
+  {
+    "tc": "TC-28-01-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "bytes": 1691064,
+        "sha256": "5482100da9d57a10998097bb9a00ae6c484f5fa547a659cbe52bb14f91294323",
+        "path": "test-evidence\\cyclosa-test-backup.sql",
+        "pg_dump_exit": 0
+      }
+    ]
+  },
+  {
+    "tc": "TC-28-01-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "restored_database": "qa_restore_b8d26b2c3b89",
+        "tables": 156,
+        "mismatches": [],
+        "evidence": "test-evidence/backup-restore-comparison.json"
+      }
+    ]
+  },
+  {
+    "tc": "TC-22-02-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "days": 180,
+        "http": 200,
+        "code": 200,
+        "message": "Tra cứu nhật ký kiểm toán thành công"
+      },
+      {
+        "days": 181,
+        "http": 400,
+        "code": 21004,
+        "message": "Khoảng thời gian tra cứu không hợp lệ hoặc vượt quá 180 ngày"
+      }
+    ]
+  },
+  {
+    "tc": "TC-23-07-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "targetId": "00000000-0000-0000-0000-000000000405",
+        "expectedId": "00000000-0000-0000-0000-000000000405",
+        "targetType": "SEAT"
+      }
+    ]
+  },
+  {
+    "tc": "TC-23-07-02-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 19028,
+        "message": "Mã QR không hợp lệ hoặc đã hết hạn"
+      }
+    ]
+  },
+  {
+    "tc": "TC-22-03-02-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "view_http": 403,
+        "export_http": 403,
+        "export_content_type": "application/json",
+        "export_code": 4003
+      }
+    ]
+  },
+  {
+    "tc": "TC-02-01-04-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 3003,
+        "message": "Không được phép chỉnh sửa mã hoặc xóa vai trò mặc định của hệ thống",
+        "remaining_rows": "1",
+        "fixture": "temporary system-flagged role; no built-in role modified"
+      }
+    ]
+  },
+  {
+    "tc": "TC-22-03-02-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "view_http": 403,
+        "export_http": 403,
+        "export_content_type": "application/json",
+        "export_code": 4003
+      }
+    ]
+  },
+  {
+    "tc": "TC-02-01-04-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 3003,
+        "message": "Không được phép chỉnh sửa mã hoặc xóa vai trò mặc định của hệ thống",
+        "remaining_rows": "1",
+        "fixture": "temporary system-flagged role; no built-in role modified"
+      }
+    ]
+  },
+  {
+    "tc": "TC-01-03-01-004",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1016,
+        "message": "Mật khẩu mới không được trùng với mật khẩu hiện tại",
+        "password_unchanged": true,
+        "otp_obtained_from": "Redis fixture after forgot-password request; email delivery not verified"
+      }
+    ]
+  },
+  {
+    "tc": "TC-01-03-01-003",
+    "status": "FAIL",
+    "steps": [
+      {
+        "attempt": 1,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 2,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 3,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 4,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 5,
+        "http": 429,
+        "code": 1014,
+        "message": "Bạn đã nhập sai OTP quá 5 lần. Vui lòng yêu cầu mã OTP mới"
+      },
+      {
+        "attempt": "correct after five failures",
+        "http": 429,
+        "code": 1014,
+        "message": "Bạn đã nhập sai OTP quá 5 lần. Vui lòng yêu cầu mã OTP mới"
+      },
+      {
+        "password_unchanged": true
+      }
+    ]
+  },
+  {
+    "tc": "TC-01-03-01-004",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1016,
+        "message": "Mật khẩu mới không được trùng với mật khẩu hiện tại",
+        "password_unchanged": true,
+        "otp_obtained_from": "Redis fixture after forgot-password request; email delivery not verified"
+      }
+    ]
+  },
+  {
+    "tc": "TC-01-03-01-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "attempt": 1,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 2,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 3,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 4,
+        "http": 400,
+        "code": 1012,
+        "message": "Mã OTP không chính xác"
+      },
+      {
+        "attempt": 5,
+        "http": 429,
+        "code": 1014,
+        "message": "Bạn đã nhập sai OTP quá 5 lần. Vui lòng yêu cầu mã OTP mới"
+      },
+      {
+        "attempt": "correct after five failures",
+        "http": 429,
+        "code": 1014,
+        "message": "Bạn đã nhập sai OTP quá 5 lần. Vui lòng yêu cầu mã OTP mới"
+      },
+      {
+        "password_unchanged": true
+      }
+    ]
+  },
+  {
+    "tc": "TC-22-03-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "view_http": 200,
+        "export_http": 403,
+        "export_content_type": "application/json",
+        "export_code": 4003
+      }
+    ]
+  },
+  {
+    "tc": "TC-02-01-04-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 3003,
+        "message": "Không được phép chỉnh sửa mã hoặc xóa vai trò mặc định của hệ thống",
+        "remaining_rows": "1",
+        "fixture": "temporary system-flagged role; no built-in role modified"
+      }
+    ]
+  },
+  {
+    "tc": "TC-02-05-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "effective_permissions": {
+          "audit.view": "COMPANY",
+          "org.view": "COMPANY"
+        },
+        "endpoint_statuses": {
+          "audit-logs": 200,
+          "regions/all?companyId=00000000-0000-0000-0000-000000000001": 200,
+          "roles": 403
+        }
+      }
+    ]
+  },
+  {
+    "tc": "TC-02-05-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "before": {
+          "audit.view": "COMPANY",
+          "org.view": "COMPANY"
+        },
+        "after_revoke_company_role": {
+          "audit.view": "OWN"
+        }
+      }
+    ]
+  },
+  {
+    "tc": "TC-02-04-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "relogin": true,
+        "endpoint": "audit-logs",
+        "http": 403,
+        "effective_after_revoke": {}
+      }
+    ]
+  },
+  {
+    "tc": "TC-01-05-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "totalRequested": 3,
+        "totalCreated": 2,
+        "totalSkipped": 1,
+        "error_count": 1,
+        "new_user_states": "PENDING_ACTIVATION|2",
+        "existing_email_count_before": "1",
+        "existing_email_count_after": "1",
+        "email_delivery_verified": false
+      }
+    ]
+  },
+  {
+    "tc": "TC-03-07-02-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "has_child": true,
+        "http": 200,
+        "code": 200
+      },
+      {
+        "has_child": false,
+        "http": 200,
+        "code": 200
+      },
+      {
+        "active_child_with_deleted_parent": "1",
+        "empty_region_remaining": "0"
+      }
+    ]
+  },
+  {
+    "tc": "TC-21-05-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "document_status_chunk_length_count": "ACTIVE|21|1",
+        "input_lengths": [
+          20,
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-19-06-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "company_header": "00000000-0000-0000-0000-000000000001",
+        "http": 200,
+        "expected_sql": {
+          "totalAssets": 4.0,
+          "assignedAssets": 4.0,
+          "availableAssets": 0.0,
+          "maintenanceAssets": 0.0,
+          "totalValue": 0.0
+        },
+        "actual_api": {
+          "totalAssets": 4,
+          "assignedAssets": 4,
+          "availableAssets": 0,
+          "maintenanceAssets": 0,
+          "totalValue": 0
+        },
+        "resolution": "Prior BUG-007 withdrawn: required company header was missing from test harness."
+      }
+    ]
+  },
+  {
+    "tc": "TC-19-05-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "create_http": 201,
+        "update_http": 200,
+        "read_name": "QA category updated"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.222458+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-03-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "status": "AVAILABLE",
+        "asset_code_matches": true
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.337545+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-03-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "update_http": 200,
+        "name": "QA asset updated"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.435040+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-01-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "API_http": 200,
+        "status": "ASSIGNED",
+        "recipient_matches": true,
+        "note": "API performed; UI steps pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.560148+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-01-002",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "http": 409,
+        "code": 4607,
+        "recipient_unchanged": true,
+        "note": "API checked; UI pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.665153+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-02-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "return_http": 200,
+        "after": "AVAILABLE",
+        "note": "API performed; UI steps pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.777277+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-01-003",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "http": 200,
+        "new_recipient": true,
+        "history_count": 2,
+        "note": "API performed; UI steps pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.922262+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-04-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "history_count": 2,
+        "distinct_recipients": 2,
+        "closed_assignments": 1,
+        "current_matches_second": true
+      }
+    ],
+    "run_at": "2026-12-12T22:55:33.939183+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-02-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "return_http": 200,
+        "status": "DAMAGED",
+        "damaged_return_history_count": 1
+      }
+    ],
+    "run_at": "2026-12-12T22:55:34.027330+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-05-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "delete_http": 400,
+        "active_assets_with_deleted_category": "0"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:34.308349+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-05-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "create_http": 201,
+        "update_http": 200,
+        "read_name": "QA category updated"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:57.525328+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-03-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "status": "AVAILABLE",
+        "asset_code_matches": true
+      }
+    ],
+    "run_at": "2026-12-12T22:55:57.574736+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-03-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "update_http": 200,
+        "name": "QA asset updated"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:57.640538+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-01-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "API_http": 200,
+        "status": "ASSIGNED",
+        "recipient_matches": true,
+        "note": "API performed; UI steps pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:57.823323+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-01-002",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "http": 409,
+        "code": 4607,
+        "recipient_unchanged": true,
+        "note": "API checked; UI pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:57.891568+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-02-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "return_http": 200,
+        "after": "AVAILABLE",
+        "note": "API performed; UI steps pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:57.978309+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-01-003",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "http": 200,
+        "new_recipient": true,
+        "history_count": 2,
+        "note": "API performed; UI steps pending"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:58.109598+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-04-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "history_count": 2,
+        "distinct_recipients": 2,
+        "closed_assignments": 1,
+        "current_matches_second": true
+      }
+    ],
+    "run_at": "2026-12-12T22:55:58.135203+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-01-02-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "return_http": 200,
+        "status": "DAMAGED",
+        "damaged_return_history_count": 1
+      }
+    ],
+    "run_at": "2026-12-12T22:55:58.205454+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-05-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "delete_http": 400,
+        "active_assets_with_deleted_category": "0"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:58.399343+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-19-03-03-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "delete_http": 200,
+        "history_api_http_after_soft_delete": 404,
+        "history_row_count_and_hash_before": "2|b45b758d8e4cbc1128f358b509474aca",
+        "history_row_count_and_hash_after": "0|d41d8cd98f00b204e9800998ecf8427e"
+      }
+    ],
+    "run_at": "2026-12-12T22:55:59.016003+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-01-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 409,
+        "code": 1504,
+        "message": "Mã số thuế cá nhân hoặc mã số BHXH đã bị trùng lặp",
+        "tax_key_count": "1"
+      }
+    ],
+    "run_at": "2026-12-12T22:58:18.528269+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-05-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "put_http": 200,
+        "get_http": 200,
+        "fields_match": true
+      }
+    ],
+    "run_at": "2026-12-12T22:58:18.611541+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-05-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "create_http": 201,
+        "update_http": 200,
+        "readback_matches": true,
+        "delete_http": 200,
+        "absent_after_delete": true
+      }
+    ],
+    "run_at": "2026-12-12T22:58:18.775750+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-04-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1515,
+        "message": "Ngày kết thúc giảm trừ thuế phải lớn hơn hoặc bằng ngày bắt đầu giảm trừ",
+        "saved_dependents": "0"
+      }
+    ],
+    "run_at": "2026-12-12T22:58:18.986737+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-03-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1507,
+        "message": "Ngày có hiệu lực của công tác mới phải lớn hơn ngày phân công gần nhất",
+        "rows_before": "1",
+        "rows_after": "1"
+      }
+    ],
+    "run_at": "2026-12-12T22:58:19.522422+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-01-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 409,
+        "code": 1504,
+        "message": "Mã số thuế cá nhân hoặc mã số BHXH đã bị trùng lặp",
+        "tax_key_count": "1"
+      }
+    ],
+    "run_at": "2026-12-12T23:00:54.786732+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-05-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "put_http": 200,
+        "get_http": 200,
+        "fields_match": true
+      }
+    ],
+    "run_at": "2026-12-12T23:00:54.855903+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-05-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "create_http": 201,
+        "update_http": 200,
+        "readback_matches": true,
+        "delete_http": 200,
+        "absent_after_delete": true
+      }
+    ],
+    "run_at": "2026-12-12T23:00:55.025923+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-04-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1515,
+        "message": "Ngày kết thúc giảm trừ thuế phải lớn hơn hoặc bằng ngày bắt đầu giảm trừ",
+        "saved_dependents": "0"
+      }
+    ],
+    "run_at": "2026-12-12T23:00:55.320533+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-03-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1507,
+        "message": "Ngày có hiệu lực của công tác mới phải lớn hơn ngày phân công gần nhất",
+        "rows_before": "1",
+        "rows_after": "1"
+      }
+    ],
+    "run_at": "2026-12-12T23:00:56.194337+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-04-06-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "login_before": 200,
+        "terminate_http": 200,
+        "login_after": 423,
+        "user_status": "LOCKED",
+        "retry_http": 400,
+        "retry_code": 1511,
+        "retry_message": "Nhân viên đã ở trạng thái thôi việc, không thể thay đổi dữ liệu công tác",
+        "history_has_terminated": true
+      }
+    ],
+    "run_at": "2026-12-12T23:00:57.573668+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-20-03-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 200,
+        "expected_active_count": 10,
+        "reported_count": 10,
+        "stored_count": 10,
+        "recipient_set_matches": true
+      }
+    ],
+    "run_at": "2026-12-12T23:01:33.438159+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-01-02-03-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "harness_error": "Page.expect_response: Timeout 30000ms exceeded while waiting for event \"response\"",
+        "note": "UI workflow not completed; no product failure inferred from locator/navigation timeout"
+      }
+    ],
+    "run_at": "2026-12-12T23:02:48.381437+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-01-02-03-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "harness_error": "Page.wait_for_url: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/login\" until \"domcontentloaded\"\n  navigated to \"http://localhost:3000/login?returnUrl=%2Fdashboard%2Foverview\"\n============================================================",
+        "page_url": "http://localhost:3000/login?returnUrl=%2Fdashboard%2Foverview",
+        "page_text_tail": "n lý ứng viên, Pipeline, phỏng vấn và Offer trên một quy trình.\n\nChấm công & tiền lương\n\nTheo dõi chấm công, nghỉ phép và quản lý kỳ lương tập trung.\n\nKhông gian số\n\nSơ đồ chỗ ngồi, đặt bàn, phòng họp và quản lý không gian làm việc.\n\nTrợ lý AI\n\nHỏi đáp dữ liệu nhân sự, chính sách và hỗ trợ khai thác báo cáo.\n\n© 2026 CYCLOSA HRM\nPhiên bản Enterprise 1.0\nChào mừng trở lại\n\nĐăng nhập vào hệ thống quản trị CYCLOSA HRM bằng tên đăng nhập hoặc email của bạn.\n\nTên đăng nhập hoặc Email\nMật khẩu\nQuên mật khẩu?\nGhi nhớ tài khoản trên thiết bị này\nĐăng nhập hệ thống\nBảo mật 2 lớp & Xác thực phiên tự động",
+        "note": "UI workflow not completed; no product failure inferred from locator/navigation timeout"
+      }
+    ],
+    "run_at": "2026-12-12T23:04:16.014103+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-01-02-03-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "UI_return_url": "http://localhost:3000/login?returnUrl=%2Fdashboard%2Foverview",
+        "old_access_http": 401,
+        "old_refresh_http": 401,
+        "screenshot": "test-evidence/logout-return-login.png"
+      }
+    ],
+    "run_at": "2026-12-12T23:05:04.906679+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-08-06-01-002",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1710,
+        "message": "Nghỉ nửa ngày (sáng/chiều) chỉ áp dụng khi ngày bắt đầu và kết thúc trùng nhau",
+        "operation": "preview only; no leave request created"
+      }
+    ],
+    "run_at": "2026-12-12T23:16:34.276150+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-08-06-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 1710,
+        "message": "Nghỉ nửa ngày (sáng/chiều) chỉ áp dụng khi ngày bắt đầu và kết thúc trùng nhau",
+        "operation": "preview only; no leave request created"
+      }
+    ],
+    "run_at": "2026-12-12T23:17:11.420158+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-11-04-02-002",
+    "status": "FAIL",
+    "steps": [
+      {
+        "create_http": 409,
+        "code": 4009,
+        "message": "Dữ liệu đã tồn tại",
+        "request": {
+          "code": "QA_1215729983",
+          "name": "QA December 2026",
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-31",
+          "plannedPaymentDate": "2027-01-05",
+          "standardWorkDays": 22
+        },
+        "actor_role": "PAYROLL_ACCOUNTANT",
+        "company_fixture": "new company; no existing December period",
+        "backend_log": "timesheet_period_id violates NOT NULL; request DTO permits omitted timesheetPeriodId"
+      }
+    ],
+    "run_at": "2026-12-12T23:17:12.311288+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-11-01-01-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "create_http": 201,
+        "readback_all_fields_match": true,
+        "note": "Created/read back as PAYROLL_ACCOUNTANT. Component was not used in a payroll calculation, so final availability in calculation remains unverified."
+      }
+    ],
+    "run_at": "2026-12-12T23:17:12.423172+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-05-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "status": "APPROVED",
+        "steps": 0
+      }
+    ],
+    "run_at": "2026-12-12T23:19:01.193194+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-05-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "status": "APPROVED",
+        "steps": 0
+      }
+    ],
+    "run_at": "2026-12-12T23:19:51.268144+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-05-02-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "path_type": "id",
+        "http": 200,
+        "data_returned": true
+      },
+      {
+        "path_type": "reference",
+        "http": 200,
+        "data_returned": true
+      }
+    ],
+    "run_at": "2026-12-12T23:19:51.744160+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-01-004",
+    "status": "FAIL",
+    "steps": [
+      {
+        "actor": "authenticated QA without linked employee or workflow admin permission",
+        "http": 200,
+        "code": 200,
+        "request_status": "PENDING"
+      }
+    ],
+    "run_at": "2026-12-12T23:19:51.910420+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-03-002",
+    "status": "FAIL",
+    "steps": [
+      {
+        "four_char_http": 400,
+        "four_char_code": 4000,
+        "five_char_http": 200,
+        "five_char_status": "REJECTED",
+        "skipped_steps": 1
+      }
+    ],
+    "run_at": "2026-12-12T23:19:52.168952+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-04-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "cancel_http": 200,
+        "approve_after_cancel_http": 400,
+        "approve_after_cancel_code": 1908
+      }
+    ],
+    "run_at": "2026-12-12T23:19:52.376421+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-05-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "status": "APPROVED",
+        "steps": 0
+      }
+    ],
+    "run_at": "2026-12-12T23:21:36.184046+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-05-02-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "path_type": "id",
+        "http": 200,
+        "data_returned": true
+      },
+      {
+        "path_type": "reference",
+        "http": 200,
+        "data_returned": true
+      }
+    ],
+    "run_at": "2026-12-12T23:21:36.405675+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-01-004",
+    "status": "FAIL",
+    "steps": [
+      {
+        "actor": "authenticated QA without linked employee or workflow admin permission",
+        "http": 200,
+        "code": 200,
+        "request_status": "PENDING"
+      }
+    ],
+    "run_at": "2026-12-12T23:21:36.498505+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-03-002",
+    "status": "FAIL",
+    "steps": [
+      {
+        "four_char_http": 400,
+        "four_char_code": 4000,
+        "five_char_http": 200,
+        "five_char_status": "REJECTED",
+        "skipped_steps": 1
+      }
+    ],
+    "run_at": "2026-12-12T23:21:36.719123+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-04-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "cancel_http": 200,
+        "approve_after_cancel_http": 400,
+        "approve_after_cancel_code": 1908
+      }
+    ],
+    "run_at": "2026-12-12T23:21:36.899696+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-01-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "future_step_http": 400,
+        "future_step_code": 1905,
+        "repeat_step_http": 400,
+        "repeat_step_code": 1905
+      }
+    ],
+    "run_at": "2026-12-12T23:21:37.147160+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-04-002",
+    "status": "FAIL",
+    "steps": [
+      {
+        "http": 200,
+        "uncancelled_before": "t",
+        "uncancelled_after": "f"
+      }
+    ],
+    "run_at": "2026-12-12T23:21:37.901030+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-03-03-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "update_http": 200,
+        "read_name": "QA updated workflow",
+        "new_request_step_names": [
+          "QA updated step 1",
+          "QA updated step 2"
+        ]
+      }
+    ],
+    "run_at": "2026-12-12T23:21:38.190926+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-03-04-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "deactivate_http": 200,
+        "new_request_status": "APPROVED",
+        "new_request_step_count": 0
+      }
+    ],
+    "run_at": "2026-12-12T23:21:38.324495+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-03-05-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "delete_http": 200,
+        "linked_requests_before": "6",
+        "linked_requests_after": "6"
+      }
+    ],
+    "run_at": "2026-12-12T23:21:38.921255+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-05-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 201,
+        "status": "APPROVED",
+        "steps": 0
+      }
+    ],
+    "run_at": "2026-12-12T23:22:39.592144+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-05-02-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "path_type": "id",
+        "http": 200,
+        "data_returned": true
+      },
+      {
+        "path_type": "reference",
+        "http": 200,
+        "data_returned": true
+      }
+    ],
+    "run_at": "2026-12-12T23:22:40.017632+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-01-004",
+    "status": "FAIL",
+    "steps": [
+      {
+        "actor": "authenticated QA without linked employee or workflow admin permission",
+        "http": 200,
+        "code": 200,
+        "request_status": "PENDING"
+      }
+    ],
+    "run_at": "2026-12-12T23:22:40.166928+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-03-002",
+    "status": "FAIL",
+    "steps": [
+      {
+        "four_char_http": 400,
+        "four_char_code": 4000,
+        "five_char_http": 200,
+        "five_char_status": "REJECTED",
+        "skipped_steps": 1
+      }
+    ],
+    "run_at": "2026-12-12T23:22:40.424464+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-04-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "cancel_http": 200,
+        "approve_after_cancel_http": 400,
+        "approve_after_cancel_code": 1908
+      }
+    ],
+    "run_at": "2026-12-12T23:22:40.679556+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-01-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "future_step_http": 400,
+        "future_step_code": 1905,
+        "repeat_step_http": 400,
+        "repeat_step_code": 1905
+      }
+    ],
+    "run_at": "2026-12-12T23:22:41.007834+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-04-002",
+    "status": "FAIL",
+    "steps": [
+      {
+        "http": 200,
+        "uncancelled_before": "t",
+        "uncancelled_after": "f"
+      }
+    ],
+    "run_at": "2026-12-12T23:22:42.608004+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-03-03-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "update_http": 200,
+        "read_name": "QA updated workflow",
+        "new_request_step_names": [
+          "QA updated step 1",
+          "QA updated step 2"
+        ]
+      }
+    ],
+    "run_at": "2026-12-12T23:22:42.920866+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-02-05-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "amount": 10,
+        "threshold": 100,
+        "first_decision": "SKIPPED",
+        "first_current": false,
+        "second_current": true
+      }
+    ],
+    "run_at": "2026-12-12T23:22:43.177051+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-03-04-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "deactivate_http": 200,
+        "new_request_status": "APPROVED",
+        "new_request_step_count": 0
+      }
+    ],
+    "run_at": "2026-12-12T23:22:43.289114+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-09-03-05-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "delete_http": 200,
+        "linked_requests_before": "7",
+        "linked_requests_after": "7"
+      }
+    ],
+    "run_at": "2026-12-12T23:22:44.535055+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-13-01-02-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 400,
+        "code": 4703,
+        "saved_self_edges": "0"
+      }
+    ],
+    "run_at": "2026-12-12T23:24:08.290325+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-13-01-02-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "create_http": 201,
+        "readback_fields_match": true,
+        "graph_edge_matches": true,
+        "note": "Graph API verified; UI diagram not opened."
+      }
+    ],
+    "run_at": "2026-12-12T23:24:08.374748+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-13-01-02-003",
+    "status": "PASS",
+    "steps": [
+      {
+        "http": 409,
+        "code": 4702,
+        "edge_count": "1"
+      }
+    ],
+    "run_at": "2026-12-12T23:24:08.534890+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-02-01-001",
+    "status": "FAIL",
+    "steps": [
+      {
+        "create_http": 201,
+        "criterion_matches": true,
+        "unit": "%",
+        "expected_weight": 40,
+        "actual_weight": null,
+        "response_fields": [
+          "id",
+          "companyId",
+          "name",
+          "unit",
+          "measurementMethod",
+          "departmentId",
+          "departmentName",
+          "isActive",
+          "createdAt",
+          "updatedAt"
+        ],
+        "classification": "Specification mismatch: CreateKpiRequest exposes no weight field; BA confirmation needed on whether weight belongs to KPI or review goal."
+      }
+    ],
+    "run_at": "2026-12-12T23:24:08.720091+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-01-03-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "activate_http": 200,
+        "read_status": "ACTIVE",
+        "start": "2026-12-01",
+        "end": "2026-12-31"
+      }
+    ],
+    "run_at": "2026-12-12T23:25:44.148187+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-03-01-001",
+    "status": "PARTIAL",
+    "steps": [
+      {
+        "init_http": 201,
+        "repeat_init_http": 201,
+        "reviews_after_repeat": "2",
+        "employee_cycle_mapping_matches": true,
+        "note": "Employee/cycle/count verified; manager assignment not independently compared."
+      }
+    ],
+    "run_at": "2026-12-12T23:25:44.642655+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-04-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "over_limit_http": 400,
+        "over_limit_code": 4331,
+        "total_weight_after": 100.0,
+        "goal_count": 2
+      }
+    ],
+    "run_at": "2026-12-12T23:25:44.772240+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-07-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "weights": [
+          40,
+          60
+        ],
+        "self_scores": [
+          3,
+          5
+        ],
+        "manager_scores": [
+          4,
+          null
+        ],
+        "expected_score": 4.6,
+        "actual_preview": {
+          "reviewId": "8baeb57c-a45c-41e7-a0b4-7b8e362e7747",
+          "calculatedScore": 4.6,
+          "calculatedRating": "POOR",
+          "totalWeight": 100.0,
+          "totalGoals": 2,
+          "evaluatedGoalsCount": 2,
+          "validationMessage": "Đủ điều kiện chốt kết quả",
+          "readyToFinalize": true
+        }
+      }
+    ],
+    "run_at": "2026-12-12T23:25:44.907452+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-06-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "missing_score_http": 400,
+        "missing_code": 4323,
+        "complete_http": 200,
+        "status_after_complete": "MANAGER_REVIEWED"
+      }
+    ],
+    "run_at": "2026-12-12T23:25:44.984649+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-07-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "first_finalize_http": 200,
+        "repeat_finalize_http": 400,
+        "repeat_code": 4322,
+        "final_score_before": 4.6,
+        "final_score_after": 4.6
+      }
+    ],
+    "run_at": "2026-12-12T23:25:45.067513+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-01-03-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "activate_http": 200,
+        "read_status": "ACTIVE",
+        "start": "2026-12-01",
+        "end": "2026-12-31"
+      }
+    ],
+    "run_at": "2026-12-12T23:26:26.145379+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-03-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "init_http": 201,
+        "repeat_init_http": 201,
+        "reviews_after_repeat": "2",
+        "employee_cycle_mapping_matches": true,
+        "manager_matches_latest_effective_assignment": true
+      }
+    ],
+    "run_at": "2026-12-12T23:26:28.541887+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-04-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "over_limit_http": 400,
+        "over_limit_code": 4331,
+        "total_weight_after": 100.0,
+        "goal_count": 2
+      }
+    ],
+    "run_at": "2026-12-12T23:26:29.319622+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-07-01-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "weights": [
+          40,
+          60
+        ],
+        "self_scores": [
+          3,
+          5
+        ],
+        "manager_scores": [
+          4,
+          null
+        ],
+        "expected_score": 4.6,
+        "actual_preview": {
+          "reviewId": "b2cd7ce9-6ca0-4869-9e14-ea1fb676a924",
+          "calculatedScore": 4.6,
+          "calculatedRating": "POOR",
+          "totalWeight": 100.0,
+          "totalGoals": 2,
+          "evaluatedGoalsCount": 2,
+          "validationMessage": "Đủ điều kiện chốt kết quả",
+          "readyToFinalize": true
+        }
+      }
+    ],
+    "run_at": "2026-12-12T23:26:29.840341+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-06-01-002",
+    "status": "PASS",
+    "steps": [
+      {
+        "missing_score_http": 400,
+        "missing_code": 4323,
+        "complete_http": 200,
+        "status_after_complete": "MANAGER_REVIEWED"
+      }
+    ],
+    "run_at": "2026-12-12T23:26:30.288363+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  },
+  {
+    "tc": "TC-12-07-02-001",
+    "status": "PASS",
+    "steps": [
+      {
+        "first_finalize_http": 200,
+        "repeat_finalize_http": 400,
+        "repeat_code": 4322,
+        "final_score_before": 4.6,
+        "final_score_after": 4.6
+      }
+    ],
+    "run_at": "2026-12-12T23:26:30.607236+07:00",
+    "runtime": "Docker cyclosa-be profile=docker"
+  }
+]

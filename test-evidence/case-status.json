@@ -1,0 +1,1642 @@
+{
+  "TC-01-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-01-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-01-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-02-02-001": {
+    "status": "PASS",
+    "actual": "12/12/2026: tài khoản codex_qa_1212; refresh token hợp lệ trả HTTP 200, access token mới gọi /auth/me trả 200 đúng username; claims subject và roles không đổi, /users trả 200 trước và sau refresh."
+  },
+  "TC-01-02-02-002": {
+    "status": "PASS",
+    "actual": "12/12/2026: gửi refresh token sai cấu trúc và token đã thu hồi sau logout: cả hai trả HTTP 401, mã 1007; không cấp access token."
+  },
+  "TC-01-02-03-001": {
+    "status": "PASS",
+    "actual": "[{\"UI_return_url\": \"http://localhost:3000/login?returnUrl=%2Fdashboard%2Foverview\", \"old_access_http\": 401, \"old_refresh_http\": 401, \"screenshot\": \"test-evidence/logout-return-login.png\"}]"
+  },
+  "TC-01-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-03-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-03-01-003": {
+    "status": "PASS",
+    "actual": "[{\"attempt\": 1, \"http\": 400, \"code\": 1012, \"message\": \"Mã OTP không chính xác\"}, {\"attempt\": 2, \"http\": 400, \"code\": 1012, \"message\": \"Mã OTP không chính xác\"}, {\"attempt\": 3, \"http\": 400, \"code\": 1012, \"message\": \"Mã OTP không chính xác\"}, {\"attempt\": 4, \"http\": 400, \"code\": 1012, \"message\": \"Mã OTP không chính xác\"}, {\"attempt\": 5, \"http\": 429, \"code\": 1014, \"message\": \"Bạn đã nhập sai OTP quá 5 lần. Vui lòng yêu cầu mã OTP mới\"}, {\"attempt\": \"correct after five failures\", \"http\": 429, \"code\": 1014, \"message\": \"Bạn đã nhập sai OTP quá 5 lần. Vui lòng yêu cầu mã OTP mới\"}, {\"password_unchanged\": true}]"
+  },
+  "TC-01-03-01-004": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 1016, \"message\": \"Mật khẩu mới không được trùng với mật khẩu hiện tại\", \"password_unchanged\": true, \"otp_obtained_from\": \"Redis fixture after forgot-password request; email delivery not verified\"}]"
+  },
+  "TC-01-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-03-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-04-01-001": {
+    "status": "PASS",
+    "actual": "12/12/2026: tài khoản A ACTIVE gửi PUT /auth/me đổi username thành username tài khoản B ACTIVE; HTTP 409, mã 1019; GET /auth/me xác nhận username A giữ nguyên."
+  },
+  "TC-01-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-05-01-002": {
+    "status": "PASS",
+    "actual": "12/12/2026: POST /users với email trùng trả HTTP 409, mã 1002; username trùng trả HTTP 409, mã 1019. Kiểm tra CSDL không phát sinh tài khoản mới."
+  },
+  "TC-01-05-02-001": {
+    "status": "PASS",
+    "actual": "[{\"http\": 201, \"totalRequested\": 3, \"totalCreated\": 2, \"totalSkipped\": 1, \"error_count\": 1, \"new_user_states\": \"PENDING_ACTIVATION|2\", \"existing_email_count_before\": \"1\", \"existing_email_count_after\": \"1\", \"email_delivery_verified\": false}]"
+  },
+  "TC-01-05-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-05-03-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-05-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-01-01-01-004": {
+    "status": "FAIL",
+    "actual": "12/12/2026, Chrome headless: bỏ trống từng trường và nhấn đăng nhập: không gửi yêu cầu. Username báo không được trống; mật khẩu báo phải có ít nhất 6 ký tự thay vì báo bắt buộc nhập. BUG-003."
+  },
+  "TC-01-01-01-005": {
+    "status": "PASS",
+    "actual": "12/12/2026: tài khoản admin trạng thái ACTIVE (đối chiếu CSDL thử nghiệm); POST /api/v1/auth/login với mật khẩu sai trả HTTP 401, mã 1003, không cấp token."
+  },
+  "TC-01-01-01-006": {
+    "status": "PASS",
+    "actual": "12/12/2026: đăng nhập tài khoản thử nghiệm codex_qa_locked_1212 trạng thái LOCKED bằng mật khẩu đúng; HTTP 423, mã 1005, thông báo tài khoản bị khóa; không cấp access token."
+  },
+  "TC-01-04-01-002": {
+    "status": "PASS",
+    "actual": "12/12/2026: PUT /auth/me đổi username thử hợp lệ trả HTTP 200; GET /auth/me trả 200 và username mới khớp giá trị gửi. Đã khôi phục username fixture."
+  },
+  "TC-01-05-05-001": {
+    "status": "FAIL",
+    "actual": "12/12/2026: GET /api/v1/users bằng SUPER_ADMIN và tài khoản không được gán vai trò (API login trả EMPLOYEE mặc định): cả hai HTTP 200 và đều nhận 13 bản ghi gồm email, username, trạng thái. Không đáp ứng hạn chế truy cập. BUG-004."
+  },
+  "TC-02-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-01-02-002": {
+    "status": "PARTIAL",
+    "actual": "API tạo/tra cứu vai trò trả 201/200, mã/tên khớp. Chưa thực hiện các bước màn hình quản lý vai trò."
+  },
+  "TC-02-01-03-001": {
+    "status": "PARTIAL",
+    "actual": "API cập nhật trả 200; chưa có bằng chứng đọc lại tên/mô tả và quyền sau update theo toàn bộ kịch bản."
+  },
+  "TC-02-01-04-001": {
+    "status": "PARTIAL",
+    "actual": "API xóa vai trò thử trả 200; chưa có bằng chứng kiểm tra khả dụng để gán và đối chiếu vai trò khác."
+  },
+  "TC-02-01-04-002": {
+    "status": "PASS",
+    "actual": "12/12/2026: tạo vai trò thử, gán cho codex_qa_1212; DELETE vai trò trả HTTP 400, mã 3006, thông báo vai trò đang được sử dụng; bản ghi gán vẫn còn. Đã thu hồi và xóa vai trò thử."
+  },
+  "TC-02-01-04-003": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 3003, \"message\": \"Không được phép chỉnh sửa mã hoặc xóa vai trò mặc định của hệ thống\", \"remaining_rows\": \"1\", \"fixture\": \"temporary system-flagged role; no built-in role modified\"}]"
+  },
+  "TC-02-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-02-01-003": {
+    "status": "PASS",
+    "actual": "12/12/2026: tạo vai trò thử và gán 1 quyền OWN; PUT ma trận với permissionId không tồn tại trả HTTP 404, mã 3004 (không tìm thấy quyền); GET trước/sau trả danh sách quyền giống nhau. Đã xóa vai trò thử."
+  },
+  "TC-02-02-02-001": {
+    "status": "PARTIAL",
+    "actual": "Cấu hình quyền tài liệu VIEW/OWN lưu đúng một bản ghi DB; chưa đăng nhập lại và kiểm tra truy cập tài liệu A/B. Kết luận Pass trước đây được thu hồi."
+  },
+  "TC-02-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-04-01-002": {
+    "status": "PASS",
+    "actual": "12/12/2026: gán vai trò thử cho codex_qa_1212 và công ty trả 201; gán lại cùng user/role/company trả 409, mã 3005; CSDL có đúng 1 bản ghi. Đã dọn dữ liệu thử."
+  },
+  "TC-02-04-02-001": {
+    "status": "PASS",
+    "actual": "[{\"relogin\": true, \"endpoint\": \"audit-logs\", \"http\": 403, \"effective_after_revoke\": {}}]"
+  },
+  "TC-02-05-01-001": {
+    "status": "PASS",
+    "actual": "[{\"effective_permissions\": {\"audit.view\": \"COMPANY\", \"org.view\": \"COMPANY\"}, \"endpoint_statuses\": {\"audit-logs\": 200, \"regions/all?companyId=00000000-0000-0000-0000-000000000001\": 200, \"roles\": 403}}]"
+  },
+  "TC-02-05-01-002": {
+    "status": "PASS",
+    "actual": "[{\"before\": {\"audit.view\": \"COMPANY\", \"org.view\": \"COMPANY\"}, \"after_revoke_company_role\": {\"audit.view\": \"OWN\"}}]"
+  },
+  "TC-02-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-02-07-01-001": {
+    "status": "PASS",
+    "actual": "12/12/2026: GET /api/v1/permissions/grouped trả HTTP 200; 111 quyền và resource khớp 111 bản ghi chưa xóa trong bảng permissions; từng quyền nằm trong nhóm resource tương ứng."
+  },
+  "TC-02-07-01-002": {
+    "status": "PASS",
+    "actual": "12/12/2026: tài khoản thử nghiệm không có vai trò gửi POST, PUT, DELETE quản trị vai trò; cả ba trả HTTP 403, mã 4003. Đối chiếu CSDL: không tạo vai trò mới, vai trò thử giữ tên, mô tả và trạng thái. Đã xóa vai trò thử."
+  },
+  "TC-03-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-04-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 409, \"code\": 1406, \"message\": \"Mã chi nhánh đã tồn tại trong khu vực\", \"matching_rows\": \"1\"}]"
+  },
+  "TC-03-05-01-001": {
+    "status": "PASS",
+    "actual": "[{\"update_http\": 200, \"read_http\": 200, \"latitude\": 21.0285, \"longitude\": 105.8542, \"radius\": 100, \"branch_matches\": true}]"
+  },
+  "TC-03-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-03-07-01-001": {
+    "status": "PASS",
+    "actual": "[{\"action\": \"create\", \"http\": 201, \"code\": 201}, {\"action\": \"update\", \"http\": 200}, {\"action\": \"readback\", \"http\": 200, \"name\": \"QA updated\", \"code\": \"QA_C9FDCC57C4\"}]"
+  },
+  "TC-03-07-02-001": {
+    "status": "FAIL",
+    "actual": "[{\"has_child\": true, \"http\": 200, \"code\": 200}, {\"has_child\": false, \"http\": 200, \"code\": 200}, {\"active_child_with_deleted_parent\": \"1\", \"empty_region_remaining\": \"0\"}]"
+  },
+  "TC-03-08-01-001": {
+    "status": "PASS",
+    "actual": "[{\"action\": \"create\", \"http\": 201, \"code\": 201}, {\"action\": \"update\", \"http\": 200}, {\"action\": \"readback\", \"http\": 200, \"name\": \"QA updated\", \"code\": \"QA_BEA99C692B\"}]"
+  },
+  "TC-03-08-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-03-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 1507, \"message\": \"Ngày có hiệu lực của công tác mới phải lớn hơn ngày phân công gần nhất\", \"rows_before\": \"1\", \"rows_after\": \"1\"}]"
+  },
+  "TC-04-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-04-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 1515, \"message\": \"Ngày kết thúc giảm trừ thuế phải lớn hơn hoặc bằng ngày bắt đầu giảm trừ\", \"saved_dependents\": \"0\"}]"
+  },
+  "TC-04-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-06-01-002": {
+    "status": "PASS",
+    "actual": "[{\"login_before\": 200, \"terminate_http\": 200, \"login_after\": 423, \"user_status\": \"LOCKED\", \"retry_http\": 400, \"retry_code\": 1511, \"retry_message\": \"Nhân viên đã ở trạng thái thôi việc, không thể thay đổi dữ liệu công tác\", \"history_has_terminated\": true}]"
+  },
+  "TC-04-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-06-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-06-03-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-01-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 409, \"code\": 1504, \"message\": \"Mã số thuế cá nhân hoặc mã số BHXH đã bị trùng lặp\", \"tax_key_count\": \"1\"}]"
+  },
+  "TC-04-05-01-001": {
+    "status": "PASS",
+    "actual": "[{\"create_http\": 201, \"update_http\": 200, \"readback_matches\": true, \"delete_http\": 200, \"absent_after_delete\": true}]"
+  },
+  "TC-04-05-02-001": {
+    "status": "PASS",
+    "actual": "[{\"put_http\": 200, \"get_http\": 200, \"fields_match\": true}]"
+  },
+  "TC-04-05-03-001": {
+    "status": "PASS",
+    "actual": "12/12/2026: tài khoản không có vai trò gọi GET /employees/{id}/identity-documents và /employees/{id}/bank-account của nhân viên thử nghiệm; cả hai trả HTTP 403, mã 4003, không có data nhạy cảm."
+  },
+  "TC-04-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-07-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-08-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-04-08-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-01-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-02-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-03-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-03-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-03-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-04-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-04-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-05-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-05-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-05-02-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-08-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-08-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-09-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-09-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-11-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-05-11-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-04-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-06-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-07-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-07-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-08-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-06-08-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-03-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-03-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-04-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-04-02-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-04-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-05-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-06-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-07-01-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-04-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-04-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-04-03-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-06-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 1710, \"message\": \"Nghỉ nửa ngày (sáng/chiều) chỉ áp dụng khi ngày bắt đầu và kết thúc trùng nhau\", \"operation\": \"preview only; no leave request created\"}]"
+  },
+  "TC-08-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-06-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-08-12-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-02-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-02-03-002": {
+    "status": "FAIL",
+    "actual": "[{\"four_char_http\": 400, \"four_char_code\": 4000, \"five_char_http\": 200, \"five_char_status\": \"REJECTED\", \"skipped_steps\": 1}]"
+  },
+  "TC-09-02-04-001": {
+    "status": "PASS",
+    "actual": "[{\"cancel_http\": 200, \"approve_after_cancel_http\": 400, \"approve_after_cancel_code\": 1908}]"
+  },
+  "TC-09-02-05-001": {
+    "status": "PASS",
+    "actual": "[{\"http\": 201, \"status\": \"APPROVED\", \"steps\": 0}]"
+  },
+  "TC-09-02-05-002": {
+    "status": "PASS",
+    "actual": "[{\"amount\": 10, \"threshold\": 100, \"first_decision\": \"SKIPPED\", \"first_current\": false, \"second_current\": true}]"
+  },
+  "TC-09-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-04-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-02-01-003": {
+    "status": "PASS",
+    "actual": "[{\"future_step_http\": 400, \"future_step_code\": 1905, \"repeat_step_http\": 400, \"repeat_step_code\": 1905}]"
+  },
+  "TC-09-02-01-004": {
+    "status": "FAIL",
+    "actual": "[{\"actor\": \"authenticated QA without linked employee or workflow admin permission\", \"http\": 200, \"code\": 200, \"request_status\": \"PENDING\"}]"
+  },
+  "TC-09-02-04-002": {
+    "status": "FAIL",
+    "actual": "[{\"http\": 200, \"uncancelled_before\": \"t\", \"uncancelled_after\": \"f\"}]"
+  },
+  "TC-09-03-03-001": {
+    "status": "PASS",
+    "actual": "[{\"update_http\": 200, \"read_name\": \"QA updated workflow\", \"new_request_step_names\": [\"QA updated step 1\", \"QA updated step 2\"]}]"
+  },
+  "TC-09-03-04-001": {
+    "status": "PASS",
+    "actual": "[{\"deactivate_http\": 200, \"new_request_status\": \"APPROVED\", \"new_request_step_count\": 0}]"
+  },
+  "TC-09-03-05-001": {
+    "status": "PASS",
+    "actual": "[{\"delete_http\": 200, \"linked_requests_before\": \"7\", \"linked_requests_after\": \"7\"}]"
+  },
+  "TC-09-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-09-05-02-001": {
+    "status": "FAIL",
+    "actual": "[{\"path_type\": \"id\", \"http\": 200, \"data_returned\": true}, {\"path_type\": \"reference\", \"http\": 200, \"data_returned\": true}]"
+  },
+  "TC-10-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-01-01-002": {
+    "status": "PASS",
+    "actual": "[{\"input\": {\"breakMinutes\": -1}, \"http\": 400, \"api_code\": 4000}, {\"input\": {\"workCredit\": 0}, \"http\": 400, \"api_code\": 4000}, {\"input\": {\"lateGraceMinutes\": -1}, \"http\": 400, \"api_code\": 4000}, {\"input\": \"valid overnight\", \"http\": 201, \"api_code\": 201}]"
+  },
+  "TC-10-01-01-003": {
+    "status": "PASS",
+    "actual": "[{\"input\": \"same code in lowercase\", \"http\": 409, \"code\": 1802, \"message\": \"Mã ca làm việc đã tồn tại trong doanh nghiệp\"}]"
+  },
+  "TC-10-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-02-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-03-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-03-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-02-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-02-004": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-04-03-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-07-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-08-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-08-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-09-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-10-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-10-10-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-01-01-001": {
+    "status": "PARTIAL",
+    "actual": "[{\"create_http\": 201, \"readback_all_fields_match\": true, \"note\": \"Created/read back as PAYROLL_ACCOUNTANT. Component was not used in a payroll calculation, so final availability in calculation remains unverified.\"}]"
+  },
+  "TC-11-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-03-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-04-02-002": {
+    "status": "FAIL",
+    "actual": "[{\"create_http\": 409, \"code\": 4009, \"message\": \"Dữ liệu đã tồn tại\", \"request\": {\"code\": \"QA_1215729983\", \"name\": \"QA December 2026\", \"startDate\": \"2026-12-01\", \"endDate\": \"2026-12-31\", \"plannedPaymentDate\": \"2027-01-05\", \"standardWorkDays\": 22}, \"actor_role\": \"PAYROLL_ACCOUNTANT\", \"company_fixture\": \"new company; no existing December period\", \"backend_log\": \"timesheet_period_id violates NOT NULL; request DTO permits omitted timesheetPeriodId\"}]"
+  },
+  "TC-11-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-05-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-05-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-06-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-06-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-06-05-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-07-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-07-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-08-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-09-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-09-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-09-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-10-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-10-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-08-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-08-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-10-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-11-10-02-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-12-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-12-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-12-01-03-001": {
+    "status": "PASS",
+    "actual": "[{\"activate_http\": 200, \"read_status\": \"ACTIVE\", \"start\": \"2026-12-01\", \"end\": \"2026-12-31\"}]"
+  },
+  "TC-12-02-01-001": {
+    "status": "FAIL",
+    "actual": "[{\"create_http\": 201, \"criterion_matches\": true, \"unit\": \"%\", \"expected_weight\": 40, \"actual_weight\": null, \"response_fields\": [\"id\", \"companyId\", \"name\", \"unit\", \"measurementMethod\", \"departmentId\", \"departmentName\", \"isActive\", \"createdAt\", \"updatedAt\"], \"classification\": \"Specification mismatch: CreateKpiRequest exposes no weight field; BA confirmation needed on whether weight belongs to KPI or review goal.\"}]"
+  },
+  "TC-12-03-01-001": {
+    "status": "PASS",
+    "actual": "[{\"init_http\": 201, \"repeat_init_http\": 201, \"reviews_after_repeat\": \"2\", \"employee_cycle_mapping_matches\": true, \"manager_matches_latest_effective_assignment\": true}]"
+  },
+  "TC-12-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-12-04-01-002": {
+    "status": "PASS",
+    "actual": "[{\"over_limit_http\": 400, \"over_limit_code\": 4331, \"total_weight_after\": 100.0, \"goal_count\": 2}]"
+  },
+  "TC-12-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-12-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-12-06-01-002": {
+    "status": "PASS",
+    "actual": "[{\"missing_score_http\": 400, \"missing_code\": 4323, \"complete_http\": 200, \"status_after_complete\": \"MANAGER_REVIEWED\"}]"
+  },
+  "TC-12-07-01-001": {
+    "status": "PASS",
+    "actual": "[{\"weights\": [40, 60], \"self_scores\": [3, 5], \"manager_scores\": [4, null], \"expected_score\": 4.6, \"actual_preview\": {\"reviewId\": \"b2cd7ce9-6ca0-4869-9e14-ea1fb676a924\", \"calculatedScore\": 4.6, \"calculatedRating\": \"POOR\", \"totalWeight\": 100.0, \"totalGoals\": 2, \"evaluatedGoalsCount\": 2, \"validationMessage\": \"Đủ điều kiện chốt kết quả\", \"readyToFinalize\": true}}]"
+  },
+  "TC-12-07-02-001": {
+    "status": "PASS",
+    "actual": "[{\"first_finalize_http\": 200, \"repeat_finalize_http\": 400, \"repeat_code\": 4322, \"final_score_before\": 4.6, \"final_score_after\": 4.6}]"
+  },
+  "TC-13-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-13-01-02-001": {
+    "status": "PARTIAL",
+    "actual": "[{\"create_http\": 201, \"readback_fields_match\": true, \"graph_edge_matches\": true, \"note\": \"Graph API verified; UI diagram not opened.\"}]"
+  },
+  "TC-13-01-02-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 4703, \"saved_self_edges\": \"0\"}]"
+  },
+  "TC-13-01-02-003": {
+    "status": "PASS",
+    "actual": "[{\"http\": 409, \"code\": 4702, \"edge_count\": \"1\"}]"
+  },
+  "TC-13-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-13-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-13-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-13-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-02-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-14-05-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-07-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-07-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-15-07-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-01-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-02-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-02-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-02-05-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-02-06-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-03-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-04-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-16-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-01-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-02-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-02-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-08-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-08-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-17-08-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-03-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-03-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-04-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-04-03-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-02-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-02-004": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-05-03-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-18-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-19-01-01-001": {
+    "status": "PARTIAL",
+    "actual": "[{\"API_http\": 200, \"status\": \"ASSIGNED\", \"recipient_matches\": true, \"note\": \"API performed; UI steps pending\"}]"
+  },
+  "TC-19-01-01-002": {
+    "status": "PARTIAL",
+    "actual": "[{\"http\": 409, \"code\": 4607, \"recipient_unchanged\": true, \"note\": \"API checked; UI pending\"}]"
+  },
+  "TC-19-01-01-003": {
+    "status": "PARTIAL",
+    "actual": "[{\"http\": 200, \"new_recipient\": true, \"history_count\": 2, \"note\": \"API performed; UI steps pending\"}]"
+  },
+  "TC-19-01-02-001": {
+    "status": "PARTIAL",
+    "actual": "[{\"return_http\": 200, \"after\": \"AVAILABLE\", \"note\": \"API performed; UI steps pending\"}]"
+  },
+  "TC-19-01-02-002": {
+    "status": "PASS",
+    "actual": "[{\"return_http\": 200, \"status\": \"DAMAGED\", \"damaged_return_history_count\": 1}]"
+  },
+  "TC-19-03-01-001": {
+    "status": "PASS",
+    "actual": "[{\"http\": 201, \"status\": \"AVAILABLE\", \"asset_code_matches\": true}]"
+  },
+  "TC-19-04-01-001": {
+    "status": "PASS",
+    "actual": "[{\"history_count\": 2, \"distinct_recipients\": 2, \"closed_assignments\": 1, \"current_matches_second\": true}]"
+  },
+  "TC-19-05-01-001": {
+    "status": "PASS",
+    "actual": "[{\"create_http\": 201, \"update_http\": 200, \"read_name\": \"QA category updated\"}]"
+  },
+  "TC-19-05-02-001": {
+    "status": "PASS",
+    "actual": "[{\"delete_http\": 400, \"active_assets_with_deleted_category\": \"0\"}]"
+  },
+  "TC-19-03-02-001": {
+    "status": "PASS",
+    "actual": "[{\"update_http\": 200, \"name\": \"QA asset updated\"}]"
+  },
+  "TC-19-03-03-001": {
+    "status": "FAIL",
+    "actual": "[{\"delete_http\": 200, \"history_api_http_after_soft_delete\": 404, \"history_row_count_and_hash_before\": \"2|b45b758d8e4cbc1128f358b509474aca\", \"history_row_count_and_hash_after\": \"0|d41d8cd98f00b204e9800998ecf8427e\"}]"
+  },
+  "TC-19-06-01-001": {
+    "status": "PASS",
+    "actual": "[{\"company_header\": \"00000000-0000-0000-0000-000000000001\", \"http\": 200, \"expected_sql\": {\"totalAssets\": 4.0, \"assignedAssets\": 4.0, \"availableAssets\": 0.0, \"maintenanceAssets\": 0.0, \"totalValue\": 0.0}, \"actual_api\": {\"totalAssets\": 4, \"assignedAssets\": 4, \"availableAssets\": 0, \"maintenanceAssets\": 0, \"totalValue\": 0}, \"resolution\": \"Prior BUG-007 withdrawn: required company header was missing from test harness.\"}]"
+  },
+  "TC-20-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-20-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-20-01-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-20-01-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-20-02-01-001": {
+    "status": "PASS",
+    "actual": "[{\"before\": {\"unreadCount\": 2}, \"after\": {\"unreadCount\": 1}, \"read_http\": 200, \"second_still_unread\": \"t\"}]"
+  },
+  "TC-20-02-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 200, \"unread_after\": {\"unreadCount\": 0}}]"
+  },
+  "TC-20-02-03-001": {
+    "status": "PASS",
+    "actual": "[{\"method\": \"POST\", \"http\": 404, \"code\": 2001}, {\"method\": \"DELETE\", \"http\": 404, \"code\": 2001}, {\"target_unchanged\": \"1\"}]"
+  },
+  "TC-20-03-01-001": {
+    "status": "PASS",
+    "actual": "[{\"http\": 200, \"expected_active_count\": 10, \"reported_count\": 10, \"stored_count\": 10, \"recipient_set_matches\": true}]"
+  },
+  "TC-20-02-03-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 200, \"remaining_active_rows\": \"0\"}]"
+  },
+  "TC-20-03-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 403, \"code\": 4003}]"
+  },
+  "TC-21-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-01-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-03-02-001": {
+    "status": "FAIL",
+    "actual": "12/12/2026: POST /assistant/chat với 2.000 ký tự trả HTTP 200, mã 200; 2.001 ký tự trả HTTP 400 nhưng mã 4000, lỗi validation trường query, không phải MESSAGE_TOO_LONG (4806) như kỳ vọng. BUG-006."
+  },
+  "TC-21-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-05-01-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 200, \"document_status_chunk_length_count\": \"ACTIVE|21|1\", \"input_lengths\": [20, 21]}]"
+  },
+  "TC-21-05-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-07-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-07-02-001": {
+    "status": "PASS",
+    "actual": "Hai tài khoản có hội thoại độc lập; đọc, xóa, chat tiếp hội thoại người khác đều 404/4801; chủ sở hữu đọc trước/sau trả 200 và dữ liệu không đổi."
+  },
+  "TC-21-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-21-01-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-22-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-22-02-01-001": {
+    "status": "PASS",
+    "actual": "[{\"days\": 180, \"http\": 200, \"code\": 200, \"message\": \"Tra cứu nhật ký kiểm toán thành công\"}, {\"days\": 181, \"http\": 400, \"code\": 21004, \"message\": \"Khoảng thời gian tra cứu không hợp lệ hoặc vượt quá 180 ngày\"}]"
+  },
+  "TC-22-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-22-03-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-22-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-22-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-22-03-02-001": {
+    "status": "PASS",
+    "actual": "[{\"view_http\": 200, \"export_http\": 403, \"export_content_type\": \"application/json\", \"export_code\": 4003}]"
+  },
+  "TC-23-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-02-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-02-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-03-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-04-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-04-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-04-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-04-02-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-04-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-05-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-05-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-06-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-06-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-06-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-07-01-001": {
+    "status": "PASS",
+    "actual": "12/12/2026: GET /workplace/navigation/route trên tầng thử nghiệm với start=(0,0), end=(100,200) trả HTTP 200; pathPoints=[(0,0),(0,200),(100,200)], totalDistanceMeters=15.0."
+  },
+  "TC-23-07-02-001": {
+    "status": "PASS",
+    "actual": "[{\"http\": 200, \"targetId\": \"00000000-0000-0000-0000-000000000405\", \"expectedId\": \"00000000-0000-0000-0000-000000000405\", \"targetType\": \"SEAT\"}]"
+  },
+  "TC-23-07-02-002": {
+    "status": "PASS",
+    "actual": "[{\"http\": 400, \"code\": 19028, \"message\": \"Mã QR không hợp lệ hoặc đã hết hạn\"}]"
+  },
+  "TC-23-04-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-23-05-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-03-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-04-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-05-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-06-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-07-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-01-002": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-24-01-01-003": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-26-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-26-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-26-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-27-01-01-001": {
+    "status": "PASS",
+    "actual": "12/12/2026: GET /api/v1/users, /api/v1/employees, /api/v1/payroll-records, /api/v1/payslips không có token: cả 4 trả HTTP 401, mã 4010; không trả dữ liệu nghiệp vụ."
+  },
+  "TC-27-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-27-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-27-02-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-27-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-28-01-01-001": {
+    "status": "PASS",
+    "actual": "[{\"bytes\": 1691064, \"sha256\": \"5482100da9d57a10998097bb9a00ae6c484f5fa547a659cbe52bb14f91294323\", \"path\": \"test-evidence\\\\cyclosa-test-backup.sql\", \"pg_dump_exit\": 0}]"
+  },
+  "TC-28-01-02-001": {
+    "status": "PASS",
+    "actual": "[{\"restored_database\": \"qa_restore_b8d26b2c3b89\", \"tables\": 156, \"mismatches\": [], \"evidence\": \"test-evidence/backup-restore-comparison.json\"}]"
+  },
+  "TC-28-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-29-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-29-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-29-03-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-30-01-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-30-01-02-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  },
+  "TC-30-02-01-001": {
+    "status": "NOT RUN",
+    "actual": "Chưa thực thi đầy đủ trong phiên này."
+  }
+}
