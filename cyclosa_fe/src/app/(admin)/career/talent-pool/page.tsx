@@ -58,8 +58,8 @@ export default function TalentPoolPage() {
     refetch: refetchGrid,
   } = useGetNineBoxGridQuery();
 
-  const { data: departmentsData } = useGetDepartmentsQuery({ size: 100 });
-  const { data: employeesData } = useGetEmployeesQuery({ size: 100 });
+  const { data: departmentsData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetDepartmentsQuery({ size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetEmployeesQuery({ size: 100 });
 
   const [addTalentPoolEntry, { isLoading: isAdding }] = useAddTalentPoolEntryMutation();
   const [removeTalentPoolEntry] = useRemoveTalentPoolEntryMutation();
@@ -91,8 +91,8 @@ export default function TalentPoolPage() {
 
   // KPI Calculations
   const totalTalents = talentPoolData?.pagination?.total ?? poolItems.length;
-  const hipoCount = poolItems.filter((i) => i.tag === "HI_PO").length;
-  const topTalentCount = poolItems.filter((i) => i.tag === "TOP_TALENT" || i.tag === "CRITICAL_SKILL").length;
+  const hipoCount = poolItems.filter((i) => i.tag === "HIPO").length;
+  const topTalentCount = poolItems.filter((i) => i.tag === "KEY_TALENT" || i.tag === "TECH_EXPERT").length;
   const gridMappedCount = nineBoxData?.cells
     ? Object.values(nineBoxData.cells).reduce((acc: number, arr: any) => acc + (Array.isArray(arr) ? arr.length : 0), 0)
     : totalTalents;
@@ -259,7 +259,7 @@ export default function TalentPoolPage() {
             onTagChange={setTag}
             onDepartmentChange={setDepartmentId}
             onReset={resetFilters}
-          />
+           selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
 
           <TalentPoolTable
             items={filteredItems}
@@ -285,7 +285,7 @@ export default function TalentPoolPage() {
         employees={employeesList}
         onSubmit={handleDialogSubmit}
         isSubmitting={isAdding}
-      />
+       selectOptionsLoading={selectOptionsLoading3} selectOptionsError={selectOptionsError3}/>
     </div>
   );
 }

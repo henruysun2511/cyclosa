@@ -47,7 +47,7 @@ export function CreateDisciplineDialog({
   onOpenChange,
 }: CreateDisciplineDialogProps) {
   const [createCase, { isLoading }] = useCreateDisciplineCaseMutation();
-  const { data: employeesData } = useGetEmployeesQuery({ page: 1, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 1, size: 100 });
   const employees = employeesData?.items || [];
 
   const form = useForm<CreateDisciplineCaseFormValues>({
@@ -55,7 +55,7 @@ export function CreateDisciplineDialog({
     defaultValues: {
       employeeId: "",
       violationDate: new Date().toISOString().split("T")[0],
-      violationCategory: "ATTENDANCE_BREACH",
+      violationCategory: "GENERAL",
       violationDescription: "",
     },
   });
@@ -91,7 +91,7 @@ export function CreateDisciplineDialog({
                   <FormLabel className="text-xs font-semibold">
                     Nhân viên có hành vi vi phạm <span className="text-destructive">*</span>
                   </FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
+                  <Select value={field.value} onValueChange={field.onChange} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger className="h-9 text-xs">
                         <SelectValue placeholder="Chọn nhân viên">

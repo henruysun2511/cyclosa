@@ -76,7 +76,7 @@ export default function EmployeeRewardsPage() {
   const [createComplaint, { isLoading: submittingComplaint }] = useCreateMyComplaintMutation();
 
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [category, setCategory] = useState<ComplaintCategory>("WORKING_CONDITIONS");
+  const [category, setCategory] = useState<ComplaintCategory>("WORKPLACE_CONFLICT");
   const [subject, setSubject] = useState("");
   const [content, setContent] = useState("");
 

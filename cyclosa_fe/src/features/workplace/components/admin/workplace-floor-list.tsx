@@ -25,6 +25,9 @@ interface WorkplaceFloorListProps {
   onOpenFloorPlan?: (floor: WorkplaceFloor) => void;
   onAddNewFloor: () => void;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function WorkplaceFloorList({
@@ -37,6 +40,8 @@ export function WorkplaceFloorList({
   onOpenFloorPlan,
   onAddNewFloor,
   isLoading = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: WorkplaceFloorListProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -63,7 +68,7 @@ export function WorkplaceFloorList({
             <Building2 className="w-3.5 h-3.5 text-primary" />
             <span>Chọn Tòa nhà / Cơ sở:</span>
           </label>
-          <Select value={selectedSiteId} onValueChange={(val) => val && onSelectSite(val)}>
+          <Select value={selectedSiteId} onValueChange={(val) => val && onSelectSite(val)} isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-9 text-xs bg-background">
               <SelectValue placeholder="Chọn tòa nhà cơ sở">
                 {(val: string) => {

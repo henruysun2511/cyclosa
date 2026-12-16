@@ -41,13 +41,13 @@ export function TemplateItemBuilder({
   items,
   onChange,
 }: TemplateItemBuilderProps) {
-  const { data: itAccountTypes } = useGetItAccountTypesQuery();
+  const { data: itAccountTypes, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetItAccountTypesQuery();
 
   // State thêm nhanh một công việc
   const [newTitle, setNewTitle] = useState("");
   const [newDescription, setNewDescription] = useState("");
   const [newTaskGroup, setNewTaskGroup] =
-    useState<OnboardingTaskGroup>("DOCS");
+    useState<OnboardingTaskGroup>("DOCUMENTS");
   const [newTargetDay, setNewTargetDay] = useState(0);
   const [newIsMandatory, setNewIsMandatory] = useState(true);
   const [newAssigneeRole, setNewAssigneeRole] = useState("HR");
@@ -211,7 +211,7 @@ export function TemplateItemBuilder({
                 <Select
                   value={newItAccountTypeId}
                   onValueChange={(val) => setNewItAccountTypeId(val || "")}
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="h-8 text-xs bg-card mt-1">
                     <SelectValue placeholder="Chọn loại hệ thống CNTT cần cấp..." />
                   </SelectTrigger>

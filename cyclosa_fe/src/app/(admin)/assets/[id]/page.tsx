@@ -61,7 +61,7 @@ export default function AssetDetailPage() {
   const { data: asset, isLoading, isError } = useGetAssetByIdQuery(id, {
     skip: !id,
   });
-  const { data: categories = [] } = useGetAssetCategoriesQuery();
+  const { data: categories = [], isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetAssetCategoriesQuery();
 
   const [updateAsset, { isLoading: isUpdating }] = useUpdateAssetMutation();
   const [assignAsset, { isLoading: isAssigning }] = useAssignAssetMutation();
@@ -483,7 +483,7 @@ export default function AssetDetailPage() {
         categories={categories}
         onSubmit={handleEditSubmit}
         isLoading={isUpdating}
-      />
+       selectOptionsLoading={selectOptionsLoading1} selectOptionsError={selectOptionsError1}/>
 
       <AssignAssetDialog
         open={assignOpen}

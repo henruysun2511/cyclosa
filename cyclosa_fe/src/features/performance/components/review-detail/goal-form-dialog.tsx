@@ -43,6 +43,9 @@ interface GoalFormDialogProps {
   remainingWeight: number;
   onSubmit: (values: GoalFormValues) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function GoalFormDialog({
@@ -53,6 +56,8 @@ export function GoalFormDialog({
   remainingWeight,
   onSubmit,
   isLoading,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: GoalFormDialogProps) {
   const isEditing = Boolean(entity);
   const maxAllowedWeight = isEditing
@@ -134,7 +139,7 @@ export function GoalFormDialog({
                   <Select
                     value={field.value || "NONE"}
                     onValueChange={(val) => handleKpiSelect(val || "NONE")}
-                  >
+                   isLoading={selectOptionsLoading} isError={selectOptionsError}>
                     <FormControl>
                       <SelectTrigger className="h-9 text-xs">
                         <SelectValue placeholder="Chọn chỉ số KPI có sẵn" />

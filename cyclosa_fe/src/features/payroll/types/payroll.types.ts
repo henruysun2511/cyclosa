@@ -1,12 +1,7 @@
 export type SalaryComponentCategory =
-  | "BASIC"
-  | "ALLOWANCE"
-  | "BONUS"
-  | "OVERTIME"
-  | "DEDUCTION"
-  | "OTHER";
+  "ALLOWANCE" | "BONUS" | "DEDUCTION" | "REIMBURSEMENT";
 
-export type ComponentFrequency = "MONTHLY" | "ONE_TIME" | "QUARTERLY" | "YEARLY";
+export type ComponentFrequency = "RECURRING" | "ONE_TIME";
 
 export type SalaryAdvanceStatus =
   | "DRAFT"

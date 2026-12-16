@@ -37,6 +37,9 @@ interface ContractFiltersProps {
   expiringFilter: string;
   onExpiringChange: (exp: string) => void;
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function ContractFilters({
@@ -52,6 +55,8 @@ export function ContractFilters({
   expiringFilter,
   onExpiringChange,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: ContractFiltersProps) {
   const [searchTerm, setSearchTerm] = useState(search);
 
@@ -96,7 +101,7 @@ export function ContractFilters({
             <Select
               value={selectedCompanyId}
               onValueChange={(val) => val && onCompanyChange(val)}
-            >
+             isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="w-full h-8 text-xs bg-background">
                 <SelectValue placeholder="Chọn công ty...">
                   {(val: string) => {

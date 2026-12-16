@@ -53,19 +53,15 @@ export const SALARY_ADVANCE_STATUS_VARIANTS: Record<
 };
 
 export const SALARY_COMPONENT_CATEGORY_LABELS: Record<SalaryComponentCategory, string> = {
-  BASIC: "Lương cơ bản",
   ALLOWANCE: "Phụ cấp",
   BONUS: "Thưởng",
-  OVERTIME: "Làm thêm giờ",
   DEDUCTION: "Khấu trừ",
-  OTHER: "Khoản khác",
+  REIMBURSEMENT: "Hoàn trả chi phí",
 };
 
 export const COMPONENT_FREQUENCY_LABELS: Record<ComponentFrequency, string> = {
-  MONTHLY: "Hàng tháng",
-  ONE_TIME: "Một lần",
-  QUARTERLY: "Hàng quý",
-  YEARLY: "Hàng năm",
+  RECURRING: "Định kỳ hàng tháng",
+  ONE_TIME: "Phát sinh một lần",
 };
 
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {

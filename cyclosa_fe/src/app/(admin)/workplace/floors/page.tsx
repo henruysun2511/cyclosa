@@ -53,7 +53,7 @@ export default function WorkplaceFloorsPage() {
   const initialSiteId = searchParams.get("siteId") || "";
 
   // 1. Lấy danh sách tòa nhà
-  const { data: sitesData, isLoading: isSitesLoading } = useGetSitesQuery({ size: 100 });
+  const { data: sitesData, isLoading: isSitesLoading, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetSitesQuery({ size: 100 });
   const sites = sitesData?.items || [];
 
   const [selectedSiteId, setSelectedSiteId] = useState<string>(initialSiteId);
@@ -252,7 +252,7 @@ export default function WorkplaceFloorsPage() {
             onOpenFloorPlan={(floor) => router.push(`/workplace/floors/${floor.id}`)}
             onAddNewFloor={handleOpenCreateFloor}
             isLoading={isFloorsLoading || isSitesLoading}
-          />
+           selectOptionsLoading={selectOptionsLoading0} selectOptionsError={selectOptionsError0}/>
         </div>
 
         {/* ── CỘT BÊN PHẢI: Thông tin Tầng khi Click ─────────────────────────── */}

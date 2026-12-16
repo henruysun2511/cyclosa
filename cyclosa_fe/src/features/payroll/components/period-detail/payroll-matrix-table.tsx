@@ -31,6 +31,9 @@ interface PayrollMatrixTableProps {
   onViewTrace: (recordId: string) => void;
   onManualAdjust: (record: PayrollRecordDto) => void;
   isPeriodLocked?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 /**
@@ -43,6 +46,8 @@ export function PayrollMatrixTable({
   onViewTrace,
   onManualAdjust,
   isPeriodLocked = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: PayrollMatrixTableProps) {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -106,7 +111,7 @@ export function PayrollMatrixTable({
             <Select
               value={departmentFilter}
               onValueChange={(val) => setDepartmentFilter(val || "ALL")}
-            >
+             isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="h-8 text-xs bg-background max-w-xs">
                 <SelectValue placeholder="Tất cả phòng ban" />
               </SelectTrigger>

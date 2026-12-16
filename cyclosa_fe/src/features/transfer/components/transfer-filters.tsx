@@ -30,6 +30,9 @@ interface TransferFiltersProps {
   onReset: () => void;
   departments?: DepartmentOption[];
   hasActiveFilters?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function TransferFilters({
@@ -44,6 +47,8 @@ export function TransferFilters({
   onReset,
   departments = [],
   hasActiveFilters = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: TransferFiltersProps) {
   return (
     <div className="p-4 rounded-xl border border-border bg-card shadow-xs space-y-3">
@@ -113,7 +118,7 @@ export function TransferFilters({
           <div className="flex items-center gap-1.5 flex-1 min-w-[200px]">
             <Building2 className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <span className="text-xs font-medium text-muted-foreground shrink-0">Phòng ban đích:</span>
-            <Select value={departmentId} onValueChange={(val) => val && onDepartmentIdChange(val)}>
+            <Select value={departmentId} onValueChange={(val) => val && onDepartmentIdChange(val)} isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="h-8 text-xs bg-background flex-1">
                 <SelectValue placeholder="Tất cả phòng ban">
                   {(val: string) => (!val || val === "ALL" ? "Tất cả phòng ban" : departments.find((d) => d.id === val)?.name || val)}

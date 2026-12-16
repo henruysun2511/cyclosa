@@ -37,7 +37,7 @@ export function JobPostingDialog({
   onSubmit,
   isLoading = false,
 }: JobPostingDialogProps) {
-  const { data: channels = [] } = useGetRecruitmentChannelsQuery();
+  const { data: channels = [], isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetRecruitmentChannelsQuery();
   const [selectedChannelId, setSelectedChannelId] = useState("");
   const [postingUrl, setPostingUrl] = useState("");
   const [externalPostingId, setExternalPostingId] = useState("");
@@ -77,7 +77,7 @@ export function JobPostingDialog({
             <Label className="text-xs font-medium">
               Kênh tuyển dụng đối tác <span className="text-destructive">*</span>
             </Label>
-            <Select value={selectedChannelId} onValueChange={(val) => setSelectedChannelId(val || "")}>
+            <Select value={selectedChannelId} onValueChange={(val) => setSelectedChannelId(val || "")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder="Chọn kênh đăng tin (TopCV, LinkedIn...)">
                   {channels.find((c) => c.id === selectedChannelId)?.name || "Chọn kênh đăng tin"}

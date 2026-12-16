@@ -79,8 +79,8 @@ export function CreateDocumentDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // RTK Query
-  const { data: documentTypes = [] } = useGetSimpleDocumentTypesQuery();
-  const { data: employeesData } = useGetEmployeesQuery({ size: 100 });
+  const { data: documentTypes = [], isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetSimpleDocumentTypesQuery();
+  const { data: employeesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetEmployeesQuery({ size: 100 });
   const employees = employeesData?.items || [];
 
   const [uploadMutation] = useUploadSourceFileMutation();
@@ -232,7 +232,7 @@ export function CreateDocumentDialog({
               <User className="w-3.5 h-3.5 text-muted-foreground" />
               <span>Nhân sự sở hữu hồ sơ *</span>
             </Label>
-            <Select value={employeeId} onValueChange={(val) => setEmployeeId(val || "")}>
+            <Select value={employeeId} onValueChange={(val) => setEmployeeId(val || "")} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
               <SelectTrigger className="text-xs h-9 bg-background">
                 <SelectValue placeholder="Chọn nhân viên">
                   {selectedEmp
@@ -256,7 +256,7 @@ export function CreateDocumentDialog({
             <Select
               value={documentTypeId}
               onValueChange={(val) => setDocumentTypeId(val || "")}
-            >
+             isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="text-xs h-9 bg-background">
                 <SelectValue placeholder="Chọn danh mục loại tài liệu">
                   {selectedType

@@ -45,7 +45,7 @@ export function RoomBookingFormDialog({
   onSubmit,
   isSubmitting = false,
 }: RoomBookingFormDialogProps) {
-  const { data: meetingRooms = [] } = useGetMeetingRoomsQuery();
+  const { data: meetingRooms = [], isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetMeetingRoomsQuery();
 
   const form = useForm<BookRoomValues>({
     resolver: zodResolver(bookRoomSchema),
@@ -93,7 +93,7 @@ export function RoomBookingFormDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-xs font-medium">Chọn phòng họp *</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger className="h-9">
                         <SelectValue placeholder="Chọn phòng họp...">

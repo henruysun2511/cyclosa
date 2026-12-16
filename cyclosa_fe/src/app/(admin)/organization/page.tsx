@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -71,7 +73,7 @@ export default function OrganizationPage() {
   const [isExporting, setIsExporting] = useState(false);
 
   // Queries
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 50 });
 
   const fallbackCompany: Company = React.useMemo(
     () => ({
@@ -90,16 +92,17 @@ export default function OrganizationPage() {
     }
     return [fallbackCompany];
   }, [companiesData, fallbackCompany]);
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   // Tự động chọn công ty hợp lệ đầu tiên nếu chưa chọn hoặc ID hiện tại không tồn tại trong danh sách
   React.useEffect(() => {
     if (companies.length > 0) {
       const exists = companies.some((c) => c.id === selectedCompanyId);
       if (!selectedCompanyId || !exists) {
-        updateFilters({ companyId: companies[0].id });
+        updateFilters({ companyId: preferredCompanyId });
       }
     }
-  }, [companies, selectedCompanyId, updateFilters]);
+  }, [companies, selectedCompanyId, updateFilters, preferredCompanyId]);
 
   const {
     data: treeNodes = [],
@@ -339,7 +342,7 @@ export default function OrganizationPage() {
                 <Select
                   value={selectedCompanyId}
                   onValueChange={(val) => val && updateFilters({ companyId: val })}
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="w-full h-9 text-xs bg-background border-border overflow-hidden min-w-0">
                     <SelectValue placeholder="Chọn công ty / pháp nhân">
                       {(val: string) => {

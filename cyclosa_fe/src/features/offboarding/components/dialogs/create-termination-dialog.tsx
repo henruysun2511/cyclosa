@@ -46,7 +46,7 @@ export function CreateTerminationDialog({
   onOpenChange,
 }: CreateTerminationDialogProps) {
   const [createTermination, { isLoading }] = useCreateTerminationMutation();
-  const { data: employeeData } = useGetEmployeesQuery({ size: 100 });
+  const { data: employeeData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ size: 100 });
 
   const form = useForm<CreateTerminationFormValues>({
     resolver: zodResolver(createTerminationSchema),
@@ -100,7 +100,7 @@ export function CreateTerminationDialog({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Nhân viên áp dụng <span className="text-destructive">*</span></FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Chọn nhân viên" />
@@ -200,7 +200,7 @@ export function CreateTerminationDialog({
                   <Select
                     onValueChange={(val) => field.onChange(val === "NONE" ? "" : val)}
                     value={field.value || "NONE"}
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Chọn nhân sự bàn giao (nếu có)" />

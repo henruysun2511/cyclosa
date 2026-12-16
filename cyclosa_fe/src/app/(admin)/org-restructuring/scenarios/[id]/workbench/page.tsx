@@ -43,7 +43,7 @@ export default function OrgWorkbenchPage() {
   const scenarioId = params.id as string;
 
   const { data: scenario, isLoading: isLoadingScenario } = useGetScenarioDetailQuery(scenarioId);
-  const { data: treeData = [], isLoading: isLoadingTree } = useGetScenarioTreeQuery(scenarioId);
+  const { data: treeData = [], isLoading: isLoadingTree, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetScenarioTreeQuery(scenarioId);
   const { data: impact, isLoading: isLoadingImpact } = useGetWhatIfImpactQuery(scenarioId);
   const { data: conflicts, isLoading: isLoadingConflicts } = useGetConflictsQuery(scenarioId);
 
@@ -333,7 +333,7 @@ export default function OrgWorkbenchPage() {
         departments={treeData}
         onSubmit={handleMergeDepartments}
         isLoading={isMerging}
-      />
+       selectOptionsLoading={selectOptionsLoading1} selectOptionsError={selectOptionsError1}/>
 
       {/* Dialog Chia tách */}
       <SplitDialog
@@ -342,7 +342,7 @@ export default function OrgWorkbenchPage() {
         departments={treeData}
         onSubmit={handleSplitDepartment}
         isLoading={isSplitting}
-      />
+       selectOptionsLoading={selectOptionsLoading1} selectOptionsError={selectOptionsError1}/>
 
       {/* Dialog Từ chối kịch bản */}
       <Dialog open={openReject} onOpenChange={setOpenReject}>

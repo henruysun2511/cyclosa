@@ -35,7 +35,7 @@ export function AssignComplaintDialog({
 }: AssignComplaintDialogProps) {
   const [handlerId, setHandlerId] = useState("");
   const [assignHandler, { isLoading }] = useAssignComplaintHandlerMutation();
-  const { data: employeesData } = useGetEmployeesQuery({ page: 1, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 1, size: 100 });
   const employees = employeesData?.items || [];
 
   const handleAssign = async () => {
@@ -76,7 +76,7 @@ export function AssignComplaintDialog({
             <label className="text-xs font-semibold">
               Cán bộ nhân sự thụ lý <span className="text-destructive">*</span>
             </label>
-            <Select value={handlerId} onValueChange={(val) => setHandlerId(val || "")}>
+            <Select value={handlerId} onValueChange={(val) => setHandlerId(val || "")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder="Chọn cán bộ HR phụ trách điều tra">
                   {employees.find((e) => e.id === handlerId)

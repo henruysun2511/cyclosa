@@ -23,6 +23,9 @@ interface KpiFiltersProps {
   onIsActiveChange: (value: string) => void;
   departments: DepartmentOption[];
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function KpiFilterBar({
@@ -34,6 +37,8 @@ export function KpiFilterBar({
   onIsActiveChange,
   departments,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: KpiFiltersProps) {
   return (
     <div className="p-4 rounded-xl border border-border bg-card shadow-xs space-y-3">
@@ -56,7 +61,7 @@ export function KpiFilterBar({
           <span className="text-xs font-medium text-muted-foreground shrink-0">
             Phòng ban:
           </span>
-          <Select value={departmentId} onValueChange={(val) => onDepartmentChange(val || "ALL")}>
+          <Select value={departmentId} onValueChange={(val) => onDepartmentChange(val || "ALL")} isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-8 text-xs bg-background flex-1">
               <SelectValue placeholder="Tất cả phòng ban">
                 {(val: string) => (!val || val === "ALL" ? "Tất cả phòng ban" : departments.find((d) => d.id === val)?.name || val)}

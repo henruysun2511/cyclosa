@@ -122,7 +122,7 @@ function WorkplaceMapContent() {
   const { data: mySeat, isLoading: isLoadingMySeat } = useGetMySeatQuery();
 
   // 2. Danh sách cơ sở / tòa nhà
-  const { data: sitesData } = useGetSitesQuery({ size: 100 });
+  const { data: sitesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetSitesQuery({ size: 100 });
   const sites = sitesData?.items || [];
 
   // Tầng mặc định fallback nếu user chưa có chỗ: Tầng 12 Keangnam Landmark 72
@@ -149,7 +149,7 @@ function WorkplaceMapContent() {
   }, [urlFloorId, mySeat?.floorId]);
 
   // 3. Danh sách tầng thuộc cơ sở đã chọn
-  const { data: floors = [] } = useGetFloorsBySiteIdQuery(selectedSiteId, {
+  const { data: floors = [], isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetFloorsBySiteIdQuery(selectedSiteId, {
     skip: !selectedSiteId,
   });
 
@@ -595,7 +595,7 @@ function WorkplaceMapContent() {
               onValueChange={(val) => {
                 if (val) setSelectedSiteId(val);
               }}
-            >
+             isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
               <SelectTrigger className="w-full h-9 text-xs">
                 <Building2 className="h-4 w-4 mr-2 text-muted-foreground shrink-0" />
                 <SelectValue placeholder="Chọn Tòa nhà / Cơ sở">
@@ -623,7 +623,7 @@ function WorkplaceMapContent() {
               onValueChange={(val) => {
                 if (val) setSelectedFloorId(val);
               }}
-            >
+             isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
               <SelectTrigger className="w-full h-9 text-xs">
                 <Layers className="h-4 w-4 mr-2 text-muted-foreground shrink-0" />
                 <SelectValue placeholder="Chọn Tầng làm việc">

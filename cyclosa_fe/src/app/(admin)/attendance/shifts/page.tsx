@@ -54,7 +54,7 @@ export default function ShiftsPage() {
 
   // Queries & Mutations
   const { data, isLoading, isFetching, refetch } = useGetShiftsQuery(queryFilters);
-  const { data: allShiftsData } = useGetShiftsQuery({ size: 200 });
+  const { data: allShiftsData } = useGetShiftsQuery({ size: 100 });
   const [createShift, { isLoading: isCreating }] = useCreateShiftMutation();
   const [updateShift, { isLoading: isUpdating }] = useUpdateShiftMutation();
   const [deleteShift, { isLoading: isDeleting }] = useDeleteShiftMutation();

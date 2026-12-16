@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Search, Loader2, Users } from "lucide-react";
 import type { PerformanceCycleDto } from "../../types/performance.types";
+import { PERFORMANCE_CYCLE_STATUS_LABELS } from "../../constants/performance.constants";
 
 interface EmployeeOption {
   id: string;
@@ -31,6 +32,9 @@ interface InitializeReviewsDialogProps {
   employees: EmployeeOption[];
   onSubmit: (cycleId: string, employeeIds: string[]) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function InitializeReviewsDialog({
@@ -41,10 +45,15 @@ export function InitializeReviewsDialog({
   employees,
   onSubmit,
   isLoading,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: InitializeReviewsDialogProps) {
   const [selectedCycleId, setSelectedCycleId] = useState<string>(
     defaultCycleId || cycles[0]?.id || ""
   );
+  const effectiveCycleId = cycles.some((cycle) => cycle.id === selectedCycleId)
+    ? selectedCycleId
+    : cycles.find((cycle) => cycle.id === defaultCycleId)?.id || cycles[0]?.id || "";
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [filterText, setFilterText] = useState("");
 
@@ -72,8 +81,8 @@ export function InitializeReviewsDialog({
   };
 
   const handleConfirm = async () => {
-    if (!selectedCycleId || selectedIds.length === 0) return;
-    await onSubmit(selectedCycleId, selectedIds);
+    if (!effectiveCycleId || selectedIds.length === 0) return;
+    await onSubmit(effectiveCycleId, selectedIds);
     onOpenChange(false);
     setSelectedIds([]);
   };
@@ -96,13 +105,18 @@ export function InitializeReviewsDialog({
           <div>
             <Label className="text-xs font-medium">Kỳ đánh giá áp dụng</Label>
             <select
-              value={selectedCycleId}
+              value={effectiveCycleId}
               onChange={(e) => setSelectedCycleId(e.target.value)}
               className="mt-1 flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-xs shadow-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
-            >
+             aria-busy={selectOptionsLoading} disabled={selectOptionsLoading || selectOptionsError || cycles.length === 0}>
+              {(selectOptionsLoading || selectOptionsError || cycles.length === 0) && (
+                <option value="" disabled>
+                  {selectOptionsLoading ? "Đang tải kỳ đánh giá..." : selectOptionsError ? "Không tải được kỳ đánh giá" : "Không có kỳ đánh giá phù hợp"}
+                </option>
+              )}
               {cycles.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} ({c.status === "ACTIVE" ? "Đang mở" : c.status})
+                  {c.name} ({PERFORMANCE_CYCLE_STATUS_LABELS[c.status]})
                 </option>
               ))}
             </select>
@@ -181,7 +195,7 @@ export function InitializeReviewsDialog({
             type="button"
             size="sm"
             onClick={handleConfirm}
-            disabled={isLoading || selectedIds.length === 0 || !selectedCycleId}
+            disabled={isLoading || selectOptionsLoading || selectOptionsError || selectedIds.length === 0 || !effectiveCycleId}
             className="h-8 text-xs gap-1.5"
           >
             {isLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}

@@ -11,7 +11,7 @@ export const templateItemSchema = z.object({
     .min(3, "Tiêu đề công việc phải có ít nhất 3 ký tự")
     .max(255, "Tiêu đề không được vượt quá 255 ký tự"),
   description: z.string().optional(),
-  taskGroup: z.enum(["DOCS", "EQUIPMENT", "ACCOUNTS", "TRAINING", "ORIENTATION"], {
+  taskGroup: z.enum(["DOCUMENTS", "EQUIPMENT", "ACCOUNTS", "OTHER", "ORIENTATION"], {
     message: "Vui lòng chọn nhóm công việc hợp lệ",
   }),
   targetDayOffset: z
@@ -87,7 +87,7 @@ export const provisionItAccountSchema = z.object({
 export const adHocTaskSchema = z.object({
   title: z.string().min(3, "Tiêu đề công việc phát sinh phải có ít nhất 3 ký tự"),
   description: z.string().optional(),
-  taskGroup: z.enum(["DOCS", "EQUIPMENT", "ACCOUNTS", "TRAINING", "ORIENTATION"]),
+  taskGroup: z.enum(["DOCUMENTS", "EQUIPMENT", "ACCOUNTS", "OTHER", "ORIENTATION"]),
   dueDate: z.string().min(1, "Vui lòng chọn ngày hạn hoàn thành"),
   isMandatory: z.boolean(),
   assigneeRole: z.string().optional(),

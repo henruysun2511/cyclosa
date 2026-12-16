@@ -52,7 +52,7 @@ export function ExitInterviewDialog({
   onOpenChange,
 }: ExitInterviewDialogProps) {
   const [saveExitInterview, { isLoading }] = useSaveExitInterviewMutation();
-  const { data: employeeData } = useGetEmployeesQuery({ size: 100 });
+  const { data: employeeData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ size: 100 });
 
   const form = useForm<SaveExitInterviewFormValues>({
     resolver: zodResolver(saveExitInterviewSchema),
@@ -125,7 +125,7 @@ export function ExitInterviewDialog({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Người phỏng vấn (HR) <span className="text-destructive">*</span></FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Chọn người phỏng vấn" />

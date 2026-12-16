@@ -158,20 +158,14 @@ export function CycleFormDialog({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="MONTHLY">
-                          {PERFORMANCE_CYCLE_TYPE_LABELS.MONTHLY}
-                        </SelectItem>
                         <SelectItem value="QUARTERLY">
                           {PERFORMANCE_CYCLE_TYPE_LABELS.QUARTERLY}
                         </SelectItem>
-                        <SelectItem value="HALF_YEAR">
-                          {PERFORMANCE_CYCLE_TYPE_LABELS.HALF_YEAR}
+                        <SelectItem value="SEMI_ANNUAL">
+                          {PERFORMANCE_CYCLE_TYPE_LABELS.SEMI_ANNUAL}
                         </SelectItem>
                         <SelectItem value="ANNUAL">
                           {PERFORMANCE_CYCLE_TYPE_LABELS.ANNUAL}
-                        </SelectItem>
-                        <SelectItem value="PROBATION">
-                          {PERFORMANCE_CYCLE_TYPE_LABELS.PROBATION}
                         </SelectItem>
                       </SelectContent>
                     </Select>

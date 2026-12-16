@@ -65,7 +65,7 @@ export default function AtsPipelinePage() {
     resetFilters,
   } = useApplicationFilters();
 
-  const { data: jobOpeningsData } = useGetJobOpeningsQuery({ size: 100 });
+  const { data: jobOpeningsData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetJobOpeningsQuery({ size: 100 });
   const jobOpenings = jobOpeningsData?.items || [];
 
   const { data, isLoading, isFetching, refetch } = useGetApplicationsQuery({
@@ -210,7 +210,7 @@ export default function AtsPipelinePage() {
 
           {/* Chọn vị trí tuyển dụng */}
           <div className="w-full sm:w-64">
-            <Select value={jobOpeningId} onValueChange={(val) => setJobOpeningId(val || "ALL")}>
+            <Select value={jobOpeningId} onValueChange={(val) => setJobOpeningId(val || "ALL")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder="Lọc theo vị trí tuyển dụng">
                   {jobOpeningId === "ALL"

@@ -41,7 +41,7 @@ export default function NewWorkplaceIssuePage() {
 
   // Queries gọi API vị trí bàn làm việc thật
   const { data: mySeat } = useGetMySeatQuery();
-  const { data: seatsData, isLoading: isLoadingSeats } = useGetSeatsQuery({ size: 100 });
+  const { data: seatsData, isLoading: isLoadingSeats, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetSeatsQuery({ size: 100 });
   const seats = seatsData?.items || [];
 
   const [reportIssue, { isLoading }] = useReportIssueMutation();
@@ -171,7 +171,7 @@ export default function NewWorkplaceIssuePage() {
               {/* Vị trí phát sinh: Dùng Dropdown Select gọi API CSDL, tuyệt đối không bắt người dùng nhập mã chuỗi */}
               <div className="space-y-1.5">
                 <Label htmlFor="seatId">Vị trí phát sinh sự cố <span className="text-rose-500">*</span></Label>
-                <Select value={selectedLocation} onValueChange={(val) => setSelectedLocation(val || "OTHER")}>
+                <Select value={selectedLocation} onValueChange={(val) => setSelectedLocation(val || "OTHER")} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                   <SelectTrigger id="seatId">
                     <SelectValue placeholder="Chọn vị trí hoặc bàn làm việc..." />
                   </SelectTrigger>

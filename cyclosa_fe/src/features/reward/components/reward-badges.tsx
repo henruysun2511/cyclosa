@@ -21,14 +21,14 @@ export function RewardTypeBadge({ type }: { type: RewardType }) {
       </span>
     );
   }
-  if (type === "CERTIFICATE" || type === "TROPHY") {
+  if (type === "CERTIFICATE") {
     return (
       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-600 text-white shadow-2xs">
         {label}
       </span>
     );
   }
-  if (type === "PROMOTION_RECOMMENDATION") {
+  if (type === "PROMOTION_PROPOSAL") {
     return (
       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-600 text-white shadow-2xs">
         {label}

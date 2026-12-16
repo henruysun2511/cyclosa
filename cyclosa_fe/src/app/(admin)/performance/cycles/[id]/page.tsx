@@ -49,7 +49,7 @@ export default function PerformanceCycleDetailPage({
     isLoading: isCycleLoading,
     isFetching: isCycleFetching,
     refetch: refetchCycle,
-  } = useGetCycleByIdQuery(cycleId);
+   isError: selectOptionsError0 } = useGetCycleByIdQuery(cycleId);
 
   const {
     data: summaryData,
@@ -68,7 +68,7 @@ export default function PerformanceCycleDetailPage({
   });
 
   const { data: employeesData } = useGetEmployeesQuery({
-    size: 200,
+    size: 100,
     status: "ACTIVE",
   });
 
@@ -373,7 +373,7 @@ export default function PerformanceCycleDetailPage({
         employees={employees}
         onSubmit={handleInitializeReviews}
         isLoading={isInitializing}
-      />
+       selectOptionsLoading={isCycleFetching} selectOptionsError={selectOptionsError0}/>
     </div>
   );
 }

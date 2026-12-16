@@ -35,10 +35,10 @@ export default function LeavePoliciesPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedPolicy, setSelectedPolicy] = useState<LeavePolicyDto | null>(null);
 
-  const { data: leaveTypesRes } = useGetActiveLeaveTypesQuery();
+  const { data: leaveTypesRes, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetActiveLeaveTypesQuery();
   const leaveTypes = leaveTypesRes?.data || [];
 
-  const { data, isLoading } = useGetLeavePoliciesQuery({
+  const { data, isLoading, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetLeavePoliciesQuery({
     keyword: debouncedSearch || undefined,
     leaveTypeId,
     contractType,
@@ -97,7 +97,7 @@ export default function LeavePoliciesPage() {
         onContractTypeChange={setContractType}
         leaveTypes={leaveTypes}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading0 || selectOptionsLoading1} selectOptionsError={selectOptionsError0 || selectOptionsError1}/>
 
       <LeavePolicyTable
         items={items}

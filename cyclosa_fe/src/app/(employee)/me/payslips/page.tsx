@@ -88,7 +88,7 @@ function EmployeePayslipContent() {
   const paramId = searchParams.get("id");
 
   // Nạp danh sách phiếu lương cá nhân từ API
-  const { data: payslipListData, isLoading: isListLoading } = useGetMyPayslipsQuery();
+  const { data: payslipListData, isLoading: isListLoading, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetMyPayslipsQuery();
   const { data: myProfile } = useGetMyProfileQuery();
   const { data: meRes } = useGetMeQuery();
 
@@ -227,10 +227,15 @@ function EmployeePayslipContent() {
             value={activeId}
             onChange={(e) => setSelectedId(e.target.value)}
             className="h-9 px-3 text-xs rounded-xl border border-border bg-card text-foreground font-medium shadow-xs focus:outline-hidden"
-          >
+           aria-busy={selectOptionsLoading0} disabled={selectOptionsLoading0}>
+            {(selectOptionsLoading0 || selectOptionsError0 || payslips.length === 0) && (
+              <option value="" disabled>
+                {selectOptionsLoading0 ? "Đang tải kỳ lương..." : selectOptionsError0 ? "Không tải được kỳ lương" : "Không có kỳ lương phù hợp"}
+              </option>
+            )}
             {payslips.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.payrollPeriodName || `Kỳ lương ${p.payrollPeriodCode || p.id.slice(0, 8)}`}
+                {p.payrollPeriodName || (p.payrollPeriodCode ? `Kỳ lương ${p.payrollPeriodCode}` : "Kỳ lương chưa có tên")}
               </option>
             ))}
           </select>

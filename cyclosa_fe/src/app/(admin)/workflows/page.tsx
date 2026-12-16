@@ -74,10 +74,10 @@ export default function WorkflowDefinitionsPage() {
     resetFilters,
   } = useWorkflowDefinitionFilters();
 
-  const { data: companiesData } = useGetCompaniesQuery({ size: 100 });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 100 });
   const companies = companiesData?.items || [];
 
-  const { data, isLoading, isFetching, refetch } = useGetWorkflowDefinitionsQuery({
+  const { data, isLoading, isFetching, refetch, isError: selectOptionsError1 } = useGetWorkflowDefinitionsQuery({
     page: Math.max(0, page - 1),
     size,
     keyword: debouncedSearch.trim() || undefined,
@@ -176,7 +176,7 @@ export default function WorkflowDefinitionsPage() {
           <div className="flex items-center gap-1.5 flex-1 min-w-[200px]">
             <Building2 className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <span className="text-xs font-medium text-muted-foreground shrink-0">Công ty:</span>
-            <Select value={companyId || "all"} onValueChange={(val) => setCompanyId(val || "")}>
+            <Select value={companyId || "all"} onValueChange={(val) => setCompanyId(val || "")} isLoading={selectOptionsLoading0 || isFetching} isError={selectOptionsError0 || selectOptionsError1}>
               <SelectTrigger className="w-full h-8 text-xs bg-background">
                 <SelectValue placeholder="Tất cả công ty">
                   {companyId && companyId !== "all"

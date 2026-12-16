@@ -1,9 +1,5 @@
 export type PerformanceCycleType =
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "HALF_YEAR"
-  | "ANNUAL"
-  | "PROBATION";
+  "QUARTERLY" | "SEMI_ANNUAL" | "ANNUAL";
 
 export type PerformanceCycleStatus = "DRAFT" | "ACTIVE" | "CLOSED";
 

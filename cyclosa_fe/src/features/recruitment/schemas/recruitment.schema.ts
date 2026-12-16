@@ -17,7 +17,7 @@ export const recruitmentRequestFormSchema = z.object({
     .int("Số lượng phải là số nguyên")
     .min(1, "Số lượng chỉ tiêu tối thiểu là 1"),
   employmentType: z.enum(
-    ["FULL_TIME", "PART_TIME", "CONTRACT", "INTERNSHIP", "TEMPORARY"],
+    ["FULL_TIME", "PART_TIME", "INTERN", "CONTRACTOR"],
     { required_error: "Vui lòng chọn loại hình làm việc" }
   ),
   reason: z
@@ -51,7 +51,7 @@ export const jobOpeningFormSchema = z.object({
     .int("Chỉ tiêu phải là số nguyên")
     .min(1, "Chỉ tiêu cần tuyển tối thiểu là 1"),
   employmentType: z.enum(
-    ["FULL_TIME", "PART_TIME", "CONTRACT", "INTERNSHIP", "TEMPORARY"],
+    ["FULL_TIME", "PART_TIME", "INTERN", "CONTRACTOR"],
     { required_error: "Vui lòng chọn loại hình công việc" }
   ),
   workplaceType: z.enum(["ONSITE", "HYBRID", "REMOTE"], {
@@ -170,7 +170,7 @@ export const internalOppFormSchema = z.object({
   jobOpeningId: z
     .string({ required_error: "Vui lòng chọn vị trí tuyển dụng tương ứng" })
     .min(1, "Vui lòng chọn vị trí"),
-  opportunityType: z.enum(["TRANSFER", "PROMOTION", "SHORT_TERM_PROJECT"], {
+  opportunityType: z.enum(["OPEN_POSITION", "SHORT_TERM_PROJECT"], {
     required_error: "Vui lòng chọn loại cơ hội nội bộ",
   }),
   description: z

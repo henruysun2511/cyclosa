@@ -49,7 +49,7 @@ export function LeavePolicyDialog({
   const isEdit = !!policy;
   const [createPolicy, { isLoading: isCreating }] = useCreateLeavePolicyMutation();
   const [updatePolicy, { isLoading: isUpdating }] = useUpdateLeavePolicyMutation();
-  const { data: leaveTypesRes } = useGetActiveLeaveTypesQuery();
+  const { data: leaveTypesRes, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetActiveLeaveTypesQuery();
   const leaveTypes = leaveTypesRes?.data || [];
 
   const {
@@ -169,7 +169,7 @@ export function LeavePolicyDialog({
                     value={field.value}
                     onValueChange={(val) => field.onChange(val)}
                     disabled={isEdit}
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger className="w-full">
                       <span
                         className={

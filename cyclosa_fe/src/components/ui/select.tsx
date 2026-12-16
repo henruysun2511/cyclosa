@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
-import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon, Loader2Icon } from "lucide-react"
 
 // =============================================================================
 // BỘ TỪ ĐIỂN MAPPING TỰ ĐỘNG CÁC ENUMS / VALUE TIẾNG ANH SANG TIẾNG VIỆT
@@ -218,7 +218,50 @@ export const COMMON_SELECT_LABELS: Record<string, string> = {
   ROOM: "Phòng họp",
 }
 
-const Select = SelectPrimitive.Root
+const SelectOptionsContext = React.createContext({
+  labels: new Map<unknown, React.ReactNode>(),
+  count: 0,
+  isLoading: false,
+  isError: false,
+})
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+  children,
+  isLoading = false,
+  isError = false,
+  disabled,
+  ...props
+}: SelectPrimitive.Root.Props<Value, Multiple> & {
+  isLoading?: boolean
+  isError?: boolean
+}) {
+  const options = React.useMemo(() => {
+    const labels = new Map<unknown, React.ReactNode>()
+    let count = 0
+    function collect(nodes: React.ReactNode) {
+      React.Children.forEach(nodes, (node) => {
+        if (!React.isValidElement<{ value?: unknown; label?: string; children?: React.ReactNode }>(node)) return
+        if (node.type === SelectItem) {
+          const label = node.props.label ?? node.props.children
+          labels.set(node.props.value, label == null || label === "" ? "Lựa chọn chưa có tên" : label)
+          count += 1
+        } else {
+          collect(node.props.children)
+        }
+      })
+    }
+    collect(children)
+    return { labels, count, isLoading, isError }
+  }, [children, isLoading, isError])
+
+  return (
+    <SelectOptionsContext.Provider value={options}>
+      <SelectPrimitive.Root {...props} disabled={disabled || isLoading}>
+        {children}
+      </SelectPrimitive.Root>
+    </SelectOptionsContext.Provider>
+  )
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
@@ -236,13 +279,17 @@ function SelectValue({
   placeholder,
   ...props
 }: SelectPrimitive.Value.Props) {
+  const options = React.useContext(SelectOptionsContext)
   const formatValue = React.useCallback(
-    (val: any) => {
+    (val: unknown): React.ReactNode => {
+      if (options.isLoading) return "Đang tải..."
+      if (options.isError) return "Không tải được danh sách"
       // 1. Nếu developer truyền hàm format tùy chỉnh thì ưu tiên cao nhất
       if (typeof children === "function") {
-        return children(val);
+        const formatted = children(val);
+        if (formatted != null && formatted !== val) return formatted;
       }
-      if (children != null) {
+      if (children != null && typeof children !== "function" && children !== val) {
         return children;
       }
 
@@ -252,6 +299,9 @@ function SelectValue({
       }
 
       const strVal = String(val);
+
+      // Lấy nhãn từ các lựa chọn đã render, kể cả khi popup đang đóng.
+      if (options.labels.has(val)) return options.labels.get(val);
 
       // 3. Xử lý "ALL" / "all": Trả về placeholder nếu là chuỗi tiếng Việt hoặc "Tất cả"
       if (strVal === "ALL" || strVal === "all") {
@@ -275,9 +325,12 @@ function SelectValue({
       if (strVal === "true") return "Đang kích hoạt";
       if (strVal === "false") return "Ngừng kích hoạt";
 
-      return val;
+      if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(strVal) || /^[A-Z][A-Z0-9_]{2,}$/.test(strVal)) {
+        return placeholder ?? "Lựa chọn không còn khả dụng";
+      }
+      return typeof val === "string" || typeof val === "number" ? val : placeholder;
     },
-    [children, placeholder]
+    [children, placeholder, options]
   );
 
   return (
@@ -300,10 +353,12 @@ function SelectTrigger({
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default"
 }) {
+  const { isLoading } = React.useContext(SelectOptionsContext)
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
+      aria-busy={isLoading || undefined}
       className={cn(
         "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -311,11 +366,11 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon
+      {isLoading ? <Loader2Icon className="size-4 animate-spin" aria-hidden="true" /> : <SelectPrimitive.Icon
         render={
           <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
         }
-      />
+      />}
     </SelectPrimitive.Trigger>
   )
 }
@@ -334,6 +389,7 @@ function SelectContent({
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
+  const { isLoading, isError, count } = React.useContext(SelectOptionsContext)
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -351,7 +407,13 @@ function SelectContent({
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectPrimitive.List>
+            {isLoading || isError || count === 0 ? (
+              <div role="status" className="px-3 py-2 text-sm text-muted-foreground">
+                {isLoading ? "Đang tải danh sách..." : isError ? "Không tải được danh sách. Vui lòng thử lại." : "Không có lựa chọn phù hợp"}
+              </div>
+            ) : children}
+          </SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -387,7 +449,7 @@ function SelectItem({
       {...props}
     >
       <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
-        {children}
+        {children == null || children === "" ? props.label || "Lựa chọn chưa có tên" : children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={

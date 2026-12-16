@@ -27,6 +27,9 @@ interface ReviewFiltersProps {
   cycles: OptionItem[];
   departments: OptionItem[];
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function ReviewFilters({
@@ -41,6 +44,8 @@ export function ReviewFilters({
   cycles,
   departments,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: ReviewFiltersProps) {
   return (
     <div className="p-4 rounded-xl border border-border bg-card shadow-xs space-y-3">
@@ -63,7 +68,7 @@ export function ReviewFilters({
           <span className="text-xs font-medium text-muted-foreground shrink-0">
             Kỳ đánh giá:
           </span>
-          <Select value={cycleId} onValueChange={(val) => onCycleChange(val || "ALL")}>
+          <Select value={cycleId} onValueChange={(val) => onCycleChange(val || "ALL")} isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-8 text-xs bg-background flex-1">
               <SelectValue placeholder="Tất cả kỳ đánh giá">
                 {(val: string) => (!val || val === "ALL" ? "Tất cả kỳ đánh giá" : cycles.find((c) => c.id === val)?.name || val)}
@@ -86,7 +91,7 @@ export function ReviewFilters({
           <span className="text-xs font-medium text-muted-foreground shrink-0">
             Phòng ban:
           </span>
-          <Select value={departmentId} onValueChange={(val) => onDepartmentChange(val || "ALL")}>
+          <Select value={departmentId} onValueChange={(val) => onDepartmentChange(val || "ALL")} isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-8 text-xs bg-background flex-1">
               <SelectValue placeholder="Tất cả phòng ban">
                 {(val: string) => (!val || val === "ALL" ? "Tất cả phòng ban" : departments.find((d) => d.id === val)?.name || val)}

@@ -44,6 +44,9 @@ interface SuccessionPlanDialogProps {
   jobTitles: { id: string; name: string; code: string }[];
   onSubmit: (values: SuccessionPlanFormValues) => Promise<void>;
   isSubmitting?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function SuccessionPlanDialog({
@@ -55,6 +58,8 @@ export function SuccessionPlanDialog({
   jobTitles,
   onSubmit,
   isSubmitting = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: SuccessionPlanDialogProps) {
   const form = useForm<SuccessionPlanFormValues>({
     resolver: zodResolver(successionPlanFormSchema),
@@ -123,7 +128,7 @@ export function SuccessionPlanDialog({
                       disabled={mode === "edit"}
                       value={field.value}
                       onValueChange={field.onChange}
-                    >
+                     isLoading={selectOptionsLoading} isError={selectOptionsError}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn phòng ban">
@@ -157,7 +162,7 @@ export function SuccessionPlanDialog({
                       disabled={mode === "edit"}
                       value={field.value}
                       onValueChange={field.onChange}
-                    >
+                     isLoading={selectOptionsLoading} isError={selectOptionsError}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn chức danh trọng yếu">

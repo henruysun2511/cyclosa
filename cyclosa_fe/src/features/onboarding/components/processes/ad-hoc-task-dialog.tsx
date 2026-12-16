@@ -61,7 +61,7 @@ export function AdHocTaskDialog({
     defaultValues: {
       title: "",
       description: "",
-      taskGroup: "TRAINING",
+      taskGroup: "OTHER",
       dueDate: getTomorrowDateString(),
       isMandatory: false,
       assigneeRole: "HR",

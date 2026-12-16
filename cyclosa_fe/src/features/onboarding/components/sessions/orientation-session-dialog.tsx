@@ -33,7 +33,7 @@ export function OrientationSessionDialog({
   onOpenChange,
   onConfirm,
 }: OrientationSessionDialogProps) {
-  const { data: employeeData } = useGetEmployeesQuery({ page: 0, size: 200 });
+  const { data: employeeData } = useGetEmployeesQuery({ page: 0, size: 100 });
   const employees = employeeData?.items || [];
 
   const [selectedAttendees, setSelectedAttendees] = useState<string[]>([]);

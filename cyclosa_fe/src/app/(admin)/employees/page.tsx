@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -55,18 +57,19 @@ export default function EmployeesPage() {
   const [statusEmployeeId, setStatusEmployeeId] = useState<string | null>(null);
 
   // Nạp danh mục công ty
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 });
+  const { data: companiesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetCompaniesQuery({ size: 50 });
   const companies = companiesData?.items || [];
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   // Tự động gán công ty đầu tiên lên URL nếu chưa có
   useEffect(() => {
     if (!companyId && companies.length > 0) {
-      setCompanyId(companies[0].id);
+      setCompanyId(preferredCompanyId);
     }
-  }, [companies, companyId, setCompanyId]);
+  }, [companies, companyId, setCompanyId, preferredCompanyId]);
 
   // Nạp danh sách phòng ban theo công ty
-  const { data: deptData } = useGetDepartmentsQuery(
+  const { data: deptData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetDepartmentsQuery(
     { companyId, size: 100 },
     { skip: !companyId }
   );
@@ -217,7 +220,7 @@ export default function EmployeesPage() {
         onReset={resetFilters}
         onExport={handleExport}
         isExporting={isExporting}
-      />
+       selectOptionsLoading={selectOptionsLoading1 || selectOptionsLoading2} selectOptionsError={selectOptionsError1 || selectOptionsError2}/>
 
       {/* 4. Bảng Dữ liệu & Phân trang */}
       <EmployeeTable

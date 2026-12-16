@@ -64,15 +64,15 @@ export function WorkflowDefinitionForm({
   const router = useRouter();
 
   // Load companies
-  const { data: companiesData } = useGetCompaniesQuery({ size: 100 });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 100 });
   const companies = companiesData?.items || [];
 
   // Load roles
-  const { data: rolesData } = useGetRolesQuery({ size: 100 });
+  const { data: rolesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetRolesQuery({ size: 100 });
   const roles = rolesData?.data?.items || [];
 
   // Load employees
-  const { data: employeesData } = useGetEmployeesQuery({ size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetEmployeesQuery({ size: 100 });
   const employees = employeesData?.items || [];
 
   const defaultValues: WorkflowDefinitionFormValues = initialData
@@ -220,7 +220,7 @@ export function WorkflowDefinitionForm({
                   }}
                   roles={roles}
                   employees={employees}
-                />
+                 selectOptionsLoading={selectOptionsLoading1 || selectOptionsLoading2} selectOptionsError={selectOptionsError1 || selectOptionsError2}/>
               ) : (
                 fields.map((field, index) => {
                   const approverType = form.watch(`steps.${index}.approverType`);
@@ -341,7 +341,7 @@ export function WorkflowDefinitionForm({
                                     shouldValidate: true,
                                   })
                                 }
-                              >
+                               isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                                 <SelectTrigger className="h-8 text-xs">
                                   <SelectValue placeholder="Chọn vai trò...">
                                     {roles.find((r) => r.id === form.watch(`steps.${index}.approverRoleId`))?.name}
@@ -373,7 +373,7 @@ export function WorkflowDefinitionForm({
                                     shouldValidate: true,
                                   })
                                 }
-                              >
+                               isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                                 <SelectTrigger className="h-8 text-xs">
                                   <SelectValue placeholder="Chọn nhân viên...">
                                     {(() => {
@@ -493,7 +493,7 @@ export function WorkflowDefinitionForm({
                   onValueChange={(val) =>
                     form.setValue("companyId", val || "", { shouldValidate: true })
                   }
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="w-full h-9 text-xs">
                     <SelectValue placeholder="Chọn công ty">
                       {(() => {

@@ -315,6 +315,9 @@ interface WorkflowFlowCanvasProps {
   onChangeSteps: (steps: CreateWorkflowStepRequest[]) => void;
   roles: RoleOption[];
   employees: EmployeeOption[];
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function WorkflowFlowCanvas({
@@ -322,6 +325,8 @@ export function WorkflowFlowCanvas({
   onChangeSteps,
   roles,
   employees,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: WorkflowFlowCanvasProps) {
   // Modal Edit Step State
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
@@ -771,7 +776,7 @@ export function WorkflowFlowCanvas({
                     onValueChange={(val) =>
                       setEditStepForm({ ...editStepForm, approverRoleId: val })
                     }
-                  >
+                   isLoading={selectOptionsLoading} isError={selectOptionsError}>
                     <SelectTrigger className="w-full h-9 text-xs">
                       <SelectValue placeholder="Chọn vai trò...">
                         {roles.find((r) => r.id === editStepForm.approverRoleId)?.name}
@@ -796,7 +801,7 @@ export function WorkflowFlowCanvas({
                     onValueChange={(val) =>
                       setEditStepForm({ ...editStepForm, approverEmployeeId: val })
                     }
-                  >
+                   isLoading={selectOptionsLoading} isError={selectOptionsError}>
                     <SelectTrigger className="w-full h-9 text-xs">
                       <SelectValue placeholder="Chọn nhân viên...">
                         {(() => {

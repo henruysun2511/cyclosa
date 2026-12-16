@@ -57,8 +57,8 @@ export default function SuccessionPlansPage() {
     refetch: refetchStats,
   } = useGetCareerStatisticsQuery();
 
-  const { data: jobTitlesData } = useGetAllJobTitlesQuery();
-  const { data: departmentsData } = useGetDepartmentsQuery({ size: 100 });
+  const { data: jobTitlesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetAllJobTitlesQuery();
+  const { data: departmentsData, isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetDepartmentsQuery({ size: 100 });
 
   const [createPlan, { isLoading: isCreating }] = useCreateSuccessionPlanMutation();
   const [updatePlan, { isLoading: isUpdating }] = useUpdateSuccessionPlanMutation();
@@ -203,7 +203,7 @@ export default function SuccessionPlansPage() {
         onRiskChange={setRiskLevel}
         onDepartmentChange={setDepartmentId}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading3} selectOptionsError={selectOptionsError3}/>
 
       {/* Bảng kế hoạch kế nhiệm */}
       <SuccessionPlanTable
@@ -233,7 +233,7 @@ export default function SuccessionPlansPage() {
         jobTitles={jobTitlesList}
         onSubmit={handleDialogSubmit}
         isSubmitting={isCreating || isUpdating}
-      />
+       selectOptionsLoading={selectOptionsLoading3 || selectOptionsLoading2} selectOptionsError={selectOptionsError3 || selectOptionsError2}/>
     </div>
   );
 }

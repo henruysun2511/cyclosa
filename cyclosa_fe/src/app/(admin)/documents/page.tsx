@@ -57,7 +57,7 @@ export default function DocumentsPage() {
   const [holdModalOpen, setHoldModalOpen] = useState(false);
 
   // RTK Query hooks
-  const { data: documentTypes = [] } = useGetSimpleDocumentTypesQuery();
+  const { data: documentTypes = [], isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetSimpleDocumentTypesQuery();
   const {
     data: documentsData,
     isLoading,
@@ -209,7 +209,7 @@ export default function DocumentsPage() {
         selectedLegalHold={isLegalHold}
         onLegalHoldChange={setIsLegalHold}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading0} selectOptionsError={selectOptionsError0}/>
 
       {/* 4. Bảng Dữ liệu Chuẩn Table (Rule 04) */}
       <DocumentTable

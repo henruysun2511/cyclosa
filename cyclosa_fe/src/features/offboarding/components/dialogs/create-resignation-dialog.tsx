@@ -47,7 +47,7 @@ export function CreateResignationDialog({
   onOpenChange,
 }: CreateResignationDialogProps) {
   const [createResignation, { isLoading }] = useCreateResignationMutation();
-  const { data: employeeData } = useGetEmployeesQuery({ size: 100 });
+  const { data: employeeData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ size: 100 });
 
   const form = useForm<CreateResignationFormValues>({
     resolver: zodResolver(createResignationSchema),
@@ -101,7 +101,7 @@ export function CreateResignationDialog({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Nhân viên làm đơn <span className="text-destructive">*</span></FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Chọn nhân viên" />
@@ -201,7 +201,7 @@ export function CreateResignationDialog({
                   <Select
                     onValueChange={(val) => field.onChange(val === "NONE" ? "" : val)}
                     value={field.value || "NONE"}
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Chọn nhân sự bàn giao (nếu có)" />

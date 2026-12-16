@@ -4,10 +4,10 @@
  */
 
 export type OnboardingTaskGroup =
-  | "DOCS"
+  | "DOCUMENTS"
   | "EQUIPMENT"
   | "ACCOUNTS"
-  | "TRAINING"
+  | "OTHER"
   | "ORIENTATION";
 
 export type OnboardingStatus =

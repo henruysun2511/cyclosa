@@ -6,7 +6,7 @@ import { SplitScreenReview } from "@/features/digital-records/components/split-s
 
 export default function DocumentOcrVerifyPage() {
   const [selectedId, setSelectedId] = useState("");
-  const { data, isLoading, isError } = useGetDocumentsQuery({ page: 0, size: 50 });
+  const { data, isLoading, isError, isFetching: selectOptionsLoading0 } = useGetDocumentsQuery({ page: 0, size: 50 });
   const documents = data?.items ?? [];
   const currentId = selectedId || documents[0]?.id || "";
   const { currentData: document, isFetching } = useGetDocumentDetailQuery(currentId, { skip: !currentId });
@@ -17,7 +17,12 @@ export default function DocumentOcrVerifyPage() {
         <h1 className="text-xl font-semibold">Đối soát OCR</h1>
         <label className="mt-2 flex max-w-lg flex-col gap-1 text-sm">
           Tài liệu
-          <select className="rounded-md border bg-background p-2" value={currentId} onChange={event => setSelectedId(event.target.value)}>
+          <select className="rounded-md border bg-background p-2" value={currentId} onChange={event => setSelectedId(event.target.value)} aria-busy={selectOptionsLoading0} disabled={selectOptionsLoading0}>
+            {(selectOptionsLoading0 || isError || documents.length === 0) && (
+              <option value="" disabled>
+                {selectOptionsLoading0 ? "Đang tải tài liệu..." : isError ? "Không tải được danh sách tài liệu" : "Không có tài liệu phù hợp"}
+              </option>
+            )}
             {documents.map(item => <option key={item.id} value={item.id}>{item.documentCode} · {item.title}</option>)}
           </select>
         </label>

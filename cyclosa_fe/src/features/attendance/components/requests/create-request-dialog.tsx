@@ -47,7 +47,7 @@ export function CreateRequestDialog({
   onSuccess,
 }: CreateRequestDialogProps) {
   const [createRequest, { isLoading }] = useCreateAttendanceRequestMutation();
-  const { data: shiftsData } = useGetShiftsQuery({ activeOnly: true, size: 50 });
+  const { data: shiftsData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetShiftsQuery({ activeOnly: true, size: 50 });
   const shifts = shiftsData?.data?.items || [];
 
   const form = useForm<CreateAttendanceRequestFormValues>({
@@ -146,7 +146,7 @@ export function CreateRequestDialog({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Ca làm việc</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value || ""}>
+                    <Select onValueChange={field.onChange} value={field.value || ""} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Chọn ca (nếu có)" />

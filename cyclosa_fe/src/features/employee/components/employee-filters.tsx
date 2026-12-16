@@ -43,6 +43,9 @@ interface EmployeeFiltersProps {
   onReset: () => void;
   onExport?: () => void;
   isExporting?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function EmployeeFilters({
@@ -59,6 +62,8 @@ export function EmployeeFilters({
   onReset,
   onExport,
   isExporting,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: EmployeeFiltersProps) {
   const [searchTerm, setSearchTerm] = useState(keyword);
 
@@ -103,7 +108,7 @@ export function EmployeeFilters({
             <Select
               value={selectedCompanyId}
               onValueChange={(val) => val && onCompanyChange(val)}
-            >
+             isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="w-full h-8 text-xs bg-background">
                 <SelectValue placeholder="Chọn công ty...">
                   {(val: string) => {
@@ -130,7 +135,7 @@ export function EmployeeFilters({
             <Select
               value={selectedDepartmentId || "all"}
               onValueChange={(val) => onDepartmentChange(val === "all" ? "" : (val || ""))}
-            >
+             isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="w-full h-8 text-xs bg-background">
                 <SelectValue placeholder="Tất cả phòng ban">
                   {(val: string) => {

@@ -43,7 +43,7 @@ export function InterviewScheduleDialog({
   onSubmit,
   isLoading = false,
 }: InterviewScheduleDialogProps) {
-  const { data: appsData } = useGetApplicationsQuery({ size: 100 });
+  const { data: appsData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetApplicationsQuery({ size: 100 });
   const applications = appsData?.items || [];
 
   const { data: empData } = useGetEmployeesQuery({ size: 100 });
@@ -115,7 +115,7 @@ export function InterviewScheduleDialog({
             <Select
               value={selectedAppId}
               onValueChange={(val) => setValue("applicationId", val || "", { shouldValidate: true })}
-            >
+             isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder="Chọn ứng viên phỏng vấn">
                   {applications.find((a) => a.id === selectedAppId)

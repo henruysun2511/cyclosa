@@ -287,7 +287,7 @@ export function TransferFormDialog({
                       value={field.value}
                       onValueChange={field.onChange}
                       disabled={isEditing || isLoadingEmployees}
-                    >
+                     isLoading={isLoadingEmployees} isError={isEmployeesError}>
                       <FormControl>
                         <SelectTrigger className="h-9 w-full min-w-0">
                           <SelectValue placeholder="Chọn nhân viên cần điều chuyển">
@@ -402,7 +402,7 @@ export function TransferFormDialog({
                       <FormLabel>
                         Phòng ban tiếp nhận <span className="text-destructive">*</span>
                       </FormLabel>
-                      <Select value={field.value} onValueChange={field.onChange} disabled={isLoadingDepartments}>
+                      <Select value={field.value} onValueChange={field.onChange} disabled={isLoadingDepartments} isLoading={isLoadingDepartments} isError={isDepartmentsError}>
                         <FormControl>
                           <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn phòng ban mới">
@@ -436,7 +436,7 @@ export function TransferFormDialog({
                       <FormLabel>
                         Chức danh mới <span className="text-destructive">*</span>
                       </FormLabel>
-                      <Select value={field.value} onValueChange={field.onChange} disabled={isLoadingJobTitles}>
+                      <Select value={field.value} onValueChange={field.onChange} disabled={isLoadingJobTitles} isLoading={isLoadingJobTitles} isError={isJobTitlesError}>
                         <FormControl>
                           <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn chức danh mới">
@@ -472,7 +472,7 @@ export function TransferFormDialog({
                         value={field.value || "NONE"}
                         onValueChange={(v) => field.onChange(v === "NONE" ? undefined : v)}
                         disabled={isLoadingBranches}
-                      >
+                       isLoading={isLoadingBranches} isError={isBranchesError}>
                         <FormControl>
                           <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn chi nhánh (nếu có)">
@@ -508,7 +508,7 @@ export function TransferFormDialog({
                         value={field.value || "NONE"}
                         onValueChange={(v) => field.onChange(v === "NONE" ? undefined : v)}
                         disabled={isLoadingEmployees}
-                      >
+                       isLoading={isLoadingEmployees} isError={isEmployeesError}>
                         <FormControl>
                           <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn quản lý trực tiếp (nếu có)">

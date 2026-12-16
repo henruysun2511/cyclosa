@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -60,7 +62,6 @@ import type {
 const SALARY_PAYMENT_LABELS: Record<SalaryPaymentMethod, string> = {
   BANK_TRANSFER: "Chuyển khoản qua ngân hàng",
   CASH: "Tiền mặt trực tiếp",
-  OTHER: "Hình thức khác theo thỏa thuận",
 };
 
 interface ContractFormProps {
@@ -90,8 +91,9 @@ export function ContractForm({
   const isSubmitting = isCreating || isUpdating;
 
   // Companies & Employees
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 });
+  const { data: companiesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetCompaniesQuery({ size: 50 });
   const companies = companiesData?.items || [];
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   const [companyId, setCompanyId] = useState(initialCompanyId || "");
 
@@ -143,10 +145,10 @@ export function ContractForm({
       } else if (initialCompanyId) {
         setCompanyId(initialCompanyId);
       } else {
-        setCompanyId(companies[0].id);
+        setCompanyId(preferredCompanyId);
       }
     }
-  }, [companies, companyId, existingContract, initialCompanyId]);
+  }, [companies, companyId, existingContract, initialCompanyId, preferredCompanyId]);
 
   // Fill form if editing
   useEffect(() => {
@@ -192,15 +194,15 @@ export function ContractForm({
   }, [existingContract, isEdit, contractNumber]);
 
   // Queries for employees & templates
-  const effectiveCompanyId = companyId || companies[0]?.id || "";
+  const effectiveCompanyId = companyId || preferredCompanyId || "";
 
-  const { data: employeesData } = useGetEmployeesQuery(
+  const { data: employeesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetEmployeesQuery(
     { companyId: effectiveCompanyId || undefined, page: 1, size: 100 },
     { skip: !effectiveCompanyId }
   );
   const employees = employeesData?.items || [];
 
-  const { data: templatesData } = useGetContractTemplatesQuery(
+  const { data: templatesData, isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetContractTemplatesQuery(
     { companyId: effectiveCompanyId || undefined, page: 1, size: 50, isActive: true },
     { skip: !effectiveCompanyId }
   );
@@ -493,7 +495,7 @@ export function ContractForm({
                     value={companyId}
                     onValueChange={(val) => setCompanyId(val || "")}
                     disabled={isEdit}
-                  >
+                   isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                     <SelectTrigger className="w-full h-9 text-xs">
                       <SelectValue placeholder="Chọn pháp nhân công ty">
                         {(val: string) =>
@@ -521,7 +523,7 @@ export function ContractForm({
                     value={employeeId}
                     onValueChange={(val) => setEmployeeId(val || "")}
                     disabled={isEdit}
-                  >
+                   isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                     <SelectTrigger className="w-full h-9 text-xs">
                       <SelectValue placeholder="Chọn người lao động">
                         {(val: string) => {
@@ -685,7 +687,7 @@ export function ContractForm({
                   onValueChange={(val) =>
                     setTemplateVersionId(!val || val === "NONE" ? undefined : val)
                   }
-                >
+                 isLoading={selectOptionsLoading3} isError={selectOptionsError3}>
                   <SelectTrigger className="w-full h-9 text-xs">
                     <SelectValue placeholder="Mặc định hệ thống (Không dùng mẫu tùy chỉnh)">
                       {(val: string) => {

@@ -8,7 +8,7 @@ export interface TemplatePreset {
   sampleData: Record<string, unknown>;
 }
 
-export const TEMPLATE_PRESETS: Record<TemplateKind, TemplatePreset> = {
+const PRESET_CONTENT: Record<string, Omit<TemplatePreset, "kind"> & { kind: string }> = {
   // ═══════════════════════════════════════════════════════════════════════════
   // 1. HỢP ĐỒNG LAO ĐỘNG CHÍNH THỨC
   // ═══════════════════════════════════════════════════════════════════════════
@@ -485,3 +485,15 @@ export const TEMPLATE_PRESETS: Record<TemplateKind, TemplatePreset> = {
   },
 };
 
+
+export const TEMPLATE_PRESETS: Record<TemplateKind, TemplatePreset> = {
+  LABOR_CONTRACT: { ...PRESET_CONTENT.LABOR_CONTRACT, kind: "LABOR_CONTRACT" },
+  APPENDIX: { ...PRESET_CONTENT.APPENDIX_ADJUSTMENT, kind: "APPENDIX" },
+  OFFER_LETTER: {
+    kind: "OFFER_LETTER",
+    defaultTitle: "Th\u01b0 m\u1eddi nh\u1eadn vi\u1ec7c",
+    defaultCodePrefix: "OFFER",
+    sampleData: PRESET_CONTENT.LABOR_CONTRACT.sampleData,
+    html: "<h1>TH\u01af M\u1edcI NH\u1eacN VI\u1ec6C</h1><p>K\u00ednh g\u1eedi {{employee_name}},</p><p>{{company_name}} tr\u00e2n tr\u1ecdng m\u1eddi b\u1ea1n nh\u1eadn vi\u1ec7c t\u1ea1i v\u1ecb tr\u00ed {{job_title}}, d\u1ef1 ki\u1ebfn t\u1eeb ng\u00e0y {{start_date}}.</p><p>Vui l\u00f2ng ho\u00e0n thi\u1ec7n c\u00e1c th\u00f4ng tin v\u1ec1 c\u00f4ng vi\u1ec7c, ch\u1ebf \u0111\u1ed9 v\u00e0 th\u1eddi h\u1ea1n ph\u1ea3n h\u1ed3i tr\u01b0\u1edbc khi g\u1eedi th\u01b0.</p>",
+  },
+};

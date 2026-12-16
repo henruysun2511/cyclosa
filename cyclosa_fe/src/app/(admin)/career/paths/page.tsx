@@ -56,7 +56,7 @@ export default function CareerPathsPage() {
     refetch: refetchGraph,
   } = useGetCareerGraphQuery({});
 
-  const { data: jobTitlesData } = useGetAllJobTitlesQuery();
+  const { data: jobTitlesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetAllJobTitlesQuery();
 
   const [createCareerPath, { isLoading: isCreating }] = useCreateCareerPathMutation();
   const [updateCareerPath, { isLoading: isUpdating }] = useUpdateCareerPathMutation();
@@ -299,7 +299,7 @@ export default function CareerPathsPage() {
         jobTitles={jobTitlesList}
         onSubmit={handleDialogSubmit}
         isSubmitting={isCreating || isUpdating}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
     </div>
   );
 }

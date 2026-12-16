@@ -8,7 +8,7 @@ export const cycleFormSchema = z
       .min(1, "Tên kỳ đánh giá không được để trống")
       .max(150, "Tên kỳ đánh giá tối đa 150 ký tự"),
     cycleType: z.enum(
-      ["MONTHLY", "QUARTERLY", "HALF_YEAR", "ANNUAL", "PROBATION"],
+      ["QUARTERLY", "SEMI_ANNUAL", "ANNUAL"],
       {
         message: "Vui lòng chọn loại kỳ đánh giá hợp lệ",
       }

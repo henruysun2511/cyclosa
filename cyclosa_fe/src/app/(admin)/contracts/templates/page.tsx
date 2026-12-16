@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState } from "react";
 import {
   FileCode,
@@ -46,14 +48,15 @@ export default function ContractTemplatesPage() {
   const [kindFilter, setKindFilter] = useState<string>("all");
 
   // Companies
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 50 });
   const companies = companiesData?.items || [];
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   React.useEffect(() => {
     if (!selectedCompanyId && companies.length > 0) {
-      setSelectedCompanyId(companies[0].id);
+      setSelectedCompanyId(preferredCompanyId);
     }
-  }, [companies, selectedCompanyId]);
+  }, [companies, selectedCompanyId, preferredCompanyId]);
 
   // Templates
   const {
@@ -74,7 +77,7 @@ export default function ContractTemplatesPage() {
     setSearch("");
     setKindFilter("all");
     if (companies.length > 0) {
-      setSelectedCompanyId(companies[0].id);
+      setSelectedCompanyId(preferredCompanyId);
     }
   };
 
@@ -137,7 +140,7 @@ export default function ContractTemplatesPage() {
             <Select
               value={selectedCompanyId}
               onValueChange={(val) => val && setSelectedCompanyId(val)}
-            >
+             isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="w-full h-8 text-xs bg-background">
                 <SelectValue placeholder="Chọn công ty...">
                   {(val: string) => {

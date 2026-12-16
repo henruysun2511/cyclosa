@@ -35,6 +35,9 @@ interface DepartmentMoveDialogProps {
   targetParentDepartmentId?: string | null;
   companyId: string;
   onSuccess?: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function DepartmentMoveDialog({
@@ -44,13 +47,15 @@ export function DepartmentMoveDialog({
   targetParentDepartmentId,
   companyId,
   onSuccess,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: DepartmentMoveDialogProps) {
   const [targetParentId, setTargetParentId] = useState<string | "none">("none");
   const [effectiveFrom, setEffectiveFrom] = useState(
     new Date().toISOString().split("T")[0]
   );
 
-  const { data: treeNodes = [] } = useGetDepartmentTreeQuery(
+  const { data: treeNodes = [], isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetDepartmentTreeQuery(
     { companyId },
     { skip: !companyId }
   );
@@ -152,7 +157,7 @@ export function DepartmentMoveDialog({
             {/* Chọn đơn vị cấp trên mới */}
             <div className="space-y-1.5">
               <Label htmlFor="target-parent">Chuyển sang làm cấp dưới của *</Label>
-              <Select value={targetParentId} onValueChange={(val) => setTargetParentId(val || "none")}>
+              <Select value={targetParentId} onValueChange={(val) => setTargetParentId(val || "none")} isLoading={selectOptionsLoading0 || selectOptionsLoading} isError={selectOptionsError0 || selectOptionsError}>
                 <SelectTrigger id="target-parent">
                   <SelectValue placeholder="Chọn vị trí mới trong cây cơ cấu">
                     {(val: string) => {

@@ -23,6 +23,9 @@ interface LeaveBalanceFiltersProps {
   onLeaveTypeIdChange: (val: string) => void;
   leaveTypes: LeaveTypeDto[];
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function LeaveBalanceFilters({
@@ -34,6 +37,8 @@ export function LeaveBalanceFilters({
   onLeaveTypeIdChange,
   leaveTypes,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: LeaveBalanceFiltersProps) {
   const [searchTerm, setSearchTerm] = useState(search);
 
@@ -104,7 +109,7 @@ export function LeaveBalanceFilters({
           <Select
             value={leaveTypeId || "ALL"}
             onValueChange={(val) => onLeaveTypeIdChange(val || "ALL")}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="w-full h-8 text-xs bg-background">
               <SelectValue placeholder="Tất cả loại nghỉ" />
             </SelectTrigger>

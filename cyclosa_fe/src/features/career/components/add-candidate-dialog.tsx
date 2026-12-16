@@ -43,6 +43,9 @@ interface AddCandidateDialogProps {
   employees: { id: string; fullName: string; employeeCode: string }[];
   onSubmit: (values: AddCandidateFormValues) => Promise<void>;
   isSubmitting?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function AddCandidateDialog({
@@ -53,6 +56,8 @@ export function AddCandidateDialog({
   employees,
   onSubmit,
   isSubmitting = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: AddCandidateDialogProps) {
   const form = useForm<AddCandidateFormValues>({
     resolver: zodResolver(addCandidateFormSchema),
@@ -112,7 +117,7 @@ export function AddCandidateDialog({
                       disabled={mode === "edit"}
                       value={field.value}
                       onValueChange={field.onChange}
-                    >
+                     isLoading={selectOptionsLoading} isError={selectOptionsError}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn nhân viên">

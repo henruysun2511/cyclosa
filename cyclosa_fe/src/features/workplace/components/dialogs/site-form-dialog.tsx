@@ -38,6 +38,9 @@ interface SiteFormDialogProps {
   branches: { id: string; name: string }[];
   onSubmit: (values: SiteFormValues) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function SiteFormDialog({
@@ -47,6 +50,8 @@ export function SiteFormDialog({
   branches,
   onSubmit,
   isLoading,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: SiteFormDialogProps) {
   const isEdit = Boolean(site);
 
@@ -103,7 +108,7 @@ export function SiteFormDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-xs font-semibold">Chi nhánh trực thuộc *</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value} disabled={isEdit}>
+                  <Select onValueChange={field.onChange} value={field.value} disabled={isEdit} isLoading={selectOptionsLoading} isError={selectOptionsError}>
                     <FormControl>
                       <SelectTrigger className="text-xs h-9">
                         <SelectValue placeholder="Chọn chi nhánh">

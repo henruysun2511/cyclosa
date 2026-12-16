@@ -40,7 +40,7 @@ export function TemplateForm({
   onSubmit,
   onCancel,
 }: TemplateFormProps) {
-  const { data: departmentData } = useGetDepartmentsQuery({ page: 0, size: 100 });
+  const { data: departmentData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetDepartmentsQuery({ page: 0, size: 100 });
   const departments = departmentData?.items || [];
 
   const {
@@ -125,7 +125,7 @@ export function TemplateForm({
                     onValueChange={(val) =>
                       field.onChange(val === "ALL" ? undefined : val)
                     }
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger className="h-9 text-xs">
                       <SelectValue placeholder="Toàn công ty (Áp dụng chung)" />
                     </SelectTrigger>

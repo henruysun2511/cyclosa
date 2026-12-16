@@ -46,7 +46,7 @@ export default function DisciplinePage() {
     disciplineForm: disciplineForm || undefined,
   });
 
-  const { data: allCasesData } = useGetDisciplineCasesQuery({ size: 200 });
+  const { data: allCasesData } = useGetDisciplineCasesQuery({ size: 100 });
 
   const [submitDismissal] = useSubmitDismissalMutation();
 

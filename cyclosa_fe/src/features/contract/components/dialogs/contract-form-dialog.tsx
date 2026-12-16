@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState, useEffect } from "react";
 import {
   Dialog,
@@ -105,16 +107,17 @@ export function ContractFormDialog({
   // Companies fallback
   const { data: companiesData } = useGetCompaniesQuery({ size: 50 }, { skip: !open });
   const companies = companiesData?.items || [];
-  const effectiveCompanyId = companyId || companies[0]?.id || "";
+  const preferredCompanyId = usePreferredCompanyId(companies);
+  const effectiveCompanyId = companyId || preferredCompanyId || "";
 
   // Queries
-  const { data: employeesData } = useGetEmployeesQuery(
+  const { data: employeesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetEmployeesQuery(
     { companyId: effectiveCompanyId || undefined, page: 1, size: 100 },
     { skip: !open }
   );
   const employees = employeesData?.items || [];
 
-  const { data: templatesData } = useGetContractTemplatesQuery(
+  const { data: templatesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetContractTemplatesQuery(
     { companyId: effectiveCompanyId || undefined, page: 1, size: 50, isActive: true },
     { skip: !open }
   );
@@ -347,7 +350,7 @@ export function ContractFormDialog({
                   value={employeeId}
                   onValueChange={(val) => val && setEmployeeId(val)}
                   disabled={isEdit}
-                >
+                 isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                   <SelectTrigger className="w-full h-9 text-xs">
                     <SelectValue placeholder="Chọn nhân viên ký kết...">
                       {(val: string) => {
@@ -379,7 +382,7 @@ export function ContractFormDialog({
                     onValueChange={(val) =>
                       setTemplateVersionId(val === "default" || !val ? undefined : val)
                     }
-                  >
+                   isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                     <SelectTrigger className="w-full h-9 text-xs">
                       <SelectValue placeholder="Mẫu mặc định hệ thống">
                         {(val: string) => {

@@ -47,7 +47,7 @@ export function JobOpeningForm({
 }: JobOpeningFormProps) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const { data: deptData } = useGetDepartmentsQuery({ size: 100 });
+  const { data: deptData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetDepartmentsQuery({ size: 100 });
   const departments = deptData?.items || [];
 
   const [rounds, setRounds] = useState<InterviewRoundDto[]>(
@@ -231,7 +231,7 @@ export function JobOpeningForm({
                 <Select
                   value={selectedDeptId}
                   onValueChange={(val) => setValue("departmentId", val || "", { shouldValidate: true })}
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="h-9 text-xs">
                     <SelectValue placeholder="Chọn phòng ban">
                       {departments.find((d) => d.id === selectedDeptId)?.name || "Chọn phòng ban"}

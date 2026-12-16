@@ -116,7 +116,7 @@ export default function DocumentTypesPage() {
   const [manageFieldRequired, setManageFieldRequired] = useState(false);
 
   const { data: typesData, isLoading, refetch } = useGetDocumentTypesQuery({});
-  const { data: retentionPolicies = [] } = useGetActiveRetentionPoliciesQuery();
+  const { data: retentionPolicies = [], isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetActiveRetentionPoliciesQuery();
 
   const [createMutation, { isLoading: isCreating }] = useCreateDocumentTypeMutation();
   const [deleteMutation] = useDeleteDocumentTypeMutation();
@@ -601,7 +601,7 @@ export default function DocumentTypesPage() {
 
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold">Chính sách lưu trữ áp dụng</Label>
-              <Select value={retentionPolicyId} onValueChange={(val) => setRetentionPolicyId(val || '')}>
+              <Select value={retentionPolicyId} onValueChange={(val) => setRetentionPolicyId(val || '')} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                 <SelectTrigger className="h-9 text-xs">
                   <SelectValue>
                     {selectedPolicy

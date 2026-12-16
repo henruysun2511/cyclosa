@@ -33,6 +33,9 @@ interface MergeDialogProps {
   departments: ScenarioDepartmentTreeNode[];
   onSubmit: (values: MergeDepartmentsFormValues) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function MergeDialog({
@@ -41,6 +44,8 @@ export function MergeDialog({
   departments,
   onSubmit,
   isLoading = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: MergeDialogProps) {
   // Phẳng hóa danh sách phòng ban
   const flatDepts = React.useMemo(() => {
@@ -95,7 +100,7 @@ export function MergeDialog({
                     }
                   }
                 }}
-              >
+               isLoading={selectOptionsLoading} isError={selectOptionsError}>
                 <SelectTrigger className="text-xs h-9">
                   <SelectValue placeholder="Chọn phòng ban để thêm vào danh sách gộp">
                     {() => "Chọn phòng ban để thêm vào danh sách gộp"}
@@ -153,7 +158,7 @@ export function MergeDialog({
             <Select
               value={form.watch("targetDepartmentId")}
               onValueChange={(val) => form.setValue("targetDepartmentId", val || "")}
-            >
+             isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger id="target" className="text-xs h-9">
                 <SelectValue placeholder="Chọn phòng ban tiếp nhận sau sáp nhập" />
               </SelectTrigger>

@@ -52,7 +52,7 @@ export function AssignAssetDialog({
   onSubmit,
   isLoading = false,
 }: AssignAssetDialogProps) {
-  const { data: employeesData } = useGetEmployeesQuery({ size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ size: 100 });
   const employees = employeesData?.items ?? [];
 
   const form = useForm<AssignAssetFormValues>({
@@ -108,7 +108,7 @@ export function AssignAssetDialog({
                   <Select
                     value={field.value}
                     onValueChange={field.onChange}
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger className="h-9 text-xs">
                         <SelectValue placeholder="Chọn nhân viên bàn giao" />

@@ -31,7 +31,7 @@ export default function PeriodDetailPage({
     useGetPayrollPeriodByIdQuery(periodId);
   const { data: summaryData, refetch: refetchSummary } =
     useGetPayrollPeriodSummaryQuery(periodId);
-  const { data: recordsData, isLoading: isRecordsLoading, isError: isRecordsError, refetch: refetchRecords } =
+  const { data: recordsData, isLoading: isRecordsLoading, isError: isRecordsError, refetch: refetchRecords, isFetching: selectOptionsLoading2 } =
     useGetPayrollRecordsByPeriodQuery(periodId);
 
   const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
@@ -124,7 +124,7 @@ export default function PeriodDetailPage({
             onViewTrace={handleViewTrace}
             onManualAdjust={handleManualAdjust}
             isPeriodLocked={isPeriodLocked}
-          />
+           selectOptionsLoading={selectOptionsLoading2} selectOptionsError={isRecordsError}/>
         </TabsContent>
 
         <TabsContent value="payments" className="space-y-4">

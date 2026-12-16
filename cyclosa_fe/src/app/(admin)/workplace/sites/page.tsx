@@ -1,5 +1,7 @@
 ﻿"use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -86,8 +88,9 @@ export default function WorkplaceSitesPage() {
 
   // Danh sách chi nhánh từ Database theo Công ty
   const { data: companiesData } = useGetCompaniesQuery({});
-  const activeCompanyId = companiesData?.items?.[0]?.id || "";
-  const { data: branchData = [] } = useGetBranchesByCompanyQuery(activeCompanyId, {
+  const preferredCompanyId = usePreferredCompanyId(companiesData?.items || []);
+  const activeCompanyId = preferredCompanyId || "";
+  const { data: branchData = [], isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetBranchesByCompanyQuery(activeCompanyId, {
     skip: !activeCompanyId,
   });
   const branches = branchData.length > 0
@@ -371,7 +374,7 @@ export default function WorkplaceSitesPage() {
         branches={branches}
         onSubmit={handleSubmitSiteForm}
         isLoading={isCreatingSite || isUpdatingSite}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
 
       {/* ── Dialog Thêm Tầng mới ────────────────────────────────────────────── */}
       <Dialog open={isFloorDialogOpen} onOpenChange={setIsFloorDialogOpen}>

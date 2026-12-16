@@ -33,6 +33,9 @@ interface WorkplaceFiltersProps {
   onReset: () => void;
   showSeatFilters?: boolean;
   showIssueFilters?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function WorkplaceFilters({
@@ -51,6 +54,8 @@ export function WorkplaceFilters({
   onReset,
   showSeatFilters = false,
   showIssueFilters = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: WorkplaceFiltersProps) {
   return (
     <div className="p-4 rounded-xl border border-border bg-card shadow-xs space-y-3">
@@ -82,7 +87,7 @@ export function WorkplaceFilters({
           <div className="flex items-center gap-1.5 flex-1 min-w-[200px]">
             <Building2 className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <span className="text-xs font-medium text-muted-foreground shrink-0">Chi nhánh:</span>
-            <Select value={branchId || "ALL"} onValueChange={(val: string | null) => val && onBranchChange(val)}>
+            <Select value={branchId || "ALL"} onValueChange={(val: string | null) => val && onBranchChange(val)} isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="h-8 text-xs bg-background flex-1">
                 <SelectValue placeholder="Tất cả chi nhánh">
                   {(val: string) => {
@@ -108,7 +113,7 @@ export function WorkplaceFilters({
           <div className="flex items-center gap-1.5 flex-1 min-w-[180px]">
             <Layers className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <span className="text-xs font-medium text-muted-foreground shrink-0">Tầng:</span>
-            <Select value={floorId || "ALL"} onValueChange={(val: string | null) => val && onFloorChange(val)}>
+            <Select value={floorId || "ALL"} onValueChange={(val: string | null) => val && onFloorChange(val)} isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="h-8 text-xs bg-background flex-1">
                 <SelectValue placeholder="Tất cả tầng">
                   {(val: string) => {

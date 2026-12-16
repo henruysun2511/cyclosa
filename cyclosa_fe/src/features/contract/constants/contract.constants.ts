@@ -36,24 +36,17 @@ export const CONTRACT_TYPE_LABELS: Record<ContractType, string> = {
   FIXED_TERM: "Xác định thời hạn",
   INDEFINITE: "Không xác định thời hạn",
   SERVICE: "Hợp đồng dịch vụ",
-  SEASONAL: "Theo mùa vụ / Công việc nhất định",
-  APPRENTICESHIP: "Hợp đồng đào tạo / Học nghề",
-  COLLABORATOR: "Hợp đồng cộng tác viên",
 };
 
 export const SIGNING_FORM_LABELS: Record<SigningForm, string> = {
-  ELECTRONIC: "Ký điện tử (E-Contract)",
-  WET_INK: "Ký giấy truyền thống",
-  HYBRID: "Hỗn hợp (Điện tử & Giấy)",
+  ELECTRONIC: "Ký điện tử",
+  PAPER: "Ký giấy truyền thống",
 };
 
 export const TEMPLATE_KIND_LABELS: Record<TemplateKind, string> = {
-  LABOR_CONTRACT: "Hợp đồng lao động chính thức",
-  PROBATION_CONTRACT: "Hợp đồng thử việc",
-  SEASONAL_CONTRACT: "Hợp đồng mùa vụ / Thời vụ",
-  COLLABORATOR_AGREEMENT: "Thỏa thuận cộng tác viên",
-  APPENDIX_ADJUSTMENT: "Phụ lục điều chỉnh hợp đồng",
-  TERMINATION_AGREEMENT: "Biên bản thanh lý hợp đồng",
+  LABOR_CONTRACT: "Hợp đồng lao động",
+  APPENDIX: "Phụ lục hợp đồng",
+  OFFER_LETTER: "Thư mời nhận việc",
 };
 
 export const SIGNER_STATUS_LABELS: Record<SignerStatus, string> = {

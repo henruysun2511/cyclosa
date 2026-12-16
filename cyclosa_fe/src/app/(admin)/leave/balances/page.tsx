@@ -36,10 +36,10 @@ export default function LeaveBalancesPage() {
   const [generateOpen, setGenerateOpen] = useState(false);
   const [carryOverOpen, setCarryOverOpen] = useState(false);
 
-  const { data: leaveTypesRes } = useGetActiveLeaveTypesQuery();
+  const { data: leaveTypesRes, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetActiveLeaveTypesQuery();
   const leaveTypes = leaveTypesRes?.data || [];
 
-  const { data, isLoading } = useGetLeaveBalancesQuery({
+  const { data, isLoading, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetLeaveBalancesQuery({
     keyword: debouncedSearch || undefined,
     year,
     leaveTypeId,
@@ -102,7 +102,7 @@ export default function LeaveBalancesPage() {
         onLeaveTypeIdChange={setLeaveTypeId}
         leaveTypes={leaveTypes}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading0 || selectOptionsLoading1} selectOptionsError={selectOptionsError0 || selectOptionsError1}/>
 
       <LeaveBalanceTable
         items={items}

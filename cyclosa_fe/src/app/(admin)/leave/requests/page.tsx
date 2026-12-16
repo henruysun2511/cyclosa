@@ -39,10 +39,10 @@ export default function LeaveRequestsDirectoryPage() {
 
   const [rejectingItem, setRejectingItem] = useState<LeaveRequestDto | null>(null);
 
-  const { data: leaveTypesRes } = useGetActiveLeaveTypesQuery();
+  const { data: leaveTypesRes, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetActiveLeaveTypesQuery();
   const leaveTypes = leaveTypesRes?.data || [];
 
-  const { data, isLoading } = useGetLeaveRequestsQuery({
+  const { data, isLoading, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetLeaveRequestsQuery({
     keyword: debouncedSearch || undefined,
     status,
     leaveTypeId,
@@ -117,7 +117,7 @@ export default function LeaveRequestsDirectoryPage() {
         onDateRangeChange={setDateRange}
         leaveTypes={leaveTypes}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading0 || selectOptionsLoading1} selectOptionsError={selectOptionsError0 || selectOptionsError1}/>
 
       <LeaveRequestTable
         items={items}

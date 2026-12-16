@@ -32,6 +32,9 @@ interface AssetFiltersProps {
   onStatusChange: (val: AssetStatus | "ALL") => void;
   onConditionChange: (val: AssetCondition | "ALL") => void;
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function AssetFilters({
@@ -45,6 +48,8 @@ export function AssetFilters({
   onStatusChange,
   onConditionChange,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: AssetFiltersProps) {
   const hasActiveFilters =
     search.trim() !== "" ||
@@ -78,7 +83,7 @@ export function AssetFilters({
       <div className="flex flex-wrap items-center gap-2.5">
         {/* Lọc theo Loại tài sản */}
         <div className="w-full sm:w-[220px]">
-          <Select value={categoryId} onValueChange={(val) => onCategoryChange(val || "ALL")}>
+          <Select value={categoryId} onValueChange={(val) => onCategoryChange(val || "ALL")} isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-9 text-xs">
               <div className="flex items-center gap-1.5 truncate">
                 <Tags className="h-3.5 w-3.5 text-muted-foreground shrink-0" />

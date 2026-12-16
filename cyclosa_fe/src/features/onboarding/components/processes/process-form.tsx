@@ -33,10 +33,10 @@ export function ProcessForm({
   onSubmit,
   onCancel,
 }: ProcessFormProps) {
-  const { data: employeeData } = useGetEmployeesQuery({ page: 0, size: 200 });
+  const { data: employeeData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 0, size: 100 });
   const employees = employeeData?.items || [];
 
-  const { data: templateData } = useGetOnboardingTemplatesQuery({
+  const { data: templateData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetOnboardingTemplatesQuery({
     isActive: true,
     page: 1,
     size: 100,
@@ -89,7 +89,7 @@ export function ProcessForm({
                   <Select
                     value={field.value || ""}
                     onValueChange={field.onChange}
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger className="h-9 text-xs">
                       <SelectValue placeholder="Chọn nhân sự mới tiếp nhận..." />
                     </SelectTrigger>
@@ -120,7 +120,7 @@ export function ProcessForm({
                   <Select
                     value={field.value || ""}
                     onValueChange={field.onChange}
-                  >
+                   isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                     <SelectTrigger className="h-9 text-xs">
                       <SelectValue placeholder="Chọn mẫu checklist phù hợp với vị trí..." />
                     </SelectTrigger>
@@ -186,7 +186,7 @@ export function ProcessForm({
                     onValueChange={(val) =>
                       field.onChange(val === "NONE" ? undefined : val)
                     }
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger className="h-9 text-xs">
                       <SelectValue placeholder="Chọn nhân sự đồng hành (Buddy)..." />
                     </SelectTrigger>
@@ -220,7 +220,7 @@ export function ProcessForm({
                     onValueChange={(val) =>
                       field.onChange(val === "NONE" ? undefined : val)
                     }
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger className="h-9 text-xs">
                       <SelectValue placeholder="Chọn Trưởng bộ phận / Quản lý..." />
                     </SelectTrigger>

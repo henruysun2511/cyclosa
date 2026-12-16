@@ -51,10 +51,10 @@ export default function PerformanceKpisPage() {
     size,
   });
 
-  const { data: allKpisData } = useGetKpisQuery({ size: 200 });
+  const { data: allKpisData } = useGetKpisQuery({ size: 100 });
   const allKpis = allKpisData?.data?.items || [];
 
-  const { data: deptData } = useGetDepartmentsQuery({ size: 100 });
+  const { data: deptData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetDepartmentsQuery({ size: 100 });
   const departments = (deptData?.items || []).map((d: any) => ({
     id: d.id,
     name: d.name || d.code,
@@ -187,7 +187,7 @@ export default function PerformanceKpisPage() {
         onIsActiveChange={setIsActive}
         departments={departments}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
 
       {/* 3. Table (Rule 04) */}
       <KpiTable
@@ -216,7 +216,7 @@ export default function PerformanceKpisPage() {
         departments={departments}
         onSubmit={handleFormSubmit}
         isLoading={isCreating || isUpdating}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
     </div>
   );
 }

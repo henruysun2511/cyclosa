@@ -20,11 +20,7 @@ export type JobOpeningStatus =
   | "CANCELLED";
 
 export type EmploymentType =
-  | "FULL_TIME"
-  | "PART_TIME"
-  | "CONTRACT"
-  | "INTERNSHIP"
-  | "TEMPORARY";
+  "FULL_TIME" | "PART_TIME" | "INTERN" | "CONTRACTOR";
 
 export type WorkplaceType = "ONSITE" | "HYBRID" | "REMOTE";
 
@@ -77,7 +73,7 @@ export type JobPostingStatus =
   | "WITHDRAWN"
   | "FAILED";
 
-export type InternalOpportunityType = "TRANSFER" | "PROMOTION" | "SHORT_TERM_PROJECT";
+export type InternalOpportunityType = "OPEN_POSITION" | "SHORT_TERM_PROJECT";
 
 export type InternalOpportunityAppStatus = "APPLIED" | "REVIEWING" | "APPROVED" | "REJECTED";
 

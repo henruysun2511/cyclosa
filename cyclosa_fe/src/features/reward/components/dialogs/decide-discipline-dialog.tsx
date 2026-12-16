@@ -54,7 +54,7 @@ export function DecideDisciplineDialog({
   onOpenChange,
 }: DecideDisciplineDialogProps) {
   const [decideDiscipline, { isLoading }] = useDecideDisciplineMutation();
-  const { data: employeesData } = useGetEmployeesQuery({ page: 1, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 1, size: 100 });
   const employees = employeesData?.items || [];
 
   const { data: eligibilityData, isFetching: isCheckingEligibility } =
@@ -287,7 +287,7 @@ export function DecideDisciplineDialog({
                   <FormLabel className="text-xs font-semibold">
                     Người có thẩm quyền ký quyết định <span className="text-destructive">*</span>
                   </FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
+                  <Select value={field.value} onValueChange={field.onChange} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger className="h-9 text-xs">
                         <SelectValue placeholder="Chọn người ký quyết định">

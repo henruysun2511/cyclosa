@@ -53,17 +53,17 @@ export function WorkAssignmentDialog({
   const [createAssignment, { isLoading }] = useCreateWorkAssignmentMutation();
 
   // Danh mục 3 chiều
-  const { data: deptData } = useGetDepartmentsQuery(
+  const { data: deptData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetDepartmentsQuery(
     { companyId, size: 100 },
     { skip: !companyId || !open }
   );
-  const { data: branches = [] } = useGetBranchesByCompanyQuery(companyId, {
+  const { data: branches = [], isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetBranchesByCompanyQuery(companyId, {
     skip: !companyId || !open,
   });
-  const { data: jobTitles = [] } = useGetAllJobTitlesQuery(companyId, {
+  const { data: jobTitles = [], isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetAllJobTitlesQuery(companyId, {
     skip: !companyId || !open,
   });
-  const { data: jobLevels = [] } = useGetAllJobLevelsQuery(companyId, {
+  const { data: jobLevels = [], isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetAllJobLevelsQuery(companyId, {
     skip: !companyId || !open,
   });
 
@@ -167,7 +167,7 @@ export function WorkAssignmentDialog({
             <Label className="text-xs font-semibold">
               Chiều 1: Phòng ban trực thuộc mới <span className="text-destructive">*</span>
             </Label>
-            <Select value={departmentId} onValueChange={(v) => v && setDepartmentId(v)}>
+            <Select value={departmentId} onValueChange={(v) => v && setDepartmentId(v)} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="w-full h-9 text-xs">
                 <SelectValue placeholder="Chọn phòng ban công tác...">
                   {(val: string) => {
@@ -192,7 +192,7 @@ export function WorkAssignmentDialog({
             <Label className="text-xs font-semibold">
               Chiều 2: Chi nhánh / Văn phòng làm việc (GPS) <span className="text-destructive">*</span>
             </Label>
-            <Select value={branchId} onValueChange={(v) => v && setBranchId(v)}>
+            <Select value={branchId} onValueChange={(v) => v && setBranchId(v)} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
               <SelectTrigger className="w-full h-9 text-xs">
                 <SelectValue placeholder="Chọn chi nhánh làm việc...">
                   {(val: string) => {
@@ -218,7 +218,7 @@ export function WorkAssignmentDialog({
               <Label className="text-xs font-semibold">
                 Chiều 3: Chức danh công việc <span className="text-destructive">*</span>
               </Label>
-              <Select value={jobTitleId} onValueChange={(v) => v && setJobTitleId(v)}>
+              <Select value={jobTitleId} onValueChange={(v) => v && setJobTitleId(v)} isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                 <SelectTrigger className="w-full h-9 text-xs">
                   <SelectValue placeholder="Chọn chức danh...">
                     {(val: string) => {
@@ -242,7 +242,7 @@ export function WorkAssignmentDialog({
               <Label className="text-xs font-semibold">
                 Cấp bậc thẩm quyền <span className="text-destructive">*</span>
               </Label>
-              <Select value={jobLevelId} onValueChange={(v) => v && setJobLevelId(v)}>
+              <Select value={jobLevelId} onValueChange={(v) => v && setJobLevelId(v)} isLoading={selectOptionsLoading3} isError={selectOptionsError3}>
                 <SelectTrigger className="w-full h-9 text-xs">
                   <SelectValue placeholder="Chọn cấp bậc...">
                     {(val: string) => {

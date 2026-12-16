@@ -43,6 +43,9 @@ export interface RoleFormDialogProps {
   roles?: RoleResponse[];
   defaultCloneRoleId?: string;
   onSuccess?: (roleId: string) => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function RoleFormDialog({
@@ -52,6 +55,8 @@ export function RoleFormDialog({
   roles = [],
   defaultCloneRoleId = "none",
   onSuccess,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: RoleFormDialogProps) {
   const isEditing = Boolean(role);
 
@@ -255,7 +260,7 @@ export function RoleFormDialog({
                     value={field.value || "none"}
                     onValueChange={field.onChange}
                     disabled={isSubmitting}
-                  >
+                   isLoading={selectOptionsLoading} isError={selectOptionsError}>
                     <SelectTrigger className="w-full h-9 text-xs rounded-lg border-input bg-background hover:bg-muted/30 focus-visible:ring-1 focus-visible:ring-ring transition-colors">
                       <SelectValue placeholder="Chọn vai trò để sao chép quyền...">
                         {(selectedId: string) => {

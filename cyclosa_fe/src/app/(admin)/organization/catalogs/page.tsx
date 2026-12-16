@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React from "react";
 import Link from "next/link";
 import {
@@ -59,7 +61,7 @@ export default function OrganizationCatalogsPage() {
   const {
     data: companiesData,
     isLoading: isCompaniesLoading,
-  } = useGetCompaniesQuery({ size: 100 });
+   isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 100 });
 
   const fallbackCompany: Company = React.useMemo(
     () => ({
@@ -82,16 +84,17 @@ export default function OrganizationCatalogsPage() {
     }
     return [fallbackCompany];
   }, [companiesData, fallbackCompany]);
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   // Tự động chọn công ty hợp lệ đầu tiên nếu chưa chọn hoặc ID không tồn tại
   React.useEffect(() => {
     if (companies.length > 0) {
       const exists = companies.some((c) => c.id === selectedCompanyId);
       if (!selectedCompanyId || !exists) {
-        setSelectedCompanyId(companies[0].id);
+        setSelectedCompanyId(preferredCompanyId);
       }
     }
-  }, [companies, selectedCompanyId, setSelectedCompanyId]);
+  }, [companies, selectedCompanyId, setSelectedCompanyId, preferredCompanyId]);
 
   // Queries số liệu phụ vụ KPI Stats Cards theo công ty đang chọn
   const { data: branches = [] } = useGetBranchesByCompanyQuery(selectedCompanyId, {
@@ -144,7 +147,7 @@ export default function OrganizationCatalogsPage() {
                 <Select
                   value={selectedCompanyId}
                   onValueChange={(val) => val && setSelectedCompanyId(val)}
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="w-full h-9 text-xs bg-background border-border overflow-hidden">
                     <SelectValue placeholder="Chọn công ty / pháp nhân">
                       {(val: string) => {

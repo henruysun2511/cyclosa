@@ -58,7 +58,7 @@ export default function DocumentExportsPage() {
   const [exportFormat, setExportFormat] = useState<ExportFormat>("PDF_A_WATERMARKED");
   const [watermarkText, setWatermarkText] = useState("CONFIDENTIAL - CYCLOSA HRM");
 
-  const { data: employeesData } = useGetEmployeesQuery({ page: 0, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 0, size: 100 });
   const employees = employeesData?.items || [];
 
   useEffect(() => {
@@ -122,7 +122,7 @@ export default function DocumentExportsPage() {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-xs">
         <div className="flex items-center gap-3">
           <Label className="text-xs font-medium shrink-0">Nhân viên:</Label>
-          <Select value={selectedEmployeeId} onValueChange={(v) => setSelectedEmployeeId(v || "")}>
+          <Select value={selectedEmployeeId} onValueChange={(v) => setSelectedEmployeeId(v || "")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
             <SelectTrigger className="w-72 h-9 text-xs">
               <SelectValue placeholder="Chọn nhân viên..." />
             </SelectTrigger>

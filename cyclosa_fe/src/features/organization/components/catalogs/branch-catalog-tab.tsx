@@ -73,7 +73,7 @@ export function BranchCatalogTab({ companyId }: BranchCatalogTabProps) {
     data: regions = [],
     isLoading: isRegionsLoading,
     refetch: refetchRegions,
-  } = useGetAllRegionsQuery(companyId, { skip: !companyId });
+   isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetAllRegionsQuery(companyId, { skip: !companyId });
 
   const {
     data: branches = [],
@@ -191,7 +191,7 @@ export function BranchCatalogTab({ companyId }: BranchCatalogTabProps) {
               <Select
                 value={selectedRegionFilter}
                 onValueChange={(val) => val && setSelectedRegionFilter(val)}
-              >
+               isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                 <SelectTrigger className="h-8 text-xs bg-background flex-1">
                   <SelectValue placeholder="Tất cả khu vực">
                     {(val: string) => {

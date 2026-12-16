@@ -54,7 +54,7 @@ export default function TransfersPage() {
 
   // Queries & Mutations
   const { data: statsData, isLoading: isStatsLoading } = useGetTransferStatisticsQuery();
-  const { data: deptsData } = useGetDepartmentsQuery({ size: 100 });
+  const { data: deptsData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetDepartmentsQuery({ size: 100 });
   const departments = deptsData?.items || [];
 
   const {
@@ -62,7 +62,7 @@ export default function TransfersPage() {
     isLoading: isTableLoading,
     isFetching,
     refetch,
-  } = useGetTransfersQuery({
+   isError: selectOptionsError2 } = useGetTransfersQuery({
     keyword: debouncedKeyword || undefined,
     transferType: transferType !== "ALL" ? transferType : undefined,
     status: status !== "ALL" ? status : undefined,
@@ -228,7 +228,7 @@ export default function TransfersPage() {
         onReset={resetFilters}
         departments={departments}
         hasActiveFilters={hasActiveFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading1 || isFetching} selectOptionsError={selectOptionsError1 || selectOptionsError2}/>
 
       {/* 4. Bảng Dữ liệu Chuẩn theo Rule 04 (Có STT + Embedded Empty State) */}
       <div className="space-y-4">

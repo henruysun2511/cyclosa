@@ -43,6 +43,9 @@ interface CareerPathDialogProps {
   jobTitles: { id: string; name: string; code: string }[];
   onSubmit: (values: CareerPathFormValues) => Promise<void>;
   isSubmitting?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function CareerPathDialog({
@@ -53,6 +56,8 @@ export function CareerPathDialog({
   jobTitles,
   onSubmit,
   isSubmitting = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: CareerPathDialogProps) {
   const form = useForm<CareerPathFormValues>({
     resolver: zodResolver(careerPathFormSchema),
@@ -118,7 +123,7 @@ export function CareerPathDialog({
                         disabled={mode === "edit"}
                         value={field.value}
                         onValueChange={field.onChange}
-                      >
+                       isLoading={selectOptionsLoading} isError={selectOptionsError}>
                         <FormControl>
                           <SelectTrigger className="h-9 text-xs">
                             <SelectValue placeholder="Chọn vị trí bắt đầu">
@@ -152,7 +157,7 @@ export function CareerPathDialog({
                         disabled={mode === "edit"}
                         value={field.value}
                         onValueChange={field.onChange}
-                      >
+                       isLoading={selectOptionsLoading} isError={selectOptionsError}>
                         <FormControl>
                           <SelectTrigger className="h-9 text-xs">
                             <SelectValue placeholder="Chọn vị trí hướng tới">

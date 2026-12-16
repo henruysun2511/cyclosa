@@ -54,7 +54,7 @@ export function SalaryComponentFormDialog({ open, onOpenChange }: ComponentFormD
       code: "",
       name: "",
       category: "ALLOWANCE",
-      frequency: "MONTHLY",
+      frequency: "RECURRING",
       defaultAmount: 0,
       isTaxable: true,
       isInsuranceSalary: false,
@@ -119,7 +119,7 @@ export function SalaryComponentFormDialog({ open, onOpenChange }: ComponentFormD
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Nhóm cấu phần *</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Chọn nhóm" />
@@ -144,7 +144,7 @@ export function SalaryComponentFormDialog({ open, onOpenChange }: ComponentFormD
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Chu kỳ áp dụng *</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Chọn chu kỳ" />

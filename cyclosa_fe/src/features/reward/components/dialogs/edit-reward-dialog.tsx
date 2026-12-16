@@ -51,7 +51,7 @@ export function EditRewardDialog({
   onOpenChange,
 }: EditRewardDialogProps) {
   const [updateDecision, { isLoading }] = useUpdateRewardDecisionMutation();
-  const { data: employeesData } = useGetEmployeesQuery({ page: 1, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 1, size: 100 });
   const employees = employeesData?.items || [];
 
   const form = useForm<CreateRewardDecisionFormValues>({
@@ -212,7 +212,7 @@ export function EditRewardDialog({
                     <FormLabel className="text-xs font-semibold">
                       Người ký quyết định <span className="text-destructive">*</span>
                     </FormLabel>
-                    <Select value={field.value} onValueChange={field.onChange}>
+                    <Select value={field.value} onValueChange={field.onChange} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn người ký">

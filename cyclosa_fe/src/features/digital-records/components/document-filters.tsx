@@ -25,6 +25,9 @@ interface DocumentFiltersProps {
   selectedLegalHold?: boolean | undefined;
   onLegalHoldChange: (val: boolean | undefined) => void;
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function DocumentFilters({
@@ -38,6 +41,8 @@ export function DocumentFilters({
   selectedLegalHold,
   onLegalHoldChange,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: DocumentFiltersProps) {
   const [searchTerm, setSearchTerm] = useState(search);
 
@@ -91,7 +96,7 @@ export function DocumentFilters({
           <Select
             value={selectedDocumentTypeId || "ALL"}
             onValueChange={(val) => onDocumentTypeChange(val || "ALL")}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="w-full h-8 text-xs bg-background">
               <SelectValue placeholder="Tất cả loại hồ sơ">
                 {selectedDocumentTypeId === "ALL" || !selectedDocumentTypeId

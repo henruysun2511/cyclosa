@@ -68,7 +68,7 @@ export default function MyDocumentsPage() {
     { employeeId, page: 0, size: 50 },
     { skip: !employeeId }
   );
-  const { data: docTypes = [] } = useGetSimpleDocumentTypesQuery();
+  const { data: docTypes = [], isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetSimpleDocumentTypesQuery();
   const [uploadSourceFile, { isLoading: isUploading }] = useUploadSourceFileMutation();
   const [createDocument, { isLoading: isCreating }] = useCreateDocumentMutation();
 
@@ -236,7 +236,7 @@ export default function MyDocumentsPage() {
           <form onSubmit={handleSelfSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label className="text-xs">Loại giấy tờ *</Label>
-              <Select value={docTypeId} onValueChange={(v) => setDocTypeId(v || "")}>
+              <Select value={docTypeId} onValueChange={(v) => setDocTypeId(v || "")} isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                 <SelectTrigger className="h-9 text-xs">
                   <SelectValue placeholder="Chọn loại giấy tờ..." />
                 </SelectTrigger>

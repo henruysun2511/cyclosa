@@ -172,10 +172,10 @@ export default function OnboardingProcessDetailPage({ params }: PageProps) {
   }
 
   const tasks = process.tasks || [];
-  const docsTasks = tasks.filter((t) => t.taskGroup === "DOCS");
+  const docsTasks = tasks.filter((t) => t.taskGroup === "DOCUMENTS");
   const equipTasks = tasks.filter((t) => t.taskGroup === "EQUIPMENT");
   const accountsTasks = tasks.filter((t) => t.taskGroup === "ACCOUNTS");
-  const trainingTasks = tasks.filter((t) => t.taskGroup === "TRAINING");
+  const trainingTasks = tasks.filter((t) => t.taskGroup === "OTHER");
   const orientationTasks = tasks.filter((t) => t.taskGroup === "ORIENTATION");
 
   const percent = process.progressPercentage || 0;
@@ -324,7 +324,7 @@ export default function OnboardingProcessDetailPage({ params }: PageProps) {
       <div className="space-y-4">
         {/* 1. Hồ sơ & Giấy tờ (DOCS) */}
         <ProcessTaskGroupCard
-          taskGroup="DOCS"
+          taskGroup="DOCUMENTS"
           tasks={docsTasks}
           canManage={canManage && !isCompleted && !isCancelled}
           onOpenCompleteModal={(t) => setActiveTaskForComplete(t)}
@@ -351,7 +351,7 @@ export default function OnboardingProcessDetailPage({ params }: PageProps) {
 
         {/* 4. Đào tạo chuyên môn (TRAINING) */}
         <ProcessTaskGroupCard
-          taskGroup="TRAINING"
+          taskGroup="OTHER"
           tasks={trainingTasks}
           canManage={canManage && !isCompleted && !isCancelled}
           onOpenCompleteModal={(t) => setActiveTaskForComplete(t)}

@@ -53,9 +53,9 @@ export function CreateLeaveRequestForm({
   const router = useRouter();
   const [, startTransition] = useTransition();
 
-  const { data: leaveTypesRes, isLoading: isLoadingTypes } = useGetActiveLeaveTypesQuery();
+  const { data: leaveTypesRes, isLoading: isLoadingTypes, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetActiveLeaveTypesQuery();
   const leaveTypes = leaveTypesRes?.data || [];
-  const { data: employeesData } = useGetEmployeesQuery({ size: 100 }, { skip: !isOnBehalf });
+  const { data: employeesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetEmployeesQuery({ size: 100 }, { skip: !isOnBehalf });
   const employees = employeesData?.items || [];
 
   const [createRequest, { isLoading: isSubmitting }] = useCreateLeaveRequestMutation();
@@ -197,7 +197,7 @@ export function CreateLeaveRequestForm({
                   name="employeeId"
                   control={control}
                   render={({ field }) => (
-                    <Select value={field.value || ""} onValueChange={field.onChange}>
+                    <Select value={field.value || ""} onValueChange={field.onChange} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                       <SelectTrigger id="employeeId" className="h-9">
                         <SelectValue placeholder="Chọn nhân viên..." />
                       </SelectTrigger>
@@ -229,7 +229,7 @@ export function CreateLeaveRequestForm({
                     value={field.value}
                     onValueChange={(val) => field.onChange(val)}
                     disabled={isLoadingTypes}
-                  >
+                   isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger>
                       <SelectValue placeholder="Chọn loại nghỉ phép" />
                     </SelectTrigger>

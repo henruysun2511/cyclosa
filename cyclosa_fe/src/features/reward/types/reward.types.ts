@@ -1,18 +1,8 @@
 export type RewardType =
-  | "MONETARY_BONUS"
-  | "CERTIFICATE"
-  | "TROPHY"
-  | "PROMOTION_RECOMMENDATION"
-  | "OTHER";
+  "CERTIFICATE" | "MONETARY_BONUS" | "PROMOTION_PROPOSAL" | "OTHER";
 
 export type ViolationCategory =
-  | "ATTENDANCE_BREACH"
-  | "PROCESS_POLICY_VIOLATION"
-  | "INTERNAL_SECURITY_DISCLOSURE"
-  | "FINANCIAL_ASSET_SECRET"
-  | "HARASSMENT_DISORDER"
-  | "INSUBORDINATION_DEFIANCE"
-  | "OTHER";
+  "GENERAL" | "FINANCIAL_ASSET_SECRET";
 
 export type DisciplineForm =
   | "KHIEN_TRACH"
@@ -27,12 +17,7 @@ export type DisciplineStatus =
   | "CANCELLED";
 
 export type ComplaintCategory =
-  | "SALARY_BENEFIT"
-  | "COLLEAGUE_CONFLICT"
-  | "HARASSMENT_BULLYING"
-  | "WORKING_CONDITIONS"
-  | "APPRAISAL_PROMOTION"
-  | "OTHER";
+  "WORKPLACE_CONFLICT" | "COMPENSATION" | "POLICY" | "HARASSMENT" | "OTHER";
 
 export type ComplaintStatus =
   | "OPEN"

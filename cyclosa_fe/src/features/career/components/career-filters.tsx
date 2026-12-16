@@ -74,6 +74,9 @@ interface SuccessionFiltersProps {
   onRiskChange: (val: RiskLevel | "ALL") => void;
   onDepartmentChange: (val: string) => void;
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function SuccessionFilters({
@@ -85,6 +88,8 @@ export function SuccessionFilters({
   onRiskChange,
   onDepartmentChange,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: SuccessionFiltersProps) {
   const hasActiveFilters =
     search.trim() !== "" || riskLevel !== "ALL" || departmentId !== "ALL";
@@ -144,7 +149,7 @@ export function SuccessionFilters({
           <Select
             value={departmentId}
             onValueChange={(val) => onDepartmentChange(val || "ALL")}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-9 text-xs">
               <div className="flex items-center gap-1.5 truncate">
                 <Building2 className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
@@ -190,6 +195,9 @@ interface TalentPoolFiltersProps {
   onTagChange: (val: TalentTag | "ALL") => void;
   onDepartmentChange: (val: string) => void;
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function TalentPoolFilters({
@@ -201,6 +209,8 @@ export function TalentPoolFilters({
   onTagChange,
   onDepartmentChange,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: TalentPoolFiltersProps) {
   const hasActiveFilters =
     search.trim() !== "" || tag !== "ALL" || departmentId !== "ALL";
@@ -260,7 +270,7 @@ export function TalentPoolFilters({
           <Select
             value={departmentId}
             onValueChange={(val) => onDepartmentChange(val || "ALL")}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="h-9 text-xs">
               <div className="flex items-center gap-1.5 truncate">
                 <Building2 className="h-3.5 w-3.5 text-muted-foreground shrink-0" />

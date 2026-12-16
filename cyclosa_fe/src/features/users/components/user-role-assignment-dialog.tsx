@@ -45,7 +45,7 @@ export function UserRoleAssignmentDialog({
     useGetUserRoleAssignmentsQuery(userId, { skip: !open || !userId });
   const assignments = assignmentsData?.data || [];
 
-  const { data: rolesData } = useGetRolesQuery(
+  const { data: rolesData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetRolesQuery(
     { size: 100, sortBy: "name", direction: "asc" },
     { skip: !open }
   );
@@ -144,7 +144,7 @@ export function UserRoleAssignmentDialog({
                 <Select
                   value={selectedRoleId}
                   onValueChange={(val) => setSelectedRoleId(val || "")}
-                >
+                 isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                   <SelectTrigger className="w-full h-8.5 text-xs rounded-lg border-input bg-background focus-visible:ring-1">
                     <SelectValue placeholder="Chọn vai trò...">
                       {(val: string) => {

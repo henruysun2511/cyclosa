@@ -5,14 +5,7 @@ export const contractFormSchema = z.object({
     .string({ required_error: "Vui lòng chọn nhân viên ký kết" })
     .min(1, "Vui lòng chọn nhân viên"),
   contractType: z.enum(
-    [
-      "PROBATION",
-      "FIXED_TERM",
-      "INDEFINITE",
-      "SEASONAL",
-      "APPRENTICESHIP",
-      "COLLABORATOR",
-    ],
+    ["PROBATION", "FIXED_TERM", "INDEFINITE", "SERVICE"],
     { required_error: "Vui lòng chọn loại hợp đồng" }
   ),
   templateId: z.string().optional().or(z.literal("")),
@@ -31,7 +24,7 @@ export const contractFormSchema = z.object({
     .default(0),
   allowance: z.number().min(0, "Phụ cấp không được âm").default(0),
   signingForm: z
-    .enum(["ELECTRONIC", "WET_INK", "HYBRID"])
+    .enum(["ELECTRONIC", "PAPER"])
     .default("ELECTRONIC"),
   fileUrl: z.string().trim().optional().or(z.literal("")),
   workLocation: z.string().trim().optional().or(z.literal("")),
@@ -48,14 +41,7 @@ export const contractTemplateSchema = z.object({
     .min(1, "Tên biểu mẫu không được để trống")
     .max(100, "Tên biểu mẫu tối đa 100 ký tự"),
   kind: z.enum(
-    [
-      "LABOR_CONTRACT",
-      "PROBATION_CONTRACT",
-      "SEASONAL_CONTRACT",
-      "COLLABORATOR_AGREEMENT",
-      "APPENDIX_ADJUSTMENT",
-      "TERMINATION_AGREEMENT",
-    ],
+    ["LABOR_CONTRACT", "APPENDIX", "OFFER_LETTER"],
     { required_error: "Vui lòng chọn loại biểu mẫu" }
   ),
   description: z.string().trim().optional().or(z.literal("")),

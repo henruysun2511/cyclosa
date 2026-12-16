@@ -108,34 +108,32 @@ export const JOB_OPENING_STATUS_OPTIONS = [
 // ── 3. Loại hợp đồng (Employment Type) ──────────────────────────────────────
 
 export const EMPLOYMENT_TYPE_LABELS: Record<EmploymentType, string> = {
-  FULL_TIME: "Toàn thời gian (Full-time)",
-  PART_TIME: "Bán thời gian (Part-time)",
-  CONTRACT: "Hợp đồng dự án / Thời vụ",
-  INTERNSHIP: "Thực tập sinh",
-  TEMPORARY: "Tạm thời",
+  FULL_TIME: "Toàn thời gian",
+  PART_TIME: "Bán thời gian",
+  INTERN: "Thực tập sinh",
+  CONTRACTOR: "Cộng tác viên / Thuê ngoài",
 };
 
 export const EMPLOYMENT_TYPE_OPTIONS = [
   { value: "ALL", label: "Tất cả hình thức" },
-  { value: "FULL_TIME", label: "Toàn thời gian (Full-time)" },
-  { value: "PART_TIME", label: "Bán thời gian (Part-time)" },
-  { value: "CONTRACT", label: "Hợp đồng dự án / Thời vụ" },
-  { value: "INTERNSHIP", label: "Thực tập sinh" },
-  { value: "TEMPORARY", label: "Tạm thời" },
+  { value: "FULL_TIME", label: "Toàn thời gian" },
+  { value: "PART_TIME", label: "Bán thời gian" },
+  { value: "INTERN", label: "Thực tập sinh" },
+  { value: "CONTRACTOR", label: "Cộng tác viên / Thuê ngoài" },
 ];
 
 // ── 4. Hình thức làm việc (Workplace Type) ──────────────────────────────────
 
 export const WORKPLACE_TYPE_LABELS: Record<WorkplaceType, string> = {
-  ONSITE: "Tại văn phòng (On-site)",
-  HYBRID: "Linh hoạt (Hybrid)",
-  REMOTE: "Từ xa (Remote)",
+  ONSITE: "Tại văn phòng",
+  HYBRID: "Linh hoạt",
+  REMOTE: "Từ xa",
 };
 
 export const WORKPLACE_TYPE_OPTIONS = [
-  { value: "ONSITE", label: "Tại văn phòng (On-site)" },
-  { value: "HYBRID", label: "Linh hoạt (Hybrid)" },
-  { value: "REMOTE", label: "Từ xa (Remote)" },
+  { value: "ONSITE", label: "Tại văn phòng" },
+  { value: "HYBRID", label: "Linh hoạt" },
+  { value: "REMOTE", label: "Từ xa" },
 ];
 
 // ── 5. Giai đoạn ATS Pipeline ───────────────────────────────────────────────
@@ -204,7 +202,7 @@ export const ATS_PIPELINE_STAGES: {
 
 export const INTERVIEW_ROUND_TYPE_LABELS: Record<InterviewRoundType, string> = {
   HR: "Sơ loại Nhân sự (HR)",
-  TECHNICAL: "Kỹ thuật Chuyên môn (Technical)",
+  TECHNICAL: "Kỹ thuật Chuyên môn",
   CULTURE_FIT: "Văn hóa Doanh nghiệp (Culture Fit)",
   EXECUTIVE: "Ban Giám đốc (Executive)",
   FINAL: "Vòng Chung cuộc (Final)",
@@ -213,16 +211,16 @@ export const INTERVIEW_ROUND_TYPE_LABELS: Record<InterviewRoundType, string> = {
 export const INTERVIEW_ROUND_TYPE_OPTIONS = [
   { value: "ALL", label: "Tất cả vòng phỏng vấn" },
   { value: "HR", label: "Sơ loại Nhân sự (HR)" },
-  { value: "TECHNICAL", label: "Kỹ thuật Chuyên môn (Technical)" },
+  { value: "TECHNICAL", label: "Kỹ thuật Chuyên môn" },
   { value: "CULTURE_FIT", label: "Văn hóa Doanh nghiệp (Culture Fit)" },
   { value: "EXECUTIVE", label: "Ban Giám đốc (Executive)" },
   { value: "FINAL", label: "Vòng Chung cuộc (Final)" },
 ];
 
 export const INTERVIEW_FORMAT_LABELS: Record<InterviewFormat, string> = {
-  ONLINE: "Phỏng vấn Trực tuyến (Online)",
-  OFFLINE: "Phỏng vấn Trực tiếp (Offline)",
-  HYBRID: "Kết hợp (Hybrid)",
+  ONLINE: "Phỏng vấn Trực tuyến",
+  OFFLINE: "Phỏng vấn Trực tiếp",
+  HYBRID: "Kết hợp",
 };
 
 export const INTERVIEW_STATUS_LABELS: Record<InterviewStatus, string> = {
@@ -266,14 +264,14 @@ export const INTERVIEW_STATUS_BADGES: Record<
 
 export const SCORECARD_RECOMMENDATION_LABELS: Record<ScorecardRecommendation, string> = {
   STRONG_YES: "Rất đồng ý tuyển (Strong Hire)",
-  YES: "Đồng ý tuyển (Hire)",
+  YES: "Đồng ý tuyển",
   NO: "Không đồng ý (No Hire)",
   STRONG_NO: "Tuyệt đối không (Strong No Hire)",
 };
 
 export const SCORECARD_RECOMMENDATION_OPTIONS = [
   { value: "STRONG_YES", label: "Rất đồng ý tuyển (Strong Hire)", className: "text-emerald-600 font-semibold" },
-  { value: "YES", label: "Đồng ý tuyển (Hire)", className: "text-blue-600 font-medium" },
+  { value: "YES", label: "Đồng ý tuyển", className: "text-blue-600 font-medium" },
   { value: "NO", label: "Không đồng ý (No Hire)", className: "text-amber-600 font-medium" },
   { value: "STRONG_NO", label: "Tuyệt đối không (Strong No Hire)", className: "text-rose-600 font-semibold" },
 ];
@@ -344,9 +342,8 @@ export const OFFER_STATUS_OPTIONS = [
 // ── 9. Cơ hội nội bộ (Internal Opportunity) ────────────────────────────────
 
 export const INTERNAL_OPPORTUNITY_TYPE_LABELS: Record<InternalOpportunityType, string> = {
-  TRANSFER: "Thuyên chuyển vị trí",
-  PROMOTION: "Cơ hội thăng tiến",
-  SHORT_TERM_PROJECT: "Dự án trọng điểm ngắn hạn",
+  OPEN_POSITION: "Vị trí đang tuyển nội bộ",
+  SHORT_TERM_PROJECT: "Dự án ngắn hạn",
 };
 
 export const INTERNAL_OPPORTUNITY_APP_STATUS_LABELS: Record<InternalOpportunityAppStatus, string> = {

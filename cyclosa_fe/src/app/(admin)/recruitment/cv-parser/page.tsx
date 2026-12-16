@@ -104,7 +104,7 @@ export default function RecruitmentCvParserPage() {
   const [showCvPreview, setShowCvPreview] = useState(true);
   const replaceFileInputRef = useRef<HTMLInputElement>(null);
 
-  const { data: openingsData } = useGetJobOpeningsQuery({ size: 100 });
+  const { data: openingsData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetJobOpeningsQuery({ size: 100 });
   const { data: candidatesData, isLoading: isLoadingCandidates, refetch: refetchCandidates } =
     useGetCandidatesQuery({
       page: 1,
@@ -759,7 +759,7 @@ export default function RecruitmentCvParserPage() {
                 setSelectedOpeningId(v || "ALL");
                 if (v && v !== "ALL") setTargetJobOpeningId(v);
               }}
-            >
+             isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder="Lọc theo vị trí tuyển dụng...">
                   {selectedOpeningId === "ALL"
@@ -1268,7 +1268,7 @@ export default function RecruitmentCvParserPage() {
                 {/* Vị trí đích & Lưu */}
                 <div className="rounded-xl border border-border bg-muted/20 p-3.5 space-y-2">
                   <Label className="text-xs font-semibold">Vị trí tuyển dụng đích (để gán &amp; chấm điểm AI)</Label>
-                  <Select value={targetJobOpeningId} onValueChange={(v) => setTargetJobOpeningId(v || "")}>
+                  <Select value={targetJobOpeningId} onValueChange={(v) => setTargetJobOpeningId(v || "")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <SelectTrigger className="h-9 text-xs bg-white">
                       <SelectValue placeholder="Chọn vị trí tuyển dụng...">
                         {targetOpeningObj ? targetOpeningObj.title : undefined}

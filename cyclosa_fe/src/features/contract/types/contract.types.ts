@@ -3,23 +3,12 @@
 // ============================================================================
 
 export type TemplateKind =
-  | "LABOR_CONTRACT"
-  | "PROBATION_CONTRACT"
-  | "SEASONAL_CONTRACT"
-  | "COLLABORATOR_AGREEMENT"
-  | "APPENDIX_ADJUSTMENT"
-  | "TERMINATION_AGREEMENT";
+  "LABOR_CONTRACT" | "APPENDIX" | "OFFER_LETTER";
 
 export type TemplateFormat = "HTML" | "DOCX" | "PDF_FORM";
 
 export type ContractType =
-  | "PROBATION"
-  | "FIXED_TERM"
-  | "INDEFINITE"
-  | "SERVICE"
-  | "SEASONAL"
-  | "APPRENTICESHIP"
-  | "COLLABORATOR";
+  "PROBATION" | "FIXED_TERM" | "INDEFINITE" | "SERVICE";
 
 export type ContractStatus =
   | "DRAFT"
@@ -32,9 +21,9 @@ export type ContractStatus =
   | "EXPIRED"
   | "TERMINATED";
 
-export type SigningForm = "ELECTRONIC" | "WET_INK" | "HYBRID";
+export type SigningForm = "ELECTRONIC" | "PAPER";
 
-export type SalaryPaymentMethod = "BANK_TRANSFER" | "CASH" | "OTHER";
+export type SalaryPaymentMethod = "BANK_TRANSFER" | "CASH";
 
 export type SignerSide = "PARTY_A" | "PARTY_B";
 

@@ -3,10 +3,10 @@ import { z } from "zod";
 export const createSalaryComponentSchema = z.object({
   code: z.string().min(2, "Mã tối thiểu 2 ký tự").max(50, "Mã tối đa 50 ký tự"),
   name: z.string().min(2, "Tên tối thiểu 2 ký tự").max(150, "Tên tối đa 150 ký tự"),
-  category: z.enum(["BASIC", "ALLOWANCE", "BONUS", "OVERTIME", "DEDUCTION", "OTHER"], {
+  category: z.enum(["ALLOWANCE", "BONUS", "DEDUCTION", "REIMBURSEMENT"], {
     required_error: "Vui lòng chọn nhóm thành phần",
   }),
-  frequency: z.enum(["MONTHLY", "ONE_TIME", "QUARTERLY", "YEARLY"], {
+  frequency: z.enum(["RECURRING", "ONE_TIME"], {
     required_error: "Vui lòng chọn chu kỳ áp dụng",
   }),
   defaultAmount: z.coerce.number().min(0, "Số tiền không được âm").optional(),

@@ -24,6 +24,9 @@ interface LeavePolicyFiltersProps {
   onContractTypeChange: (val: string) => void;
   leaveTypes: LeaveTypeDto[];
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function LeavePolicyFilters({
@@ -35,6 +38,8 @@ export function LeavePolicyFilters({
   onContractTypeChange,
   leaveTypes,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: LeavePolicyFiltersProps) {
   const [searchTerm, setSearchTerm] = useState(search);
 
@@ -79,7 +84,7 @@ export function LeavePolicyFilters({
           <Select
             value={leaveTypeId || "ALL"}
             onValueChange={(val) => onLeaveTypeIdChange(val || "ALL")}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="w-full h-8 text-xs bg-background">
               <SelectValue placeholder="Tất cả loại nghỉ" />
             </SelectTrigger>

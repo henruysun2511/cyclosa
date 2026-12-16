@@ -47,7 +47,7 @@ export function CreateRewardDialog({
   onOpenChange,
 }: CreateRewardDialogProps) {
   const [createDecision, { isLoading }] = useCreateRewardDecisionMutation();
-  const { data: employeesData } = useGetEmployeesQuery({ page: 1, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 1, size: 100 });
   const employees = employeesData?.items || [];
 
   const form = useForm<CreateRewardDecisionFormValues>({
@@ -105,7 +105,7 @@ export function CreateRewardDialog({
                   <FormLabel className="text-xs font-semibold">
                     Nhân viên được khen thưởng <span className="text-destructive">*</span>
                   </FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
+                  <Select value={field.value} onValueChange={field.onChange} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                     <FormControl>
                       <SelectTrigger className="h-9 text-xs">
                         <SelectValue placeholder="Chọn nhân viên">
@@ -217,7 +217,7 @@ export function CreateRewardDialog({
                     <FormLabel className="text-xs font-semibold">
                       Người ký quyết định <span className="text-destructive">*</span>
                     </FormLabel>
-                    <Select value={field.value} onValueChange={field.onChange}>
+                    <Select value={field.value} onValueChange={field.onChange} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn người ký">

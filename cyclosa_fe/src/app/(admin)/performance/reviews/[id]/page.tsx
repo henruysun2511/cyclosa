@@ -63,7 +63,7 @@ export default function PerformanceReviewDetailPage({
     refetch: refetchReview,
   } = useGetReviewDetailQuery(reviewId);
 
-  const { data: kpisData } = useGetKpisQuery({ size: 100, isActive: true });
+  const { data: kpisData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetKpisQuery({ size: 100, isActive: true });
   const kpis = kpisData?.data?.items || [];
 
   const [triggerScorePreview, { data: previewResponse, isFetching: isPreviewFetching }] =
@@ -437,7 +437,7 @@ export default function PerformanceReviewDetailPage({
         remainingWeight={remainingWeight}
         onSubmit={handleGoalSubmit}
         isLoading={isAddingGoal || isUpdatingGoal}
-      />
+       selectOptionsLoading={selectOptionsLoading1} selectOptionsError={selectOptionsError1}/>
 
       {/* 5. Dialog Quản lý chấm điểm */}
       <ManagerAssessmentDialog

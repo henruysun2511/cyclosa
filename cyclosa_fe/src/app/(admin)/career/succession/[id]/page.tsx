@@ -63,7 +63,7 @@ export default function SuccessionPlanDetailPage() {
     isLoading: isSuggestionsLoading,
   } = useGetSuccessionSuggestionsQuery(planId);
 
-  const { data: employeesData } = useGetEmployeesQuery({ size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetEmployeesQuery({ size: 100 });
 
   const [addCandidate, { isLoading: isAdding }] = useAddSuccessionCandidateMutation();
   const [updateCandidate, { isLoading: isUpdating }] = useUpdateSuccessionCandidateMutation();
@@ -462,7 +462,7 @@ export default function SuccessionPlanDetailPage() {
         employees={employeesList}
         onSubmit={handleDialogSubmit}
         isSubmitting={isAdding || isUpdating}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
     </div>
   );
 }

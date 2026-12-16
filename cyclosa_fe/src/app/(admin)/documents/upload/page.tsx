@@ -79,13 +79,13 @@ export default function DocumentUploadWizardPage() {
   const [createdDocIds, setCreatedDocIds] = useState<string[]>([]);
   const [isCreating, setIsCreating] = useState(false);
 
-  const { data: employeesData } = useGetEmployeesQuery({ page: 0, size: 100 });
+  const { data: employeesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetEmployeesQuery({ page: 0, size: 100 });
   const employees = employeesData?.items || [];
 
-  const { data: dossiers = [] } = useGetDossiersByEmployeeQuery(employeeId, {
+  const { data: dossiers = [], isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetDossiersByEmployeeQuery(employeeId, {
     skip: !employeeId,
   });
-  const { data: docTypes = [] } = useGetSimpleDocumentTypesQuery();
+  const { data: docTypes = [], isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetSimpleDocumentTypesQuery();
 
   const [uploadSourceFile, { isLoading: isUploading }] = useUploadSourceFileMutation();
   const [createDocument] = useCreateDocumentMutation();
@@ -249,7 +249,7 @@ export default function DocumentUploadWizardPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label className="text-xs">Nhân viên *</Label>
-                <Select value={employeeId} onValueChange={(v) => { setEmployeeId(v || ""); setDossierId(""); }}>
+                <Select value={employeeId} onValueChange={(v) => { setEmployeeId(v || ""); setDossierId(""); }} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="h-9 w-full text-xs">
                     <span className={selectedEmp ? "truncate text-left flex-1" : "truncate text-left flex-1 text-muted-foreground"}>
                       {selectedEmp
@@ -269,7 +269,7 @@ export default function DocumentUploadWizardPage() {
 
               <div className="space-y-1.5">
                 <Label className="text-xs">Bộ hồ sơ (Dossier - tùy chọn)</Label>
-                <Select value={dossierId} onValueChange={(v) => setDossierId(v || "")} disabled={!employeeId}>
+                <Select value={dossierId} onValueChange={(v) => setDossierId(v || "")} disabled={!employeeId} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                   <SelectTrigger className="h-9 w-full text-xs">
                     <span className={selectedDossier ? "truncate text-left flex-1" : "truncate text-left flex-1 text-muted-foreground"}>
                       {selectedDossier
@@ -391,7 +391,7 @@ export default function DocumentUploadWizardPage() {
                     <Select
                       value={seg.documentTypeId}
                       onValueChange={(v) => updateSegment(seg.id, { documentTypeId: v || "" })}
-                    >
+                     isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                       <SelectTrigger className="h-8 w-full text-xs bg-white">
                         <span className={docTypes.find((dt) => dt.id === seg.documentTypeId) ? "truncate text-left flex-1" : "truncate text-left flex-1 text-muted-foreground"}>
                           {docTypes.find((dt) => dt.id === seg.documentTypeId)?.name || "Chọn loại..."}

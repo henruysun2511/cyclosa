@@ -17,7 +17,7 @@ export default function ShiftAssignmentsPage() {
   const [isBulkDialogOpen, setIsBulkDialogOpen] = useState(false);
   const { filters, setYear, setMonth, setShiftId, resetFilters } = useShiftAssignmentFilters();
 
-  const { data: shiftsData } = useGetShiftsQuery({ activeOnly: true, size: 50 });
+  const { data: shiftsData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetShiftsQuery({ activeOnly: true, size: 50 });
   const shifts = shiftsData?.data?.items || [];
 
   const {
@@ -52,7 +52,7 @@ export default function ShiftAssignmentsPage() {
         onMonthChange={setMonth}
         onShiftChange={setShiftId}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading0} selectOptionsError={selectOptionsError0}/>
 
       <ShiftScheduleMatrix
         assignments={assignments}
@@ -66,7 +66,7 @@ export default function ShiftAssignmentsPage() {
         onOpenChange={setIsBulkDialogOpen}
         shifts={shifts}
         onSuccess={() => refetch()}
-      />
+       selectOptionsLoading={selectOptionsLoading0} selectOptionsError={selectOptionsError0}/>
     </div>
   );
 }

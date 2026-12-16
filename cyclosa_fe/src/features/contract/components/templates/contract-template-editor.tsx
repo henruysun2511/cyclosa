@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -129,8 +131,9 @@ export function ContractTemplateEditor({
   const [zoomScale, setZoomScale] = useState<number>(100);
 
   // Companies data
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 50 });
   const companies = companiesData?.items || [];
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   // Versions query
   const { data: versions = [], refetch: refetchVersions } = useGetTemplateVersionsQuery(
@@ -167,7 +170,7 @@ export function ContractTemplateEditor({
         setTemplateCode(`${preset.defaultCodePrefix}-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`);
       }
       if (!companyId && companies.length > 0) {
-        setCompanyId(companies[0].id);
+        setCompanyId(preferredCompanyId);
       }
       if (!contentRaw || contentRaw === DEFAULT_TEMPLATE_HTML) {
         setContentRaw(preset.html);
@@ -176,7 +179,7 @@ export function ContractTemplateEditor({
         setSampleDataJson(JSON.stringify(preset.sampleData, null, 2));
       }
     }
-  }, [initialData, companies]);
+  }, [initialData, companies, preferredCompanyId]);
 
   // Handle template kind change with preset auto-switch
   const handleKindChange = (val: string) => {
@@ -482,7 +485,7 @@ export function ContractTemplateEditor({
                   value={companyId}
                   onValueChange={(val) => setCompanyId(val || "")}
                   disabled={isEdit}
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger id="companyId" className="h-9 text-xs">
                     <SelectValue placeholder="Chọn công ty...">
                       {(val: string) => {

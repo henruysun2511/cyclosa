@@ -35,6 +35,9 @@ interface DepartmentFormDialogProps {
   parentDepartmentId?: string | null;
   companyId: string;
   onSuccess?: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function DepartmentFormDialog({
@@ -44,6 +47,8 @@ export function DepartmentFormDialog({
   parentDepartmentId,
   companyId,
   onSuccess,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: DepartmentFormDialogProps) {
   const isEditing = Boolean(department);
 
@@ -57,10 +62,10 @@ export function DepartmentFormDialog({
   const [isPermissionInherited, setIsPermissionInherited] = useState(true);
 
   // Queries
-  const { data: costCenters = [] } = useGetAllCostCentersQuery(companyId, {
+  const { data: costCenters = [], isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetAllCostCentersQuery(companyId, {
     skip: !companyId,
   });
-  const { data: treeNodes = [] } = useGetDepartmentTreeQuery(
+  const { data: treeNodes = [], isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetDepartmentTreeQuery(
     { companyId },
     { skip: !companyId }
   );
@@ -193,7 +198,7 @@ export function DepartmentFormDialog({
           {/* Đơn vị cấp trên */}
           <div className="space-y-1.5">
             <Label htmlFor="dept-parent">Đơn vị cấp trên (Trực thuộc)</Label>
-            <Select value={parentId} onValueChange={(val) => setParentId(val || "none")}>
+            <Select value={parentId} onValueChange={(val) => setParentId(val || "none")} isLoading={selectOptionsLoading1 || selectOptionsLoading} isError={selectOptionsError1 || selectOptionsError}>
               <SelectTrigger id="dept-parent">
                 <SelectValue placeholder="Chọn đơn vị cấp trên">
                   {(val: string) => {
@@ -221,7 +226,7 @@ export function DepartmentFormDialog({
           {/* Trung tâm chi phí */}
           <div className="space-y-1.5">
             <Label htmlFor="dept-cc">Trung tâm chi phí hạch toán</Label>
-            <Select value={costCenterId} onValueChange={(val) => setCostCenterId(val || "none")}>
+            <Select value={costCenterId} onValueChange={(val) => setCostCenterId(val || "none")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger id="dept-cc">
                 <SelectValue placeholder="Chọn trung tâm chi phí">
                   {(val: string) => {

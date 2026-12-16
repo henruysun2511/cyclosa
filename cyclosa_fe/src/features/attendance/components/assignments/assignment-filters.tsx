@@ -19,6 +19,9 @@ interface AssignmentFiltersProps {
   onMonthChange: (month: number) => void;
   onShiftChange: (shiftId: string | undefined) => void;
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function AssignmentFilters({
@@ -28,6 +31,8 @@ export function AssignmentFilters({
   onMonthChange,
   onShiftChange,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: AssignmentFiltersProps) {
   const currentYear = new Date().getFullYear();
   const years = [currentYear - 1, currentYear, currentYear + 1];
@@ -82,7 +87,7 @@ export function AssignmentFilters({
           <Select
             value={filters.shiftId || "ALL"}
             onValueChange={(val) => onShiftChange(!val || val === "ALL" ? undefined : val)}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="w-[180px] h-9">
               <SelectValue placeholder="Tất cả ca" />
             </SelectTrigger>

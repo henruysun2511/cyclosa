@@ -4,15 +4,14 @@ export type RiskLevel = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
 
 export type Readiness =
   | "READY_NOW"
-  | "WITHIN_1_YEAR"
-  | "WITHIN_2_YEARS"
-  | "MORE_THAN_2_YEARS";
+  | "READY_1_2_YEARS"
+  | "READY_3_5_YEARS";
 
 export type TalentTag =
-  | "HI_PO"
-  | "TOP_TALENT"
-  | "CRITICAL_SKILL"
-  | "FLIGHT_RISK";
+  | "HIPO"
+  | "KEY_TALENT"
+  | "LEADERSHIP_POTENTIAL"
+  | "TECH_EXPERT";
 
 export interface CareerPathItem {
   id: string;

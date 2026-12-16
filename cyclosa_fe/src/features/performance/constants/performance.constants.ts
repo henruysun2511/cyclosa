@@ -8,11 +8,9 @@ import {
 
 export const PERFORMANCE_CYCLE_TYPE_LABELS: Record<PerformanceCycleType | "ALL", string> = {
   ALL: "Tất cả loại kỳ",
-  MONTHLY: "Đánh giá Tháng",
-  QUARTERLY: "Đánh giá Quý",
-  HALF_YEAR: "Đánh giá 6 Tháng",
-  ANNUAL: "Đánh giá Năm",
-  PROBATION: "Thử việc / Hết tập sự",
+  QUARTERLY: "Đánh giá quý",
+  SEMI_ANNUAL: "Đánh giá 6 tháng",
+  ANNUAL: "Đánh giá năm",
 };
 
 export const PERFORMANCE_CYCLE_STATUS_LABELS: Record<PerformanceCycleStatus | "ALL", string> = {

@@ -47,7 +47,7 @@ export default function RewardsPage() {
     to: to || undefined,
   });
 
-  const { data: allRewardsData } = useGetRewardDecisionsQuery({ size: 200 });
+  const { data: allRewardsData } = useGetRewardDecisionsQuery({ size: 100 });
   const allRewards = allRewardsData?.data?.items || [];
 
   const [deleteReward] = useDeleteRewardDecisionMutation();

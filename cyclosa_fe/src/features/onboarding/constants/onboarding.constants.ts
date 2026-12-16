@@ -23,43 +23,43 @@ import type {
 // ───────────────────────────────────────────────────────────
 
 export const ONBOARDING_TASK_GROUP = {
-  DOCS: "DOCS",
+  DOCUMENTS: "DOCUMENTS",
   EQUIPMENT: "EQUIPMENT",
   ACCOUNTS: "ACCOUNTS",
-  TRAINING: "TRAINING",
+  OTHER: "OTHER",
   ORIENTATION: "ORIENTATION",
 } as const;
 
 export const ONBOARDING_TASK_GROUP_LABELS: Record<OnboardingTaskGroup, string> = {
-  DOCS: "Hồ sơ & Giấy tờ",
+  DOCUMENTS: "Hồ sơ & Giấy tờ",
   EQUIPMENT: "Trang thiết bị",
   ACCOUNTS: "Tài khoản CNTT",
-  TRAINING: "Đào tạo chuyên môn",
+  OTHER: "Công việc khác",
   ORIENTATION: "Văn hóa & Định hướng",
 };
 
 export const ONBOARDING_TASK_GROUP_DESCRIPTIONS: Record<OnboardingTaskGroup, string> = {
-  DOCS: "Hồ sơ nhân sự, bản sao CCCD, bằng cấp, ký kết hợp đồng lao động và cam kết bảo mật NDA.",
+  DOCUMENTS: "Hồ sơ nhân sự, bản sao CCCD, bằng cấp, ký kết hợp đồng lao động và cam kết bảo mật NDA.",
   EQUIPMENT: "Bàn giao máy tính xách tay, màn hình phụ, thẻ nhân viên và chỗ ngồi làm việc.",
   ACCOUNTS: "Khởi tạo và cấp quyền Email công ty, Slack, Jira, GitHub và các hệ thống nội bộ.",
-  TRAINING: "Tài liệu kỹ thuật dự án, quy trình vận hành và kiểm tra kiến thức chuyên môn.",
+  OTHER: "Tài liệu kỹ thuật dự án, quy trình vận hành và kiểm tra kiến thức chuyên môn.",
   ORIENTATION: "Gặp gỡ ban lãnh đạo, giao lưu người hướng dẫn (Buddy) và học văn hóa doanh nghiệp.",
 };
 
 export const ONBOARDING_TASK_GROUP_ICONS: Record<OnboardingTaskGroup, typeof FileText> = {
-  DOCS: FileText,
+  DOCUMENTS: FileText,
   EQUIPMENT: Laptop,
   ACCOUNTS: KeyRound,
-  TRAINING: GraduationCap,
+  OTHER: GraduationCap,
   ORIENTATION: Users,
 };
 
 export const ONBOARDING_TASK_GROUP_OPTIONS = [
-  { value: "DOCS", label: "Hồ sơ & Giấy tờ (DOCS)" },
-  { value: "EQUIPMENT", label: "Trang thiết bị (EQUIPMENT)" },
-  { value: "ACCOUNTS", label: "Tài khoản CNTT (ACCOUNTS)" },
-  { value: "TRAINING", label: "Đào tạo chuyên môn (TRAINING)" },
-  { value: "ORIENTATION", label: "Văn hóa & Định hướng (ORIENTATION)" },
+  { value: "DOCUMENTS", label: "Hồ sơ & Giấy tờ" },
+  { value: "EQUIPMENT", label: "Trang thiết bị" },
+  { value: "ACCOUNTS", label: "Tài khoản CNTT" },
+  { value: "OTHER", label: "Công việc khác" },
+  { value: "ORIENTATION", label: "Văn hóa & Định hướng" },
 ];
 
 // ───────────────────────────────────────────────────────────

@@ -29,7 +29,7 @@ function RolesPageContent() {
   const { roleId, search, debouncedSearch, setRoleId, setSearch } = useRoleFilters();
 
   // ── 2. Load Roles from Backend ─────────────────────────────────────────────
-  const { data: rolesData, isLoading: isLoadingRoles, refetch: refetchRoles } = useGetRolesQuery({
+  const { data: rolesData, isLoading: isLoadingRoles, refetch: refetchRoles, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetRolesQuery({
     size: 100,
     sortBy: "createdAt",
     direction: "asc",
@@ -267,7 +267,7 @@ function RolesPageContent() {
           refetchRoles();
           if (roleId) setRoleId(roleId);
         }}
-      />
+       selectOptionsLoading={selectOptionsLoading0} selectOptionsError={selectOptionsError0}/>
 
       <RoleDeleteDialog
         role={deletingRole}

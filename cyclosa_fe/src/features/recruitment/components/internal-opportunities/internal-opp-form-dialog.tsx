@@ -40,11 +40,11 @@ export function InternalOppFormDialog({
   onSubmit,
   isLoading = false,
 }: InternalOppFormDialogProps) {
-  const { data: jobData } = useGetJobOpeningsQuery({ size: 100 });
+  const { data: jobData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetJobOpeningsQuery({ size: 100 });
   const jobOpenings = jobData?.items || [];
 
   const [jobOpeningId, setJobOpeningId] = useState("");
-  const [opportunityType, setOpportunityType] = useState<InternalOpportunityType>("TRANSFER");
+  const [opportunityType, setOpportunityType] = useState<InternalOpportunityType>("OPEN_POSITION");
   const [description, setDescription] = useState("");
   const [deadline, setDeadline] = useState("");
 
@@ -79,7 +79,7 @@ export function InternalOppFormDialog({
             <Label className="text-xs font-medium">
               Vị trí tuyển dụng liên kết <span className="text-destructive">*</span>
             </Label>
-            <Select value={jobOpeningId} onValueChange={(val) => setJobOpeningId(val || "")}>
+            <Select value={jobOpeningId} onValueChange={(val) => setJobOpeningId(val || "")} isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder="Chọn vị trí tuyển dụng">
                   {jobOpenings.find((j) => j.id === jobOpeningId)?.title || "Chọn vị trí"}

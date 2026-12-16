@@ -30,6 +30,9 @@ interface LeaveRequestFiltersProps {
   onDateRangeChange: (from: string | null, to: string | null) => void;
   leaveTypes: LeaveTypeDto[];
   onReset: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function LeaveRequestFilters({
@@ -44,6 +47,8 @@ export function LeaveRequestFilters({
   onDateRangeChange,
   leaveTypes,
   onReset,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: LeaveRequestFiltersProps) {
   const [searchTerm, setSearchTerm] = useState(search);
 
@@ -109,7 +114,7 @@ export function LeaveRequestFilters({
           <Select
             value={leaveTypeId || "ALL"}
             onValueChange={(val) => onLeaveTypeIdChange(val || "ALL")}
-          >
+           isLoading={selectOptionsLoading} isError={selectOptionsError}>
             <SelectTrigger className="w-full h-8 text-xs bg-background">
               <SelectValue placeholder="Tất cả loại nghỉ" />
             </SelectTrigger>

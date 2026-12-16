@@ -47,7 +47,7 @@ const CHANNEL_TYPE_LABELS: Record<ChannelType, string> = {
   JOB_BOARD: "Sàn việc làm (Job Board)",
   SOCIAL_MEDIA: "Mạng xã hội",
   INTERNAL: "Nội bộ / Career Site",
-  AGENCY: "Headhunter / Agency",
+  AGENCY: "Đơn vị săn đầu người / Tuyển dụng",
 };
 
 export default function RecruitmentChannelsPage() {
@@ -187,7 +187,7 @@ export default function RecruitmentChannelsPage() {
                   <SelectItem value="JOB_BOARD" className="text-xs">Sàn việc làm (Job Board)</SelectItem>
                   <SelectItem value="SOCIAL_MEDIA" className="text-xs">Mạng xã hội</SelectItem>
                   <SelectItem value="INTERNAL" className="text-xs">Nội bộ / Career Site</SelectItem>
-                  <SelectItem value="AGENCY" className="text-xs">Headhunter / Agency</SelectItem>
+                  <SelectItem value="AGENCY" className="text-xs">Đơn vị săn đầu người / Tuyển dụng</SelectItem>
                 </SelectContent>
               </Select>
             </div>

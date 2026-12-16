@@ -49,6 +49,9 @@ interface KpiFormDialogProps {
   departments: DepartmentOption[];
   onSubmit: (values: KpiFormValues) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function KpiFormDialog({
@@ -58,6 +61,8 @@ export function KpiFormDialog({
   departments,
   onSubmit,
   isLoading,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: KpiFormDialogProps) {
   const isEditing = Boolean(entity);
 
@@ -217,7 +222,7 @@ export function KpiFormDialog({
                     <Select
                       value={field.value || "GLOBAL"}
                       onValueChange={(val) => field.onChange(val === "GLOBAL" ? "" : (val || ""))}
-                    >
+                     isLoading={selectOptionsLoading} isError={selectOptionsError}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Toàn công ty" />

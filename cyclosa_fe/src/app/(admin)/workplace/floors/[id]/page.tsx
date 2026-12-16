@@ -112,7 +112,7 @@ export default function FloorPlanDetailPage() {
     data: mapData,
     isLoading: isMapLoading,
     refetch: refetchMap,
-  } = useGetFloorMapQuery(floorId, {
+   isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetFloorMapQuery(floorId, {
     skip: !floorId,
   });
 
@@ -146,7 +146,7 @@ export default function FloorPlanDetailPage() {
   );
 
   // 4. Danh sách nhân viên công ty để phân bổ
-  const { data: employeesData } = useGetEmployeesQuery({ limit: 150 });
+  const { data: employeesData, isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetEmployeesQuery({ limit: 150 });
   const employeesList = employeesData?.items || [];
 
   // Mutations
@@ -1428,7 +1428,7 @@ export default function FloorPlanDetailPage() {
               setSeatZoneId(val === "ALL" || !val ? "" : val);
               setSeatPage(1);
             }}
-          >
+           isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
             <SelectTrigger className="h-8 text-xs">
               <SelectValue placeholder="Phân khu làm việc" />
             </SelectTrigger>
@@ -1527,7 +1527,7 @@ export default function FloorPlanDetailPage() {
                   className="text-xs h-8"
                 />
 
-                <Select value={selectedEmployeeId} onValueChange={(val) => val && setSelectedEmployeeId(val)}>
+                <Select value={selectedEmployeeId} onValueChange={(val) => val && setSelectedEmployeeId(val)} isLoading={selectOptionsLoading3} isError={selectOptionsError3}>
                   <SelectTrigger className="h-9 text-xs">
                     <SelectValue placeholder="Chọn nhân sự trong danh sách...">
                       {(val: string) => {

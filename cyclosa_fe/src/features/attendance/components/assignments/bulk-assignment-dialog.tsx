@@ -42,6 +42,9 @@ interface BulkAssignmentDialogProps {
   onOpenChange: (open: boolean) => void;
   shifts: ShiftResponse[];
   onSuccess?: () => void;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function BulkAssignmentDialog({
@@ -49,6 +52,8 @@ export function BulkAssignmentDialog({
   onOpenChange,
   shifts,
   onSuccess,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: BulkAssignmentDialogProps) {
   const [bulkAssign, { isLoading }] = useBulkAssignShiftsMutation();
   const { data: employeesData } = useGetEmployeesQuery({ page: 0, size: 100 }, { skip: !open });
@@ -132,7 +137,7 @@ export function BulkAssignmentDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Ca làm việc áp dụng <span className="text-destructive">*</span></FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value} isLoading={selectOptionsLoading} isError={selectOptionsError}>
                     <FormControl>
                       <SelectTrigger className="w-full">
                         <span

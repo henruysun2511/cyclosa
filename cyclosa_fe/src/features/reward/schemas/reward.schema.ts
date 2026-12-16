@@ -2,13 +2,7 @@ import { z } from "zod";
 
 export const createRewardDecisionSchema = z.object({
   employeeId: z.string().min(1, "Vui lòng chọn nhân viên được khen thưởng"),
-  rewardType: z.enum([
-    "MONETARY_BONUS",
-    "CERTIFICATE",
-    "TROPHY",
-    "PROMOTION_RECOMMENDATION",
-    "OTHER",
-  ], {
+  rewardType: z.enum(["CERTIFICATE", "MONETARY_BONUS", "PROMOTION_PROPOSAL", "OTHER"], {
     errorMap: () => ({ message: "Vui lòng chọn hình thức khen thưởng" }),
   }),
   title: z
@@ -37,15 +31,7 @@ export type CreateRewardDecisionFormValues = z.infer<typeof createRewardDecision
 export const createDisciplineCaseSchema = z.object({
   employeeId: z.string().min(1, "Vui lòng chọn nhân viên vi phạm"),
   violationDate: z.string().min(1, "Vui lòng chọn ngày phát hiện vi phạm"),
-  violationCategory: z.enum([
-    "ATTENDANCE_BREACH",
-    "PROCESS_POLICY_VIOLATION",
-    "INTERNAL_SECURITY_DISCLOSURE",
-    "FINANCIAL_ASSET_SECRET",
-    "HARASSMENT_DISORDER",
-    "INSUBORDINATION_DEFIANCE",
-    "OTHER",
-  ], {
+  violationCategory: z.enum(["GENERAL", "FINANCIAL_ASSET_SECRET"], {
     errorMap: () => ({ message: "Vui lòng chọn nhóm hành vi vi phạm" }),
   }),
   violationDescription: z

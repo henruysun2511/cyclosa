@@ -31,6 +31,9 @@ interface SplitDialogProps {
     newDepartments: CreateScenarioDepartmentFormValues[];
   }) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function SplitDialog({
@@ -39,6 +42,8 @@ export function SplitDialog({
   departments,
   onSubmit,
   isLoading = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: SplitDialogProps) {
   const flatDepts = React.useMemo(() => {
     const list: ScenarioDepartmentTreeNode[] = [];
@@ -100,7 +105,7 @@ export function SplitDialog({
             <Label className="text-xs font-medium">
               Chọn phòng ban cần chia tách <span className="text-destructive">*</span>
             </Label>
-            <Select value={sourceId} onValueChange={(val) => setSourceId(val || "")}>
+            <Select value={sourceId} onValueChange={(val) => setSourceId(val || "")} isLoading={selectOptionsLoading} isError={selectOptionsError}>
               <SelectTrigger className="text-xs h-9">
                 <SelectValue placeholder="Chọn phòng ban nguồn">
                   {(val: string) => {

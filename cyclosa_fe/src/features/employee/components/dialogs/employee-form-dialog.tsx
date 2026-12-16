@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -69,8 +71,9 @@ export function EmployeeFormDialog({
   const isSubmitting = isCreating || isUpdating;
 
   // Danh mục công ty
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 }, { skip: !open });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 50 }, { skip: !open });
   const companies = companiesData?.items || [];
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   const [selectedCompanyId, setSelectedCompanyId] = useState(companyId);
 
@@ -79,25 +82,25 @@ export function EmployeeFormDialog({
       if (companyId) {
         setSelectedCompanyId(companyId);
       } else if (companies.length > 0) {
-        setSelectedCompanyId(companies[0].id);
+        setSelectedCompanyId(preferredCompanyId);
       }
     }
-  }, [open, companyId, companies]);
+  }, [open, companyId, companies, preferredCompanyId]);
 
-  const effectiveCompanyId = selectedCompanyId || companyId || (companies[0]?.id ?? "");
+  const effectiveCompanyId = selectedCompanyId || companyId || (preferredCompanyId ?? "");
 
   // Danh mục 3 chiều khi tạo mới
-  const { data: deptData } = useGetDepartmentsQuery(
+  const { data: deptData, isFetching: selectOptionsLoading1, isError: selectOptionsError1 } = useGetDepartmentsQuery(
     { companyId: effectiveCompanyId, size: 100 },
     { skip: !effectiveCompanyId || !open }
   );
-  const { data: branches = [] } = useGetBranchesByCompanyQuery(effectiveCompanyId, {
+  const { data: branches = [], isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetBranchesByCompanyQuery(effectiveCompanyId, {
     skip: !effectiveCompanyId || !open,
   });
-  const { data: jobTitles = [] } = useGetAllJobTitlesQuery(effectiveCompanyId, {
+  const { data: jobTitles = [], isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetAllJobTitlesQuery(effectiveCompanyId, {
     skip: !effectiveCompanyId || !open,
   });
-  const { data: jobLevels = [] } = useGetAllJobLevelsQuery(effectiveCompanyId, {
+  const { data: jobLevels = [], isFetching: selectOptionsLoading4, isError: selectOptionsError4 } = useGetAllJobLevelsQuery(effectiveCompanyId, {
     skip: !effectiveCompanyId || !open,
   });
 
@@ -420,7 +423,7 @@ export function EmployeeFormDialog({
                       form.setValue("jobLevelId", "");
                     }
                   }}
-                >
+                 isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
                   <SelectTrigger className="w-full h-9 text-xs">
                     <SelectValue placeholder="Chọn công ty tiếp nhận...">
                       {(val: string) => {
@@ -448,7 +451,7 @@ export function EmployeeFormDialog({
                   control={form.control}
                   name="departmentId"
                   render={({ field }) => (
-                    <Select value={field.value || ""} onValueChange={field.onChange}>
+                    <Select value={field.value || ""} onValueChange={field.onChange} isLoading={selectOptionsLoading1} isError={selectOptionsError1}>
                       <SelectTrigger className="w-full h-9 text-xs">
                         <SelectValue placeholder="Chọn phòng ban công tác...">
                           {(val: string) => {
@@ -478,7 +481,7 @@ export function EmployeeFormDialog({
                   control={form.control}
                   name="branchId"
                   render={({ field }) => (
-                    <Select value={field.value || ""} onValueChange={field.onChange}>
+                    <Select value={field.value || ""} onValueChange={field.onChange} isLoading={selectOptionsLoading2} isError={selectOptionsError2}>
                       <SelectTrigger className="w-full h-9 text-xs">
                         <SelectValue placeholder="Chọn chi nhánh làm việc...">
                           {(val: string) => {
@@ -509,7 +512,7 @@ export function EmployeeFormDialog({
                     control={form.control}
                     name="jobTitleId"
                     render={({ field }) => (
-                      <Select value={field.value || ""} onValueChange={field.onChange}>
+                      <Select value={field.value || ""} onValueChange={field.onChange} isLoading={selectOptionsLoading3} isError={selectOptionsError3}>
                         <SelectTrigger className="w-full h-9 text-xs">
                           <SelectValue placeholder="Chọn chức danh...">
                             {(val: string) => {
@@ -539,7 +542,7 @@ export function EmployeeFormDialog({
                     control={form.control}
                     name="jobLevelId"
                     render={({ field }) => (
-                      <Select value={field.value || ""} onValueChange={field.onChange}>
+                      <Select value={field.value || ""} onValueChange={field.onChange} isLoading={selectOptionsLoading4} isError={selectOptionsError4}>
                         <SelectTrigger className="w-full h-9 text-xs">
                           <SelectValue placeholder="Chọn cấp bậc...">
                             {(val: string) => {

@@ -25,13 +25,13 @@ export function TaskGroupBadge({
 
   const getStyle = (group: OnboardingTaskGroup) => {
     switch (group) {
-      case "DOCS":
+      case "DOCUMENTS":
         return "bg-blue-600 text-white border-transparent";
       case "EQUIPMENT":
         return "bg-amber-600 text-white border-transparent";
       case "ACCOUNTS":
         return "bg-purple-600 text-white border-transparent";
-      case "TRAINING":
+      case "OTHER":
         return "bg-emerald-600 text-white border-transparent";
       case "ORIENTATION":
         return "bg-pink-600 text-white border-transparent";

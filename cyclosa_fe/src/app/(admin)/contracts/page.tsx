@@ -1,5 +1,7 @@
 "use client";
 
+
+import { usePreferredCompanyId } from "@/features/organization/hooks/use-preferred-company-id";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FileText, Plus, FileCode, RefreshCw } from "lucide-react";
@@ -55,15 +57,16 @@ export default function ContractsPage() {
   );
 
   // Nạp danh sách công ty
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 });
+  const { data: companiesData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetCompaniesQuery({ size: 50 });
   const companies = companiesData?.items || [];
+  const preferredCompanyId = usePreferredCompanyId(companies);
 
   // Tự động chọn công ty đầu tiên lên URL nếu chưa có
   useEffect(() => {
     if (!companyId && companies.length > 0) {
-      setCompanyId(companies[0].id);
+      setCompanyId(preferredCompanyId);
     }
-  }, [companies, companyId, setCompanyId]);
+  }, [companies, companyId, setCompanyId, preferredCompanyId]);
 
   // Nạp danh sách hợp đồng
   const {
@@ -187,7 +190,7 @@ export default function ContractsPage() {
         expiringFilter={expiringFilter}
         onExpiringChange={setExpiringFilter}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading0} selectOptionsError={selectOptionsError0}/>
 
       {/* 4. Bảng Dữ liệu Chuẩn Table */}
       <ContractTable

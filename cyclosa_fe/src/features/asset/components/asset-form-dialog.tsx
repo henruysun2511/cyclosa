@@ -49,6 +49,9 @@ interface AssetFormDialogProps {
   categories: AssetCategory[];
   onSubmit: (values: AssetFormValues) => Promise<void>;
   isLoading?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function AssetFormDialog({
@@ -58,6 +61,8 @@ export function AssetFormDialog({
   categories,
   onSubmit,
   isLoading = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: AssetFormDialogProps) {
   const isEditing = Boolean(asset);
 
@@ -172,7 +177,7 @@ export function AssetFormDialog({
                     <Select
                       value={field.value}
                       onValueChange={field.onChange}
-                    >
+                     isLoading={selectOptionsLoading} isError={selectOptionsError}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn loại tài sản" />

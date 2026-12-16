@@ -66,7 +66,7 @@ export default function AssetsPage() {
   const { data: statsData, isLoading: isStatsLoading } =
     useGetAssetStatisticsQuery();
 
-  const { data: categoriesData } = useGetAssetCategoriesQuery();
+  const { data: categoriesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetAssetCategoriesQuery();
   const categories = categoriesData ?? [];
 
   // Mutations
@@ -259,7 +259,7 @@ export default function AssetsPage() {
         onStatusChange={setStatus}
         onConditionChange={setConditionStatus}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
 
       {/* Rule 04: Table & Empty state */}
       <AssetTable
@@ -290,7 +290,7 @@ export default function AssetsPage() {
         categories={categories}
         onSubmit={handleFormSubmit}
         isLoading={isCreating || isUpdating}
-      />
+       selectOptionsLoading={selectOptionsLoading2} selectOptionsError={selectOptionsError2}/>
 
       {/* Dialog Cấp phát máy */}
       <AssignAssetDialog

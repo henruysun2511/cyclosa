@@ -37,7 +37,7 @@ export function ProcessFilters({
   onViewModeChange,
   onReset,
 }: ProcessFiltersProps) {
-  const { data: departmentData } = useGetDepartmentsQuery({ page: 0, size: 100 });
+  const { data: departmentData, isFetching: selectOptionsLoading0, isError: selectOptionsError0 } = useGetDepartmentsQuery({ page: 0, size: 100 });
   const departments = departmentData?.items || [];
 
   return (
@@ -83,7 +83,7 @@ export function ProcessFilters({
           <Select
             value={departmentId || "ALL"}
             onValueChange={(val) => onDepartmentChange(!val || val === "ALL" ? "" : val)}
-          >
+           isLoading={selectOptionsLoading0} isError={selectOptionsError0}>
             <SelectTrigger className="w-full h-8 text-xs bg-background">
               <SelectValue placeholder="Tất cả phòng ban">
                 {(val: string) => (!val || val === "ALL" ? "Tất cả phòng ban" : departments.find((d) => d.id === val)?.name || val)}

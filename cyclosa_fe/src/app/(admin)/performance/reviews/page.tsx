@@ -43,7 +43,7 @@ export default function PerformanceReviewsPage() {
   const [initDialogOpen, setInitDialogOpen] = useState(false);
 
   // Queries
-  const { data, isLoading, isFetching, refetch } = useGetReviewsQuery({
+  const { data, isLoading, isFetching, refetch, isError: selectOptionsError0 } = useGetReviewsQuery({
     search: debouncedSearch.trim() || undefined,
     cycleId,
     departmentId,
@@ -54,21 +54,21 @@ export default function PerformanceReviewsPage() {
 
   const { data: allReviewsData } = useGetReviewsQuery({
     cycleId,
-    size: 200,
+    size: 100,
   });
   const allReviews = allReviewsData?.data?.items || [];
 
-  const { data: cyclesData } = useGetCyclesQuery({ size: 100 });
+  const { data: cyclesData, isFetching: selectOptionsLoading2, isError: selectOptionsError2 } = useGetCyclesQuery({ size: 100 });
   const cycles = cyclesData?.data?.items || [];
 
-  const { data: deptData } = useGetDepartmentsQuery({ size: 100 });
+  const { data: deptData, isFetching: selectOptionsLoading3, isError: selectOptionsError3 } = useGetDepartmentsQuery({ size: 100 });
   const departments = (deptData?.items || []).map((d: any) => ({
     id: d.id,
     name: d.name || d.code,
   }));
 
   const { data: employeesData } = useGetEmployeesQuery({
-    size: 200,
+    size: 100,
     status: "ACTIVE",
   });
   const employees = (employeesData?.items || []).map((e: any) => ({
@@ -174,7 +174,7 @@ export default function PerformanceReviewsPage() {
         cycles={cycles.map((c) => ({ id: c.id, name: c.name }))}
         departments={departments}
         onReset={resetFilters}
-      />
+       selectOptionsLoading={selectOptionsLoading2 || isFetching || selectOptionsLoading3} selectOptionsError={selectOptionsError2 || selectOptionsError0 || selectOptionsError3}/>
 
       {/* 4. Table (Rule 04) */}
       <ReviewTable
@@ -202,7 +202,7 @@ export default function PerformanceReviewsPage() {
         employees={employees}
         onSubmit={handleInitialize}
         isLoading={isInitializing}
-      />
+       selectOptionsLoading={selectOptionsLoading2 || isFetching} selectOptionsError={selectOptionsError2 || selectOptionsError0}/>
     </div>
   );
 }

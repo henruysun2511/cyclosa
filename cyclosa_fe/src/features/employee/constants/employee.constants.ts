@@ -1,7 +1,7 @@
 export const EMPLOYEE_STATUS_OPTIONS = [
   { value: "ALL", label: "Tất cả trạng thái" },
-  { value: "ACTIVE", label: "Chính thức (Active)" },
-  { value: "PROBATION", label: "Thử việc (Probation)" },
+  { value: "ACTIVE", label: "Chính thức" },
+  { value: "PROBATION", label: "Thử việc" },
   { value: "ON_LEAVE", label: "Nghỉ chế độ / Thai sản" },
   { value: "SUSPENDED", label: "Tạm đình chỉ / Hoãn HĐ" },
   { value: "TERMINATED", label: "Đã thôi việc" },
@@ -42,17 +42,17 @@ export const EMPLOYEE_STATUS_VARIANTS: Record<
 };
 
 export const EMPLOYMENT_TYPE_OPTIONS = [
-  { value: "FULL_TIME", label: "Toàn thời gian chính thức (Full-time)" },
-  { value: "PART_TIME", label: "Bán thời gian (Part-time)" },
-  { value: "INTERN", label: "Thực tập sinh (Intern)" },
-  { value: "CONTRACTOR", label: "Cộng tác viên / Thuê ngoài (Contractor)" },
+  { value: "FULL_TIME", label: "Toàn thời gian chính thức" },
+  { value: "PART_TIME", label: "Bán thời gian" },
+  { value: "INTERN", label: "Thực tập sinh" },
+  { value: "CONTRACTOR", label: "Cộng tác viên / Thuê ngoài" },
 ] as const;
 
 export const EMPLOYMENT_TYPE_LABELS: Record<string, string> = {
-  FULL_TIME: "Chính thức (Full-time)",
-  PART_TIME: "Bán thời gian (Part-time)",
-  INTERN: "Thực tập sinh (Intern)",
-  CONTRACTOR: "Cộng tác viên (Contractor)",
+  FULL_TIME: "Chính thức",
+  PART_TIME: "Bán thời gian",
+  INTERN: "Thực tập sinh",
+  CONTRACTOR: "Cộng tác viên",
 };
 
 export const GENDER_OPTIONS = [
@@ -68,9 +68,9 @@ export const GENDER_LABELS: Record<string, string> = {
 };
 
 export const WORK_CHANGE_REASONS = [
-  { value: "PROMOTION", label: "Bổ nhiệm thăng chức (Promotion)" },
-  { value: "TRANSFER", label: "Luân chuyển điều động (Transfer)" },
-  { value: "RESTRUCTURE", label: "Tái cơ cấu phòng ban (Restructure)" },
-  { value: "HIRE", label: "Tiếp nhận ban đầu (Hire)" },
+  { value: "PROMOTION", label: "Bổ nhiệm thăng chức" },
+  { value: "TRANSFER", label: "Luân chuyển điều động" },
+  { value: "RESTRUCTURE", label: "Tái cơ cấu phòng ban" },
+  { value: "HIRE", label: "Tiếp nhận ban đầu" },
 ] as const;
 

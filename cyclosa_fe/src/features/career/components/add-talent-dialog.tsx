@@ -40,6 +40,9 @@ interface AddTalentDialogProps {
   employees: { id: string; fullName: string; employeeCode: string }[];
   onSubmit: (values: AddTalentPoolFormValues) => Promise<void>;
   isSubmitting?: boolean;
+  selectOptionsLoading?: boolean;
+  selectOptionsError?: boolean;
+
 }
 
 export function AddTalentDialog({
@@ -48,6 +51,8 @@ export function AddTalentDialog({
   employees,
   onSubmit,
   isSubmitting = false,
+  selectOptionsLoading = false,
+  selectOptionsError = false,
 }: AddTalentDialogProps) {
   const form = useForm<AddTalentPoolFormValues>({
     resolver: zodResolver(addTalentPoolFormSchema),
@@ -93,7 +98,7 @@ export function AddTalentDialog({
                 return (
                   <FormItem>
                     <FormLabel className="text-xs font-semibold">Nhân sự được bình chọn <span className="text-destructive">*</span></FormLabel>
-                    <Select value={field.value} onValueChange={field.onChange}>
+                    <Select value={field.value} onValueChange={field.onChange} isLoading={selectOptionsLoading} isError={selectOptionsError}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs">
                           <SelectValue placeholder="Chọn nhân sự">
