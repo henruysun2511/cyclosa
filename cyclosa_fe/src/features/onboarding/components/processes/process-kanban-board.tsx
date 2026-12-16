@@ -5,6 +5,7 @@ import Link from "next/link";
 import { User, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { OnboardingProcessDto, OnboardingStatus } from "../../types/onboarding.types";
+import { getNameInitials as getInitials } from "@/lib/name-utils";
 import {
   ONBOARDING_STATUS_LABELS,
 } from "../../constants/onboarding.constants";
@@ -25,15 +26,6 @@ export function ProcessKanbanBoard({
   processes,
   isLoading,
 }: ProcessKanbanBoardProps) {
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .slice(-2)
-      .join("")
-      .toUpperCase();
-  };
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
       {KANBAN_COLUMNS.map((status) => {
@@ -89,7 +81,7 @@ export function ProcessKanbanBoard({
                         </div>
                         <div className="min-w-0 flex-1">
                           <h4 className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate">
-                            {proc.employeeName}
+                            {proc.employeeName || "Chưa có tên nhân viên"}
                           </h4>
                           <p className="text-[10.5px] text-muted-foreground truncate">
                             {proc.jobTitle || "Nhân viên"} • {proc.employeeCode}

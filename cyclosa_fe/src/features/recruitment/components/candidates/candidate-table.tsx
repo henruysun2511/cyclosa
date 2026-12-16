@@ -32,6 +32,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import type { CandidateDto } from "../../types/recruitment.types";
+import { getNameInitials as getInitials } from "@/lib/name-utils";
 
 export interface CandidateTableProps {
   candidates: CandidateDto[];
@@ -58,15 +59,6 @@ export function CandidateTable({
   onUnblacklist,
   canManage,
 }: CandidateTableProps) {
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .slice(-2)
-      .join("")
-      .toUpperCase();
-  };
-
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-border bg-card overflow-hidden shadow-xs">

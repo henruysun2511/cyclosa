@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { OnboardingStatusBadge } from "../shared/onboarding-status-badge";
 import type { OnboardingProcessDto } from "../../types/onboarding.types";
+import { getNameInitials as getInitials } from "@/lib/name-utils";
 
 export interface ProcessTableProps {
   processes: OnboardingProcessDto[];
@@ -38,15 +39,6 @@ export function ProcessTable({
   totalItems,
   onPageChange,
 }: ProcessTableProps) {
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .slice(-2)
-      .join("")
-      .toUpperCase();
-  };
-
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-border bg-card overflow-hidden shadow-xs">
@@ -126,7 +118,7 @@ export function ProcessTable({
                             href={`/onboarding/processes/${proc.id}`}
                             className="font-bold text-xs text-foreground hover:text-primary transition-colors flex items-center gap-1.5"
                           >
-                            <span>{proc.employeeName}</span>
+                            <span>{proc.employeeName || "Chưa có tên nhân viên"}</span>
                             <span className="font-mono text-[10.5px] text-muted-foreground font-normal">
                               ({proc.employeeCode})
                             </span>
