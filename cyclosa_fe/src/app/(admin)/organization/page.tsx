@@ -68,6 +68,7 @@ export default function OrganizationPage() {
   const [isDissolveOpen, setIsDissolveOpen] = useState(false);
 
   const [selectedDept, setSelectedDept] = useState<Department | null>(null);
+  const [editingDepartment, setEditingDepartment] = useState<Department | null>(null);
   const [targetParentId, setTargetParentId] = useState<string | null>(null);
   const [moveTargetParentId, setMoveTargetParentId] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -194,20 +195,21 @@ export default function OrganizationPage() {
 
   // Handlers
   const handleOpenCreateRoot = () => {
-    setSelectedDept(null);
+    setEditingDepartment(null);
     setTargetParentId(null);
     setIsFormOpen(true);
   };
 
   const handleOpenAddSub = (parentId: string) => {
-    setSelectedDept(null);
+    setEditingDepartment(null);
     setTargetParentId(parentId);
     setIsFormOpen(true);
   };
 
   const handleOpenEdit = (dept: Department | DepartmentNode) => {
     const d = "children" in dept ? nodeToDepartment(dept) : dept;
-    setSelectedDept(d);
+    setEditingDepartment(d);
+    setTargetParentId(null);
     setIsFormOpen(true);
   };
 
@@ -514,7 +516,7 @@ export default function OrganizationPage() {
         <DepartmentFormDialog
           open={isFormOpen}
           onOpenChange={setIsFormOpen}
-          department={selectedDept}
+          department={editingDepartment}
           parentDepartmentId={targetParentId}
           companyId={selectedCompanyId}
           onSuccess={handleRefresh}
