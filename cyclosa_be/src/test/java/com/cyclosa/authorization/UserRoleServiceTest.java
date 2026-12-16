@@ -14,7 +14,7 @@ import com.cyclosa.authorization.exception.RoleErrorCode;
 import com.cyclosa.authorization.repository.RolePermissionRepository;
 import com.cyclosa.authorization.repository.RoleRepository;
 import com.cyclosa.authorization.repository.UserRoleAssignmentRepository;
-import com.cyclosa.authorization.security.RoleCacheService;
+import com.cyclosa.authorization.service.RoleCacheService;
 import com.cyclosa.authorization.service.UserRoleService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

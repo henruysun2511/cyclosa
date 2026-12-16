@@ -2,7 +2,7 @@ package com.cyclosa.common.security;
 
 import com.cyclosa.common.enums.DataScope;
 import com.cyclosa.common.util.SecurityUtils;
-import com.cyclosa.authorization.security.RoleCacheService;
+import com.cyclosa.authorization.service.RoleCacheService;
 import com.cyclosa.authorization.service.UserRoleService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;

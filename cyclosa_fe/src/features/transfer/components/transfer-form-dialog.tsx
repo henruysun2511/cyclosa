@@ -47,7 +47,7 @@ import {
   useLazyGetCurrentSnapshotQuery,
 } from "../api/transfer-api";
 import { useGetEmployeesQuery } from "@/features/employee/api/employee-api";
-import { useGetCompaniesQuery } from "@/features/organization/api/company-api";
+import { useAppSelector } from "@/store/hooks";
 import { useGetDepartmentsQuery } from "@/features/organization/api/department-api";
 import { useGetBranchesByCompanyQuery } from "@/features/organization/api/branch-api";
 import { useGetAllJobTitlesQuery } from "@/features/organization/api/job-title-api";
@@ -83,24 +83,27 @@ export function TransferFormDialog({
   const [triggerGetSnapshot, { data: snapshotData, isLoading: isLoadingSnapshot }] =
     useLazyGetCurrentSnapshotQuery();
 
-  const { data: companiesData } = useGetCompaniesQuery({ size: 50 }, { skip: !open });
-  const companies = companiesData?.items || [];
-  const effectiveCompanyId = companies[0]?.id || "";
+  const effectiveCompanyId = useAppSelector(
+    (state) => state.auth.currentCompanyId
+  ) || "00000000-0000-0000-0000-000000000001";
 
-  const { data: employeesData } = useGetEmployeesQuery({ size: 200 });
+  const { currentData: employeesData, isFetching: isLoadingEmployees, isError: isEmployeesError } = useGetEmployeesQuery(
+    { companyId: effectiveCompanyId, size: 100 },
+    { skip: !open }
+  );
   const employees = employeesData?.items || [];
 
-  const { data: deptsData } = useGetDepartmentsQuery(
-    { companyId: effectiveCompanyId, size: 200 },
+  const { currentData: deptsData, isFetching: isLoadingDepartments, isError: isDepartmentsError } = useGetDepartmentsQuery(
+    { companyId: effectiveCompanyId, size: 100 },
     { skip: !effectiveCompanyId || !open }
   );
   const departments = deptsData?.items || [];
 
-  const { data: branches = [] } = useGetBranchesByCompanyQuery(effectiveCompanyId, {
+  const { currentData: branches = [], isFetching: isLoadingBranches, isError: isBranchesError } = useGetBranchesByCompanyQuery(effectiveCompanyId, {
     skip: !effectiveCompanyId || !open,
   });
 
-  const { data: jobTitles = [] } = useGetAllJobTitlesQuery(effectiveCompanyId, {
+  const { currentData: jobTitles = [], isFetching: isLoadingJobTitles, isError: isJobTitlesError } = useGetAllJobTitlesQuery(effectiveCompanyId, {
     skip: !effectiveCompanyId || !open,
   });
 
@@ -260,6 +263,11 @@ export function TransferFormDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {(isEmployeesError || isDepartmentsError || isBranchesError || isJobTitlesError) && (
+              <p role="alert" className="text-sm text-destructive">
+                Không tải được danh mục nhân sự hoặc đơn vị tiếp nhận. Vui lòng đóng phiếu và thử lại.
+              </p>
+            )}
             {/* 1. Chọn nhân sự & Hiển thị Snapshot Nguồn */}
             <div className="space-y-3">
               <h4 className="text-sm font-semibold flex items-center gap-1.5 text-foreground">
@@ -278,16 +286,28 @@ export function TransferFormDialog({
                     <Select
                       value={field.value}
                       onValueChange={field.onChange}
-                      disabled={isEditing}
+                      disabled={isEditing || isLoadingEmployees}
                     >
                       <FormControl>
-                        <SelectTrigger className="h-9">
-                          <SelectValue placeholder="Chọn nhân viên cần điều chuyển" />
+                        <SelectTrigger className="h-9 w-full min-w-0">
+                          <SelectValue placeholder="Chọn nhân viên cần điều chuyển">
+                            {(() => {
+                              const employee = employees.find((item) => item.id === field.value);
+                              if (employee) return `${employee.employeeCode} - ${employee.fullName}`;
+                              if (transfer?.employeeId === field.value) {
+                                return `${transfer.employeeCode} - ${transfer.employeeName}`;
+                              }
+                              return isLoadingEmployees ? "Đang tải nhân viên..." : "Chọn nhân viên cần điều chuyển";
+                            })()}
+                          </SelectValue>
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
+                        {employees.length === 0 && (
+                          <SelectItem value="__empty" disabled>Không có nhân viên phù hợp</SelectItem>
+                        )}
                         {employees.map((emp) => (
-                          <SelectItem key={emp.id} value={emp.id}>
+                          <SelectItem key={emp.id} value={emp.id} label={`${emp.employeeCode} - ${emp.fullName}`}>
                             {emp.employeeCode} - {emp.fullName}
                           </SelectItem>
                         ))}
@@ -355,8 +375,10 @@ export function TransferFormDialog({
                       </FormLabel>
                       <Select value={field.value} onValueChange={field.onChange}>
                         <FormControl>
-                          <SelectTrigger className="h-9">
-                            <SelectValue placeholder="Chọn loại hình" />
+                          <SelectTrigger className="h-9 w-full min-w-0">
+                            <SelectValue placeholder="Chọn loại hình">
+                              {TRANSFER_TYPE_LABELS[field.value]}
+                            </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -380,17 +402,22 @@ export function TransferFormDialog({
                       <FormLabel>
                         Phòng ban tiếp nhận <span className="text-destructive">*</span>
                       </FormLabel>
-                      <Select value={field.value} onValueChange={field.onChange}>
+                      <Select value={field.value} onValueChange={field.onChange} disabled={isLoadingDepartments}>
                         <FormControl>
-                          <SelectTrigger className="h-9">
+                          <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn phòng ban mới">
-                              {(val: string) => departments.find((d) => d.id === val)?.name || "Chọn phòng ban mới"}
+                              {departments.find((department) => department.id === field.value)?.name
+                                || (transfer?.toDepartmentId === field.value ? transfer.toDepartmentName : undefined)
+                                || (isLoadingDepartments ? "Đang tải phòng ban..." : "Chọn phòng ban mới")}
                             </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
+                          {departments.length === 0 && (
+                            <SelectItem value="__empty" disabled>Không có phòng ban phù hợp</SelectItem>
+                          )}
                           {departments.map((dept) => (
-                            <SelectItem key={dept.id} value={dept.id}>
+                            <SelectItem key={dept.id} value={dept.id} label={dept.name}>
                               {dept.name}
                             </SelectItem>
                           ))}
@@ -409,17 +436,22 @@ export function TransferFormDialog({
                       <FormLabel>
                         Chức danh mới <span className="text-destructive">*</span>
                       </FormLabel>
-                      <Select value={field.value} onValueChange={field.onChange}>
+                      <Select value={field.value} onValueChange={field.onChange} disabled={isLoadingJobTitles}>
                         <FormControl>
-                          <SelectTrigger className="h-9">
+                          <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn chức danh mới">
-                              {(val: string) => jobTitles.find((j) => j.id === val)?.name || "Chọn chức danh mới"}
+                              {jobTitles.find((jobTitle) => jobTitle.id === field.value)?.name
+                                || (transfer?.toJobTitleId === field.value ? transfer.toJobTitleName : undefined)
+                                || (isLoadingJobTitles ? "Đang tải chức danh..." : "Chọn chức danh mới")}
                             </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
+                          {jobTitles.length === 0 && (
+                            <SelectItem value="__empty" disabled>Không có chức danh phù hợp</SelectItem>
+                          )}
                           {jobTitles.map((job) => (
-                            <SelectItem key={job.id} value={job.id}>
+                            <SelectItem key={job.id} value={job.id} label={job.name}>
                               {job.name}
                             </SelectItem>
                           ))}
@@ -439,18 +471,23 @@ export function TransferFormDialog({
                       <Select
                         value={field.value || "NONE"}
                         onValueChange={(v) => field.onChange(v === "NONE" ? undefined : v)}
+                        disabled={isLoadingBranches}
                       >
                         <FormControl>
-                          <SelectTrigger className="h-9">
+                          <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn chi nhánh (nếu có)">
-                              {(val: string) => (!val || val === "NONE" ? "Không áp dụng" : branches.find((b) => b.id === val)?.name || val)}
+                              {field.value
+                                ? branches.find((branch) => branch.id === field.value)?.name
+                                  || (transfer?.toBranchId === field.value ? transfer.toBranchName : undefined)
+                                  || (isLoadingBranches ? "Đang tải chi nhánh..." : "Chọn chi nhánh (nếu có)")
+                                : "Không áp dụng"}
                             </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           <SelectItem value="NONE">Không áp dụng</SelectItem>
                           {branches.map((b) => (
-                            <SelectItem key={b.id} value={b.id}>
+                            <SelectItem key={b.id} value={b.id} label={b.name}>
                               {b.name}
                             </SelectItem>
                           ))}
@@ -470,22 +507,27 @@ export function TransferFormDialog({
                       <Select
                         value={field.value || "NONE"}
                         onValueChange={(v) => field.onChange(v === "NONE" ? undefined : v)}
+                        disabled={isLoadingEmployees}
                       >
                         <FormControl>
-                          <SelectTrigger className="h-9">
+                          <SelectTrigger className="h-9 w-full min-w-0">
                             <SelectValue placeholder="Chọn quản lý trực tiếp (nếu có)">
-                              {(val: string) => {
-                                if (!val || val === "NONE") return "Không có";
-                                const emp = employees.find((e) => e.id === val);
-                                return emp ? `${emp.employeeCode} - ${emp.fullName}` : val;
-                              }}
+                              {(() => {
+                                if (!field.value) return "Không có";
+                                const employee = employees.find((item) => item.id === field.value);
+                                if (employee) return `${employee.employeeCode} - ${employee.fullName}`;
+                                if (transfer?.toManagerId === field.value && transfer.toManagerName) {
+                                  return transfer.toManagerName;
+                                }
+                                return isLoadingEmployees ? "Đang tải nhân viên..." : "Chọn quản lý trực tiếp (nếu có)";
+                              })()}
                             </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           <SelectItem value="NONE">Không có</SelectItem>
                           {employees.map((emp) => (
-                            <SelectItem key={emp.id} value={emp.id}>
+                            <SelectItem key={emp.id} value={emp.id} label={`${emp.employeeCode} - ${emp.fullName}`}>
                               {emp.employeeCode} - {emp.fullName}
                             </SelectItem>
                           ))}
@@ -550,8 +592,10 @@ export function TransferFormDialog({
                       </FormLabel>
                       <Select value={field.value} onValueChange={field.onChange}>
                         <FormControl>
-                          <SelectTrigger className="h-9">
-                            <SelectValue placeholder="Chọn lý do" />
+                          <SelectTrigger className="h-9 w-full min-w-0">
+                            <SelectValue placeholder="Chọn lý do">
+                              {TRANSFER_REASON_OPTIONS.find((option) => option.value === field.value)?.label}
+                            </SelectValue>
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>

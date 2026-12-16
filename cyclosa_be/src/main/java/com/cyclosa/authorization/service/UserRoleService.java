@@ -16,7 +16,6 @@ import com.cyclosa.authorization.exception.RoleErrorCode;
 import com.cyclosa.authorization.repository.RolePermissionRepository;
 import com.cyclosa.authorization.repository.RoleRepository;
 import com.cyclosa.authorization.repository.UserRoleAssignmentRepository;
-import com.cyclosa.authorization.security.RoleCacheService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

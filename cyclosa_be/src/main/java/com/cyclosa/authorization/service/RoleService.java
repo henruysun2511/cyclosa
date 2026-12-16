@@ -23,7 +23,6 @@ import com.cyclosa.authorization.repository.RolePermissionRepository;
 import com.cyclosa.authorization.repository.RoleRepository;
 import com.cyclosa.authorization.repository.UserRoleAssignmentRepository;
 import com.cyclosa.authorization.repository.specification.RoleSpecification;
-import com.cyclosa.authorization.security.RoleCacheService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;

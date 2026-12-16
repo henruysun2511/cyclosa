@@ -1,4 +1,4 @@
-package com.cyclosa.authorization.security;
+package com.cyclosa.authorization.service;
 
 import com.cyclosa.common.enums.DataScope;
 import lombok.RequiredArgsConstructor;

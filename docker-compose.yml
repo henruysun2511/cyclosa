@@ -76,9 +76,12 @@ services:
     environment:
       - PORT=8080
       - SPRING_PROFILES_ACTIVE=docker
-      - DB_URL=jdbc:postgresql://postgres:5432/cyclosa_db
-      - DB_USERNAME=postgres
-      - DB_PASSWORD=postgres
+      # - DB_URL=jdbc:postgresql://postgres:5432/cyclosa_db
+      # - DB_USERNAME=postgres
+      # - DB_PASSWORD=postgres
+      - DB_URL=jdbc:postgresql://ep-sparkling-breeze-b3ixa4f3-pooler.c-4.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+      - DB_USERNAME=neondb_owner
+      - DB_PASSWORD=npg_9QAcOhB4HmZj
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - CYCLOSA_AI_URL=http://cyclosa-ai:8000
@@ -87,8 +90,8 @@ services:
       - FRONTEND_REDIRECT_URI=http://localhost:3000/oauth2/callback
       - FRONTEND_RESET_PASSWORD_URL=http://localhost:3000/reset-password
     depends_on:
-      postgres:
-        condition: service_healthy
+      # postgres:
+      #   condition: service_healthy
       redis:
         condition: service_healthy
       cyclosa-ai:

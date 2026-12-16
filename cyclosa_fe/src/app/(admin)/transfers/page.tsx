@@ -54,7 +54,7 @@ export default function TransfersPage() {
 
   // Queries & Mutations
   const { data: statsData, isLoading: isStatsLoading } = useGetTransferStatisticsQuery();
-  const { data: deptsData } = useGetDepartmentsQuery({ size: 200 });
+  const { data: deptsData } = useGetDepartmentsQuery({ size: 100 });
   const departments = deptsData?.items || [];
 
   const {
